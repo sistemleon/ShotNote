@@ -1,0 +1,67 @@
+"""Zagon iz ukazne vrstice.
+
+    shotnote                 zajem (izbira območja ali okna), nato urejevalnik
+    shotnote --full          zajem celega zaslona
+    shotnote --delay 5       zajem z zamikom 5 s
+    shotnote slika.png       odpre sliko ali projekt .shotnote v urejevalniku
+    shotnote --home          začetni zaslon (nedavni posnetki, skupine, nov zajem)
+"""
+import argparse
+import os
+import sys
+
+from gi.repository import GLib, Gtk
+
+from . import __version__
+from .capture import capture
+from .config import APP_ID, APP_NAME
+from .editor import Editor
+from .home import Home
+from .i18n import _
+
+
+def parse_args(argv):
+    p = argparse.ArgumentParser(prog="shotnote", description=_("Screenshots with annotations"))
+    p.add_argument("files", nargs="*", help=_("image or .shotnote project to open"))
+    p.add_argument("--home", action="store_true", help=_("show the start screen"))
+    p.add_argument("--full", action="store_true", help=_("capture the full screen"))
+    p.add_argument("--delay", type=float, default=0, metavar="S", help=_("wait S seconds before capturing"))
+    p.add_argument("--version", action="version", version="%(prog)s " + __version__)
+    return p.parse_args(argv)
+
+
+def main(argv=None):
+    args = parse_args(sys.argv[1:] if argv is None else argv)
+    # ime programa = ID aplikacije: GNOME tako okno poveže z ikono v meniju in v opravilni vrstici
+    GLib.set_prgname(APP_ID)
+    GLib.set_application_name(APP_NAME)
+    Gtk.Window.set_default_icon_name(APP_ID)
+
+    files = [f for f in args.files if os.path.isfile(f)]
+    if files:
+        for f in files:
+            Editor(f)
+        Gtk.main()
+        return 0
+    if args.home:
+        Home()
+        Gtk.main()
+        return 0
+
+    def got(path):
+        if path:
+            Editor(path, temp_source=True, fresh=True)
+        else:
+            Gtk.main_quit()
+
+    def start():
+        capture(got, interactive=not args.full)
+        return False
+
+    GLib.timeout_add(int(100 + max(0, args.delay) * 1000), start)
+    Gtk.main()
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())

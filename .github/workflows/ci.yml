@@ -1,0 +1,30 @@
+name: CI
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  check:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install dependencies
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y python3-gi python3-gi-cairo gir1.2-gtk-3.0 \
+            xvfb desktop-file-utils appstream pyflakes3
+      - name: Lint
+        run: pyflakes3 shotnote tests tools build-aux
+      - name: Unit tests
+        run: xvfb-run -a python3 -m unittest discover -s tests -v
+      - name: Translations complete
+        run: python3 tools/update_po.py --check
+      - name: Desktop file
+        run: desktop-file-validate data/io.github.sistemleon.ShotNote.desktop
+      - name: AppStream metadata
+        run: appstreamcli validate --no-net data/io.github.sistemleon.ShotNote.metainfo.xml
+      - name: Install into a test prefix
+        run: |
+          python3 build-aux/install.py --prefix "$PWD/stage" --no-caches
+          xvfb-run -a stage/bin/shotnote --version

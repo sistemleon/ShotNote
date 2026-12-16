@@ -1,0 +1,49 @@
+# Local build:
+#   flatpak install --user flathub org.gnome.Sdk//51 org.flatpak.Builder
+#   flatpak run org.flatpak.Builder --user --install --force-clean build-dir \
+#       build-aux/flatpak/io.github.sistemleon.ShotNote.yml
+# For Flathub, replace the "dir" source of the shotnote module with the git tag
+# of the release (type: git, url, tag, commit).
+id: io.github.sistemleon.ShotNote
+runtime: org.gnome.Platform
+runtime-version: '51'
+sdk: org.gnome.Sdk
+command: shotnote
+finish-args:
+  - --share=ipc
+  - --socket=wayland
+  - --socket=fallback-x11
+  # screenshots and screenshot groups live in ~/Pictures/Screenshots
+  - --filesystem=xdg-pictures
+  # "Show in folder" highlights the file in the file manager
+  - --talk-name=org.freedesktop.FileManager1
+cleanup:
+  - /include
+  - /lib/pkgconfig
+  - /share/man
+modules:
+  # wl-copy keeps a copied image in the clipboard after ShotNote is closed
+  - name: wl-clipboard
+    buildsystem: meson
+    config-opts:
+      - -Dfishcompletiondir=no
+      - -Dzshcompletiondir=no
+    cleanup:
+      - /share/bash-completion
+    sources:
+      - type: git
+        url: https://github.com/bugaevc/wl-clipboard.git
+        tag: v2.3.0
+        commit: 67a7b937895bceec1ae5ccebb10216f63f70ca1b
+
+  - name: shotnote
+    buildsystem: simple
+    build-commands:
+      - python3 build-aux/install.py --prefix=${FLATPAK_DEST} --no-caches
+    sources:
+      - type: dir
+        path: ../..
+        skip:
+          - .git
+          - build-dir
+          - .flatpak-builder

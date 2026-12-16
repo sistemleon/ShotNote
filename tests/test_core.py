@@ -1,0 +1,148 @@
+"""Core tests that need no screen: translations, groups on disk, bubble geometry, drag payloads.
+
+Run from the project folder:  python3 -m unittest discover -s tests -v
+"""
+import os
+import re
+import shutil
+import sys
+import tempfile
+import unittest
+
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+sys.path.insert(0, ROOT)
+
+# settings and screenshots go to a throwaway home, never to the real one
+_HOME = tempfile.mkdtemp(prefix="shotnote-test-")
+os.environ["HOME"] = _HOME
+os.environ.pop("XDG_CONFIG_HOME", None)
+
+from shotnote import config, groups, i18n, render  # noqa: E402  (sets the GTK versions first)
+from gi.repository import GdkPixbuf  # noqa: E402
+from shotnote.dnd import items_payload, parse_payload  # noqa: E402
+
+
+def tearDownModule():
+    shutil.rmtree(_HOME, ignore_errors=True)
+
+
+def make_png(path, w=40, h=30, rgba=0x3584E4FF):
+    pb = GdkPixbuf.Pixbuf.new(GdkPixbuf.Colorspace.RGB, True, 8, w, h)
+    pb.fill(rgba)
+    pb.savev(path, "png", [], [])
+    return path
+
+
+class Translations(unittest.TestCase):
+    FMT = re.compile(r"%[sd]")
+
+    def test_catalogs_load(self):
+        self.assertIn("sl", i18n.CATALOGS)
+        self.assertGreater(len(i18n.CATALOGS["sl"]), 200)
+
+    def test_format_specifiers_match(self):
+        """A translation must keep every %s / %d of the original, in the same order."""
+        for lang, cat in i18n.CATALOGS.items():
+            for msgid, msgstr in cat.items():
+                self.assertEqual(self.FMT.findall(msgid), self.FMT.findall(msgstr),
+                                 "%s: %r -> %r" % (lang, msgid, msgstr))
+
+    def test_reverse_lookup_is_unique(self):
+        for lang, cat in i18n.CATALOGS.items():
+            self.assertEqual(len(set(cat.values())), len(cat), lang)
+
+    def test_swap_text(self):
+        self.assertEqual(i18n._swap_text("Other groups", "sl", "en"), "Druge skupine")
+        self.assertEqual(i18n._swap_text("Druge skupine", "en", "sl"), "Other groups")
+        self.assertIsNone(i18n._swap_text("not a known string", "sl", "en"))
+
+    def test_po_escapes(self):
+        path = os.path.join(_HOME, "t.po")
+        with open(path, "w", encoding="utf-8") as f:
+            f.write('msgid "a \\"b\\"\\n"\nmsgstr ""\n"x\\\\y"\n\n#, fuzzy\nmsgid "skip"\nmsgstr "me"\n')
+        self.assertEqual(i18n.parse_po(path), {'a "b"\n': "x\\y"})
+
+
+class Groups(unittest.TestCase):
+    def setUp(self):
+        self.root = tempfile.mkdtemp(dir=_HOME)
+        config.CFG["save_dir"] = self.root
+        config.CFG.pop("active_group", None)
+        self.img = make_png(os.path.join(self.root, "shot.png"))
+
+    def names(self, g):
+        return [it["name"] for it in groups.group_items(g)]
+
+    def test_clean_name(self):
+        self.assertEqual(groups.clean_name("Login: step/one"), "Login step one")
+
+    def test_create_and_unique_names(self):
+        a = groups.create_group("Steps")
+        b = groups.create_group("Steps")
+        self.assertNotEqual(a, b)
+        self.assertEqual(sorted(groups.list_groups()), sorted([a, b]))
+
+    def test_add_reorder_keeps_pairs(self):
+        g = groups.create_group("Order")
+        for n in ("one", "two", "three"):
+            groups.add_file_to_group(self.img, g, n)
+        items = groups.group_items(g)
+        groups.apply_order(g, [items[2], items[0], items[1]])
+        self.assertEqual(self.names(g), ["three", "one", "two"])
+        files = sorted(os.listdir(groups.group_dir(g)))
+        self.assertEqual(files, ["01 three.png", "01 three.shotnote", "02 one.png", "02 one.shotnote",
+                                 "03 two.png", "03 two.shotnote"])
+
+    def test_transfer_move_and_copy(self):
+        a, b = groups.create_group("A"), groups.create_group("B")
+        for n in ("a1", "a2", "a3"):
+            groups.add_file_to_group(self.img, a, n)
+        first = groups.group_items(a)[0]["path"]
+        groups.transfer_items([first], a, b, move=False)
+        self.assertEqual((self.names(a), self.names(b)), (["a1", "a2", "a3"], ["a1"]))
+        groups.transfer_items([groups.group_items(a)[1]["path"]], a, b, move=True)
+        self.assertEqual((self.names(a), self.names(b)), (["a1", "a3"], ["a1", "a2"]))
+        self.assertEqual(sorted(os.listdir(groups.group_dir(a))),
+                         ["01 a1.png", "01 a1.shotnote", "02 a3.png", "02 a3.shotnote"])
+
+    def test_search_matches_item_names(self):
+        g = groups.create_group("Printing")
+        groups.add_file_to_group(self.img, g, "Paper settings")
+        self.assertTrue(groups.group_matches(g, "paper"))
+        self.assertTrue(groups.group_matches(g, "print"))
+        self.assertFalse(groups.group_matches(g, "login"))
+
+
+class Bubble(unittest.TestCase):
+    def test_tail_tip_is_a_vertex(self):
+        """The tail ends exactly at the point the user dragged it to (sharp tip)."""
+        import random
+
+        rnd = random.Random(7)
+        for _ in range(2000):
+            x0, y0 = rnd.uniform(0, 300), rnd.uniform(0, 300)
+            x1, y1 = x0 + rnd.uniform(3, 300), y0 + rnd.uniform(3, 300)
+            tip = (rnd.uniform(-200, 600), rnd.uniform(-200, 600))
+            pts = render.bubble_outline(x0, y0, x1, y1, tip)
+            inside = x0 <= tip[0] <= x1 and y0 <= tip[1] <= y1
+            if not inside:
+                self.assertTrue(any(abs(px - tip[0]) < 1e-6 and abs(py - tip[1]) < 1e-6 for px, py in pts),
+                                (x0, y0, x1, y1, tip))
+
+
+class DragPayload(unittest.TestCase):
+    def test_roundtrip(self):
+        class Data:
+            def __init__(self, b):
+                self.b = b
+
+            def get_data(self):
+                return self.b
+
+        p = parse_payload(Data(items_payload("Grupa č", ["/a/01 x.shotnote", "/a/02 y.shotnote"])))
+        self.assertEqual(p, {"group": "Grupa č", "paths": ["/a/01 x.shotnote", "/a/02 y.shotnote"]})
+        self.assertIsNone(parse_payload(Data(b"not json")))
+
+
+if __name__ == "__main__":
+    unittest.main()

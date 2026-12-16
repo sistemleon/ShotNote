@@ -1,0 +1,101 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Copyright 2026 ShotNote contributors -->
+<component type="desktop-application">
+  <id>io.github.sistemleon.ShotNote</id>
+  <metadata_license>CC0-1.0</metadata_license>
+  <project_license>GPL-3.0-or-later</project_license>
+
+  <name>ShotNote</name>
+  <summary>Annotate screenshots and keep them in groups</summary>
+  <summary xml:lang="sl">Označi posnetke zaslona in jih hrani v skupinah</summary>
+
+  <developer id="io.github.sistemleon">
+    <name>Leon Tanko</name>
+  </developer>
+
+  <description>
+    <p>
+      ShotNote takes a screenshot and opens it straight in an editor, where you
+      can point things out with arrows, speech bubbles, numbered steps and text,
+      and hide passwords or e-mail addresses with blur or pixelation.
+    </p>
+    <p xml:lang="sl">
+      ShotNote zajame zaslon in posnetek takoj odpre v urejevalniku, kjer stvari
+      pokažeš s puščicami, oblački, oštevilčenimi koraki in besedilom, gesla ali
+      e-poštne naslove pa skriješ z zameglitvijo ali pikselizacijo.
+    </p>
+    <p>
+      Projects are saved in the .shotnote format, so arrows and text stay
+      editable later. Screenshots can be collected in groups, for example the
+      steps of a how-to, then reordered, renamed and exported as one PDF.
+    </p>
+    <p xml:lang="sl">
+      Projekti se shranijo v formatu .shotnote, zato lahko puščice in besedilo
+      urejaš tudi pozneje. Posnetke lahko zbiraš v skupinah, na primer korake
+      navodil, jih preurejaš, preimenuješ in izvoziš kot en PDF.
+    </p>
+    <p>Features:</p>
+    <p xml:lang="sl">Možnosti:</p>
+    <ul>
+      <li>Arrows, lines, rectangles, ellipses, pen and highlighter</li>
+      <li xml:lang="sl">Puščice, črte, pravokotniki, elipse, svinčnik in marker</li>
+      <li>Speech bubbles and text with bold, italic, colour and size</li>
+      <li xml:lang="sl">Oblački in besedilo s krepko, ležečo pisavo, barvo in velikostjo</li>
+      <li>Numbered steps, spotlight, magnifier, blur and pixelate</li>
+      <li xml:lang="sl">Oštevilčeni koraki, žaromet, lupa, zameglitev in pikselizacija</li>
+      <li>Screenshot groups with search, drag and drop and PDF export</li>
+      <li xml:lang="sl">Skupine posnetkov z iskanjem, vlečenjem in izvozom v PDF</li>
+      <li>English and Slovenian interface, switchable without a restart</li>
+      <li xml:lang="sl">Angleški in slovenski vmesnik, preklop brez ponovnega zagona</li>
+    </ul>
+  </description>
+
+  <launchable type="desktop-id">io.github.sistemleon.ShotNote.desktop</launchable>
+  <provides>
+    <binary>shotnote</binary>
+    <mediatype>application/x-shotnote</mediatype>
+  </provides>
+
+  <url type="homepage">https://github.com/sistemleon/ShotNote</url>
+  <url type="bugtracker">https://github.com/sistemleon/ShotNote/issues</url>
+  <url type="vcs-browser">https://github.com/sistemleon/ShotNote</url>
+  <url type="translate">https://github.com/sistemleon/ShotNote/tree/main/po</url>
+
+  <branding>
+    <color type="primary" scheme_preference="light">#f6c0d8</color>
+    <color type="primary" scheme_preference="dark">#5b2a6e</color>
+  </branding>
+
+  <screenshots>
+    <screenshot type="default">
+      <caption>Annotate a screenshot with bubbles, arrows and numbered steps</caption>
+      <image>https://raw.githubusercontent.com/sistemleon/ShotNote/main/data/screenshots/editor.png</image>
+    </screenshot>
+    <screenshot>
+      <caption>Start screen with recent screenshots and groups</caption>
+      <image>https://raw.githubusercontent.com/sistemleon/ShotNote/main/data/screenshots/start.png</image>
+    </screenshot>
+    <screenshot>
+      <caption>A group of screenshots, ready to reorder or export as PDF</caption>
+      <image>https://raw.githubusercontent.com/sistemleon/ShotNote/main/data/screenshots/group.png</image>
+    </screenshot>
+  </screenshots>
+
+  <content_rating type="oars-1.1"/>
+
+  <requires>
+    <display_length compare="ge">768</display_length>
+  </requires>
+  <supports>
+    <control>pointing</control>
+    <control>keyboard</control>
+  </supports>
+
+  <releases>
+    <release version="1.0.0" date="2026-12-16">
+      <description>
+        <p>First public release.</p>
+      </description>
+    </release>
+  </releases>
+</component>

@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<mime-info xmlns="http://www.freedesktop.org/standards/shared-mime-info">
+  <mime-type type="application/x-shotnote">
+    <comment>ShotNote project (editable screenshot)</comment>
+    <comment xml:lang="sl">Projekt ShotNote (urejljiv posnetek)</comment>
+    <generic-icon name="image-x-generic"/>
+    <icon name="io.github.sistemleon.ShotNote"/>
+    <sub-class-of type="application/json"/>
+    <glob pattern="*.shotnote" weight="90"/>
+  </mime-type>
+</mime-info>

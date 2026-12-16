@@ -1,0 +1,1226 @@
+# sl translation for ShotNote.
+msgid ""
+msgstr ""
+"Project-Id-Version: shotnote\n"
+"Language: sl\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+#: shotnote/actions.py:75 shotnote/actions.py:354 shotnote/actions.py:376
+msgid "Cancel"
+msgstr "Prekliči"
+
+#: shotnote/actions.py:75 shotnote/dialogs.py:27 shotnote/richtext.py:16
+msgid "OK"
+msgstr "V redu"
+
+#: shotnote/actions.py:354 shotnote/dialogs.py:91 shotnote/editor.py:132
+msgid "Save"
+msgstr "Shrani"
+
+#: shotnote/actions.py:359
+msgid "PNG, JPG, BMP, PDF, ShotNote project"
+msgstr "PNG, JPG, BMP, PDF, ShotNote projekt"
+
+#: shotnote/actions.py:376 shotnote/tools.py:6
+msgid "Select"
+msgstr "Izberi"
+
+#: shotnote/actions.py:393 shotnote/group_panel.py:478 shotnote/home.py:685
+msgid "Open"
+msgstr "Odpri"
+
+#: shotnote/actions.py:395 shotnote/home.py:687
+msgid "Images"
+msgstr "Slike"
+
+#: shotnote/actions.py:427
+msgid "Image pasted. Move it and resize it with the handles."
+msgstr "Slika prilepljena. Premakni jo in spremeni velikost z ročaji."
+
+#: shotnote/actions.py:103
+msgid "(no screenshots)"
+msgstr "(ni posnetkov)"
+
+#: shotnote/actions.py:114
+msgid "To align, select several objects (Shift+click or selection box)."
+msgstr "Za poravnavo izberi več objektov (Shift+klik ali okvir)."
+
+#: shotnote/actions.py:118
+msgid "To distribute evenly, select at least 3 objects."
+msgstr "Za enakomerno razporeditev izberi vsaj 3 objekte."
+
+#: shotnote/actions.py:228
+msgid "Resize"
+msgstr "Spremeni velikost"
+
+#: shotnote/actions.py:249 shotnote/editor.py:103
+msgid "Shadow"
+msgstr "Senca"
+
+#: shotnote/actions.py:252
+msgid "Border / shadow"
+msgstr "Obroba / senca"
+
+#: shotnote/actions.py:300
+msgid "Copied (tip: sudo apt install wl-clipboard so it stays in the clipboard after closing)."
+msgstr "Kopirano (namig: sudo apt install wl-clipboard, da ostane v odložišču po zaprtju)."
+
+#: shotnote/actions.py:302 shotnote/group_panel.py:475
+msgid "Copied to clipboard."
+msgstr "Kopirano v odložišče."
+
+#: shotnote/actions.py:353
+msgid "Save image"
+msgstr "Shrani sliko"
+
+#: shotnote/actions.py:374
+msgid "Save folder"
+msgstr "Mapa za shranjevanje"
+
+#: shotnote/actions.py:392 shotnote/home.py:684
+msgid "Open image"
+msgstr "Odpri sliko"
+
+#: shotnote/actions.py:415
+msgid "No image in the clipboard."
+msgstr "V odložišču ni slike."
+
+#: shotnote/actions.py:345 shotnote/actions.py:331 shotnote/actions.py:367
+msgid "Saved: %s"
+msgstr "Shranjeno: %s"
+
+#: shotnote/actions.py:381
+msgid "Save folder: %s"
+msgstr "Mapa za shranjevanje: %s"
+
+#: shotnote/actions.py:221
+msgid "Printing failed: %s"
+msgstr "Tiskanje ni uspelo: %s"
+
+#: shotnote/actions.py:228
+msgid "Size in %:"
+msgstr "Velikost v %:"
+
+#: shotnote/actions.py:252
+msgid "Border width (px):"
+msgstr "Debelina obrobe (px):"
+
+#: shotnote/actions.py:347 shotnote/actions.py:333 shotnote/actions.py:369
+msgid "Error while saving: %s"
+msgstr "Napaka pri shranjevanju: %s"
+
+#: shotnote/actions.py:389 shotnote/group_panel.py:927
+msgid "Cannot open folder: %s"
+msgstr "Mape ni mogoče odpreti: %s"
+
+#: shotnote/actions.py:408 shotnote/editor.py:523 shotnote/group_panel.py:680
+msgid "Cannot open image: %s"
+msgstr "Slike ni mogoče odpreti: %s"
+
+#: shotnote/canvas.py:565 shotnote/editor.py:119
+msgid "Edit text"
+msgstr "Uredi besedilo"
+
+#: shotnote/canvas.py:566 shotnote/editor.py:120
+msgid "Duplicate"
+msgstr "Podvoji"
+
+#: shotnote/canvas.py:567 shotnote/editor.py:121
+msgid "To front"
+msgstr "Na vrh"
+
+#: shotnote/canvas.py:568 shotnote/editor.py:122
+msgid "To back"
+msgstr "Na dno"
+
+#: shotnote/canvas.py:569 shotnote/editor.py:123
+msgid "Delete"
+msgstr "Izbriši"
+
+#: shotnote/canvas.py:571
+msgid "Paste image"
+msgstr "Prilepi sliko"
+
+#: shotnote/canvas.py:187
+msgid "Select a bubble or text first."
+msgstr "Najprej izberi oblaček ali besedilo."
+
+#: shotnote/canvas.py:191
+msgid "The selected object has no text."
+msgstr "Izbran objekt nima besedila."
+
+#: shotnote/canvas.py:304
+msgid "Picked color #%02x%02x%02x"
+msgstr "Izbrana barva #%02x%02x%02x"
+
+#: shotnote/capture.py:127
+msgid "No portal and no gnome-screenshot"
+msgstr "Ni portala ni gnome-screenshot"
+
+#: shotnote/capture.py:152
+msgid "Portal failed (%s), trying gnome-screenshot"
+msgstr "Portal ni uspel (%s), poskušam gnome-screenshot"
+
+#: shotnote/capture.py:90
+msgid "Screenshot portal returned code %d without an image."
+msgstr "Portal za zajem je vrnil kodo %d brez slike."
+
+#: shotnote/capture.py:156
+msgid "Screenshot not possible: %s"
+msgstr "Zajem ni mogoč: %s"
+
+#: shotnote/dialogs.py:49
+msgid "Export"
+msgstr "Izvozi"
+
+#: shotnote/dialogs.py:96
+msgid "PNG, JPG, BMP, PDF"
+msgstr "PNG, JPG, BMP, PDF"
+
+#: shotnote/dialogs.py:163
+msgid "Rename"
+msgstr "Preimenuj"
+
+#: shotnote/dialogs.py:163
+msgid "New name:"
+msgstr "Novo ime:"
+
+#: shotnote/dialogs.py:228 shotnote/home.py:412
+msgid "Search groups or screenshots…"
+msgstr "Išči skupino ali posnetek…"
+
+#: shotnote/dialogs.py:48
+msgid "Export to folder"
+msgstr "Izvozi v mapo"
+
+#: shotnote/dialogs.py:90
+msgid "Export as"
+msgstr "Izvozi kot"
+
+#: shotnote/dialogs.py:168
+msgid "A file with this name already exists."
+msgstr "Datoteka s tem imenom že obstaja."
+
+#: shotnote/dialogs.py:219 shotnote/home.py:217
+msgid "No results."
+msgstr "Ni zadetkov."
+
+#: shotnote/dialogs.py:248 shotnote/editor.py:365 shotnote/group_panel.py:91
+msgid "New group…"
+msgstr "Nova skupina…"
+
+#: shotnote/dialogs.py:251 shotnote/group_panel.py:853 shotnote/home.py:423
+msgid "New group"
+msgstr "Nova skupina"
+
+#: shotnote/dialogs.py:251 shotnote/group_panel.py:853 shotnote/home.py:423
+msgid "Group name (e.g. Login guide):"
+msgstr "Ime skupine (npr. Navodila za prijavo):"
+
+#: shotnote/editor.py:79
+msgid "Color/outline"
+msgstr "Barva/obroba"
+
+#: shotnote/editor.py:80
+msgid "Fill"
+msgstr "Polnilo"
+
+#: shotnote/editor.py:81 shotnote/richtext.py:14 shotnote/tools.py:8
+msgid "Text"
+msgstr "Besedilo"
+
+#: shotnote/editor.py:86
+msgid "Thickness"
+msgstr "Debelina"
+
+#: shotnote/editor.py:91 shotnote/richtext.py:47
+msgid "Size"
+msgstr "Velikost"
+
+#: shotnote/editor.py:98
+msgid "Font"
+msgstr "Pisava"
+
+#: shotnote/editor.py:102
+msgid "Dashed"
+msgstr "Črtkano"
+
+#: shotnote/editor.py:104
+msgid "Filled"
+msgstr "Zapolni"
+
+#: shotnote/editor.py:105
+msgid "Double arrow"
+msgstr "Dvojna puščica"
+
+#: shotnote/editor.py:109
+msgid "Opacity %"
+msgstr "Neprosojnost %"
+
+#: shotnote/editor.py:301
+msgid "File"
+msgstr "Datoteka"
+
+#: shotnote/editor.py:320
+msgid "Recent screenshots"
+msgstr "Nedavni posnetki"
+
+#: shotnote/editor.py:325
+msgid "Edit"
+msgstr "Urejanje"
+
+#: shotnote/editor.py:344
+msgid "Image"
+msgstr "Slika"
+
+#: shotnote/editor.py:357
+msgid "View"
+msgstr "Pogled"
+
+#: shotnote/editor.py:364 shotnote/groups.py:76
+msgid "Group"
+msgstr "Skupina"
+
+#: shotnote/editor.py:391
+msgid "Options"
+msgstr "Možnosti"
+
+#: shotnote/editor.py:410 shotnote/home.py:173
+msgid "Language / Jezik"
+msgstr "Jezik / Language"
+
+#: shotnote/editor.py:413
+msgid "Help"
+msgstr "Pomoč"
+
+#: shotnote/editor.py:117
+msgid "Undo"
+msgstr "Razveljavi"
+
+#: shotnote/editor.py:118
+msgid "Redo"
+msgstr "Ponovi"
+
+#: shotnote/editor.py:129
+msgid "Copy and close"
+msgstr "Kopiraj in zapri"
+
+#: shotnote/editor.py:130
+msgid "Copy"
+msgstr "Kopiraj"
+
+#: shotnote/editor.py:131
+msgid "Save as…"
+msgstr "Shrani kot…"
+
+#: shotnote/editor.py:134
+msgid "Fit"
+msgstr "Prilagodi"
+
+#: shotnote/editor.py:246
+msgid "Click = color, Shift = fill, Ctrl = text"
+msgstr "Klik = barva, Shift = polnilo, Ctrl = besedilo"
+
+#: shotnote/editor.py:370
+msgid "Show group panel"
+msgstr "Pokaži ploščo skupine"
+
+#: shotnote/editor.py:371
+msgid "Previous screenshot   (Ctrl+PgUp)"
+msgstr "Prejšnji posnetek   (Ctrl+PgUp)"
+
+#: shotnote/editor.py:372
+msgid "Next screenshot   (Ctrl+PgDn)"
+msgstr "Naslednji posnetek   (Ctrl+PgDn)"
+
+#: shotnote/editor.py:373 shotnote/home.py:381
+msgid "Rename group…"
+msgstr "Preimenuj skupino…"
+
+#: shotnote/editor.py:374 shotnote/home.py:378
+msgid "Stop capturing into the group"
+msgstr "Ustavi zajemanje v skupino"
+
+#: shotnote/editor.py:376 shotnote/home.py:382
+msgid "Export group as PDF…"
+msgstr "Izvozi skupino kot PDF…"
+
+#: shotnote/editor.py:377 shotnote/home.py:383
+msgid "Open group folder"
+msgstr "Odpri mapo skupine"
+
+#: shotnote/editor.py:403 shotnote/home.py:201
+msgid "Automatic (system language)"
+msgstr "Samodejno (jezik sistema)"
+
+#: shotnote/editor.py:737 shotnote/editor.py:413
+msgid "Shortcuts"
+msgstr "Bližnjice"
+
+#: shotnote/editor.py:241
+msgid "Quick colors"
+msgstr "Hitre barve"
+
+#: shotnote/editor.py:302
+msgid "New screenshot – area / window   (Ctrl+N)"
+msgstr "Nov zajem – območje / okno   (Ctrl+N)"
+
+#: shotnote/editor.py:303
+msgid "New screenshot – full screen"
+msgstr "Nov zajem – cel zaslon"
+
+#: shotnote/editor.py:304
+msgid "New screenshot with 3 s delay"
+msgstr "Nov zajem z zamikom 3 s"
+
+#: shotnote/editor.py:305
+msgid "New screenshot with 5 s delay"
+msgstr "Nov zajem z zamikom 5 s"
+
+#: shotnote/editor.py:307
+msgid "Open image…   (Ctrl+O)"
+msgstr "Odpri sliko…   (Ctrl+O)"
+
+#: shotnote/editor.py:308
+msgid "Paste image as object   (Ctrl+V)"
+msgstr "Prilepi sliko kot objekt   (Ctrl+V)"
+
+#: shotnote/editor.py:310
+msgid "Save   (Ctrl+S)"
+msgstr "Shrani   (Ctrl+S)"
+
+#: shotnote/editor.py:311
+msgid "Save as…   (Ctrl+Shift+S)"
+msgstr "Shrani kot…   (Ctrl+Shift+S)"
+
+#: shotnote/editor.py:312
+msgid "Save project with objects (.shotnote)…"
+msgstr "Shrani projekt z objekti (.shotnote)…"
+
+#: shotnote/editor.py:313
+msgid "Copy to clipboard   (Ctrl+C)"
+msgstr "Kopiraj v odložišče   (Ctrl+C)"
+
+#: shotnote/editor.py:314
+msgid "Open screenshots folder"
+msgstr "Odpri mapo s posnetki"
+
+#: shotnote/editor.py:316
+msgid "Print…   (Ctrl+P)"
+msgstr "Natisni…   (Ctrl+P)"
+
+#: shotnote/editor.py:318
+msgid "Close window   (Ctrl+Q)"
+msgstr "Zapri okno   (Ctrl+Q)"
+
+#: shotnote/editor.py:326
+msgid "Undo   (Ctrl+Z)"
+msgstr "Razveljavi   (Ctrl+Z)"
+
+#: shotnote/editor.py:327
+msgid "Redo   (Ctrl+Y)"
+msgstr "Ponovi   (Ctrl+Y)"
+
+#: shotnote/editor.py:329
+msgid "Edit text   (Enter)"
+msgstr "Uredi besedilo   (Enter)"
+
+#: shotnote/editor.py:330
+msgid "Duplicate   (Ctrl+D)"
+msgstr "Podvoji   (Ctrl+D)"
+
+#: shotnote/editor.py:331
+msgid "To front   (PgUp)"
+msgstr "Na vrh   (PgUp)"
+
+#: shotnote/editor.py:332
+msgid "To back   (PgDn)"
+msgstr "Na dno   (PgDn)"
+
+#: shotnote/editor.py:333
+msgid "Delete   (Del)"
+msgstr "Izbriši   (Del)"
+
+#: shotnote/editor.py:335
+msgid "Align left"
+msgstr "Poravnaj levo"
+
+#: shotnote/editor.py:336
+msgid "Align right"
+msgstr "Poravnaj desno"
+
+#: shotnote/editor.py:337
+msgid "Align top"
+msgstr "Poravnaj zgoraj"
+
+#: shotnote/editor.py:338
+msgid "Align bottom"
+msgstr "Poravnaj spodaj"
+
+#: shotnote/editor.py:339
+msgid "Center horizontally"
+msgstr "Poravnaj vodoravno na sredino"
+
+#: shotnote/editor.py:340
+msgid "Center vertically"
+msgstr "Poravnaj navpično na sredino"
+
+#: shotnote/editor.py:341
+msgid "Distribute horizontally (3+)"
+msgstr "Enakomerno razporedi vodoravno (3+)"
+
+#: shotnote/editor.py:342
+msgid "Distribute vertically (3+)"
+msgstr "Enakomerno razporedi navpično (3+)"
+
+#: shotnote/editor.py:345
+msgid "Rotate 90° right"
+msgstr "Zasukaj 90° v desno"
+
+#: shotnote/editor.py:346
+msgid "Rotate 90° left"
+msgstr "Zasukaj 90° v levo"
+
+#: shotnote/editor.py:347
+msgid "Flip horizontally"
+msgstr "Obrni vodoravno"
+
+#: shotnote/editor.py:348
+msgid "Flip vertically"
+msgstr "Obrni navpično"
+
+#: shotnote/editor.py:350
+msgid "Grayscale"
+msgstr "Sivine"
+
+#: shotnote/editor.py:351
+msgid "Invert colors"
+msgstr "Obrni barve"
+
+#: shotnote/editor.py:353
+msgid "Resize…"
+msgstr "Spremeni velikost…"
+
+#: shotnote/editor.py:354
+msgid "Add border / shadow…"
+msgstr "Dodaj obrobo / senco…"
+
+#: shotnote/editor.py:355
+msgid "Torn edge"
+msgstr "Raztrgan rob"
+
+#: shotnote/editor.py:358
+msgid "Zoom in   (Ctrl +)"
+msgstr "Povečaj   (Ctrl +)"
+
+#: shotnote/editor.py:359
+msgid "Zoom out   (Ctrl -)"
+msgstr "Pomanjšaj   (Ctrl -)"
+
+#: shotnote/editor.py:360
+msgid "100 %   (Ctrl+0)"
+msgstr "100 %   (Ctrl+0)"
+
+#: shotnote/editor.py:361
+msgid "Fit to window   (Ctrl+9)"
+msgstr "Prilagodi oknu   (Ctrl+9)"
+
+#: shotnote/editor.py:366
+msgid "Open group…"
+msgstr "Odpri skupino…"
+
+#: shotnote/editor.py:367
+msgid "Add this image to a group…"
+msgstr "Dodaj to sliko v skupino…"
+
+#: shotnote/editor.py:392
+msgid "Copy to clipboard automatically after capture"
+msgstr "Samodejno kopiraj v odložišče po zajemu"
+
+#: shotnote/editor.py:393
+msgid "Save automatically after capture"
+msgstr "Samodejno shrani po zajemu"
+
+#: shotnote/editor.py:394
+msgid "Choose save folder…"
+msgstr "Izberi mapo za shranjevanje…"
+
+#: shotnote/editor.py:396 shotnote/home.py:154
+msgid "PrtSc key opens ShotNote"
+msgstr "Tipka PrtSc odpre ShotNote"
+
+#: shotnote/editor.py:755 shotnote/group_panel.py:311 shotnote/group_panel.py:322
+msgid "Error: %s"
+msgstr "Napaka: %s"
+
+#: shotnote/group_panel.py:67 shotnote/group_panel.py:107
+msgid "Hide panel"
+msgstr "Skrij ploščo"
+
+#: shotnote/group_panel.py:77
+msgid "Search groups…"
+msgstr "Išči skupino…"
+
+#: shotnote/group_panel.py:116
+msgid "Every new screenshot (also with PrtSc) is added to the end of this group."
+msgstr "Vsak nov posnetek (tudi s PrtSc) se doda na konec te skupine."
+
+#: shotnote/group_panel.py:121
+msgid "Search screenshots…"
+msgstr "Išči posnetek…"
+
+#: shotnote/group_panel.py:156
+msgid "New screenshot in this group"
+msgstr "Nov posnetek v to skupino"
+
+#: shotnote/group_panel.py:163
+msgid "Drag screenshots onto a group to move them (hold Ctrl to copy). Click opens the group."
+msgstr "Povleci posnetke na skupino: premik (s Ctrl kopija). Klik odpre skupino."
+
+#: shotnote/group_panel.py:200
+msgid "Drag to reorder or onto another group (hold Ctrl to copy)"
+msgstr "Povleci za preurejanje ali na drugo skupino (s Ctrl kopija)"
+
+#: shotnote/group_panel.py:406
+msgid "Open group"
+msgstr "Odpri skupino"
+
+#: shotnote/group_panel.py:413
+msgid "Add this image to a group"
+msgstr "Dodaj to sliko v skupino"
+
+#: shotnote/group_panel.py:521
+msgid "Move to group"
+msgstr "Premakni v skupino"
+
+#: shotnote/group_panel.py:521
+msgid "Copy to group"
+msgstr "Kopiraj v skupino"
+
+#: shotnote/group_panel.py:659
+msgid "Discard"
+msgstr "Zavrzi"
+
+#: shotnote/group_panel.py:770
+msgid "Rename screenshot"
+msgstr "Preimenuj posnetek"
+
+#: shotnote/group_panel.py:770
+msgid "New screenshot name:"
+msgstr "Novo ime posnetka:"
+
+#: shotnote/group_panel.py:819
+msgid "The screenshot is in the trash."
+msgstr "Posnetek je v smeteh."
+
+#: shotnote/group_panel.py:875 shotnote/group_panel.py:106 shotnote/home.py:348
+msgid "Rename group"
+msgstr "Preimenuj skupino"
+
+#: shotnote/group_panel.py:875 shotnote/home.py:348
+msgid "New group name:"
+msgstr "Novo ime skupine:"
+
+#: shotnote/group_panel.py:897 shotnote/group_panel.py:841
+msgid "Capturing into the group has stopped."
+msgstr "Zajemanje v skupino je ustavljeno."
+
+#: shotnote/group_panel.py:71
+msgid "Click a group and this screenshot goes to its end."
+msgstr "Klikni skupino in ta posnetek gre na njen konec."
+
+#: shotnote/group_panel.py:115
+msgid "New screenshots go here"
+msgstr "Novi posnetki gredo sem"
+
+#: shotnote/group_panel.py:135
+msgid ""
+"The group is empty.\n"
+"Take a screenshot with +."
+msgstr ""
+"Skupina je prazna.\n"
+"Naredi posnetek s +."
+
+#: shotnote/group_panel.py:147
+msgid "Move up (Alt+↑)"
+msgstr "Premakni gor (Alt+↑)"
+
+#: shotnote/group_panel.py:148
+msgid "Move down (Alt+↓)"
+msgstr "Premakni dol (Alt+↓)"
+
+#: shotnote/group_panel.py:149
+msgid "Rename screenshot (F2)"
+msgstr "Preimenuj posnetek (F2)"
+
+#: shotnote/group_panel.py:150
+msgid "Delete screenshot (to trash)"
+msgstr "Izbriši posnetek (v smeti)"
+
+#: shotnote/group_panel.py:162
+msgid "Other groups"
+msgstr "Druge skupine"
+
+#: shotnote/group_panel.py:177
+msgid "Export PDF"
+msgstr "Izvozi PDF"
+
+#: shotnote/group_panel.py:179
+msgid "Open folder"
+msgstr "Odpri mapo"
+
+#: shotnote/group_panel.py:301 shotnote/group_panel.py:339 shotnote/home.py:566
+msgid "Added to “%s”: %d"
+msgstr "Dodano v »%s«: %d"
+
+#: shotnote/group_panel.py:655
+msgid "The current screenshot is not in any group."
+msgstr "Trenutni posnetek ni v nobeni skupini."
+
+#: shotnote/group_panel.py:657
+msgid "If you continue, it will be discarded."
+msgstr "Če nadaljuješ, se zavrže."
+
+#: shotnote/group_panel.py:661 shotnote/group_panel.py:63 shotnote/home.py:315
+msgid "Add to group"
+msgstr "Dodaj v skupino"
+
+#: shotnote/group_panel.py:700 shotnote/groups.py:197
+msgid "Screenshot %d"
+msgstr "Posnetek %d"
+
+#: shotnote/group_panel.py:706
+msgid "Added to group “%s” as screenshot %d."
+msgstr "Dodano v skupino »%s« kot %d. posnetek."
+
+#: shotnote/group_panel.py:775
+msgid "Renamed to “%s”."
+msgstr "Preimenovano v »%s«."
+
+#: shotnote/group_panel.py:801
+msgid "Delete screenshot “%s”?"
+msgstr "Izbrišem posnetek »%s«?"
+
+#: shotnote/group_panel.py:803
+msgid "Delete %d screenshots?"
+msgstr "Izbrišem %d posnetkov?"
+
+#: shotnote/group_panel.py:804
+msgid "The .shotnote and .png files go to the trash."
+msgstr "Datoteke .shotnote in .png gredo v smeti."
+
+#: shotnote/group_panel.py:819
+msgid "Screenshots moved to trash: %d"
+msgstr "Posnetkov v smeteh: %d"
+
+#: shotnote/group_panel.py:869
+msgid "Group “%s” created. New screenshots go into it."
+msgstr "Skupina »%s« je ustvarjena. Novi posnetki gredo vanjo."
+
+#: shotnote/group_panel.py:873 shotnote/group_panel.py:901
+msgid "No group is open."
+msgstr "Ni odprte skupine."
+
+#: shotnote/group_panel.py:904 shotnote/home.py:353
+msgid "Export group as PDF"
+msgstr "Izvozi skupino kot PDF"
+
+#: shotnote/group_panel.py:387
+msgid "Add to “%s”"
+msgstr "Dodaj v »%s«"
+
+#: shotnote/group_panel.py:475 shotnote/home.py:328
+msgid "Copying failed."
+msgstr "Kopiranje ni uspelo."
+
+#: shotnote/group_panel.py:479
+msgid "Rename…   (F2)"
+msgstr "Preimenuj…   (F2)"
+
+#: shotnote/group_panel.py:481 shotnote/home.py:338
+msgid "Copy to clipboard"
+msgstr "Kopiraj v odložišče"
+
+#: shotnote/group_panel.py:482 shotnote/home.py:339
+msgid "Export as…"
+msgstr "Izvozi kot…"
+
+#: shotnote/group_panel.py:484 shotnote/group_panel.py:507
+msgid "Move to another group…"
+msgstr "Premakni v drugo skupino…"
+
+#: shotnote/group_panel.py:485 shotnote/group_panel.py:508
+msgid "Copy to another group…"
+msgstr "Kopiraj v drugo skupino…"
+
+#: shotnote/group_panel.py:486
+msgid "Duplicate in this group"
+msgstr "Podvoji v tej skupini"
+
+#: shotnote/group_panel.py:487 shotnote/home.py:340
+msgid "Show in folder"
+msgstr "Pokaži v mapi"
+
+#: shotnote/group_panel.py:489 shotnote/group_panel.py:511 shotnote/home.py:343
+msgid "Delete (to trash)…"
+msgstr "Izbriši (v smeti)…"
+
+#: shotnote/group_panel.py:509 shotnote/home.py:582
+msgid "Export to folder…"
+msgstr "Izvozi v mapo…"
+
+#: shotnote/group_panel.py:518 shotnote/home.py:571
+msgid "Exported %d images to %s"
+msgstr "Izvoženih %d slik v %s"
+
+#: shotnote/group_panel.py:530 shotnote/group_panel.py:294 shotnote/group_panel.py:336
+msgid "Moved to “%s”: %d"
+msgstr "Premaknjeno v »%s«: %d"
+
+#: shotnote/group_panel.py:530 shotnote/group_panel.py:294 shotnote/group_panel.py:336
+msgid "Copied to “%s”: %d"
+msgstr "Kopirano v »%s«: %d"
+
+#: shotnote/group_panel.py:540
+msgid "(copy)"
+msgstr "(kopija)"
+
+#: shotnote/group_panel.py:656
+msgid "Add it to group “%s” before opening another one?"
+msgstr "Ga dodam v skupino »%s«, preden odprem drugega?"
+
+#: shotnote/group_panel.py:841
+msgid "New screenshots go into group “%s”."
+msgstr "Novi posnetki gredo v skupino »%s«."
+
+#: shotnote/group_panel.py:917 shotnote/home.py:365
+msgid "Exported %d pages: %s"
+msgstr "Izvoženo %d strani: %s"
+
+#: shotnote/group_panel.py:472 shotnote/home.py:324
+msgid "Exported: %s"
+msgstr "Izvoženo: %s"
+
+#: shotnote/group_panel.py:505
+msgid "Selected screenshots: %d"
+msgstr "Izbranih posnetkov: %d"
+
+#: shotnote/groups.py:95
+msgid "A group with this name already exists."
+msgstr "Skupina s tem imenom že obstaja."
+
+#: shotnote/home.py:124
+msgid "Edit a screenshot"
+msgstr "Uredi posnetek"
+
+#: shotnote/home.py:126
+msgid "Pick a recent screenshot or drop an image here"
+msgstr "Izberi nedavni posnetek ali povleci sliko sem"
+
+#: shotnote/home.py:137
+msgid "Take a screenshot…"
+msgstr "Naredi posnetek…"
+
+#: shotnote/home.py:140
+msgid "Open image…"
+msgstr "Odpri sliko…"
+
+#: shotnote/home.py:331
+msgid "The file is moved to the trash."
+msgstr "Datoteka gre v smeti."
+
+#: shotnote/home.py:403
+msgid "New screenshots no longer go into the group."
+msgstr "Novi posnetki ne gredo več v skupino."
+
+#: shotnote/home.py:574
+msgid "The files go to the trash."
+msgstr "Datoteke gredo v smeti."
+
+#: shotnote/home.py:295
+msgid "No screenshots yet."
+msgstr "Ni še posnetkov."
+
+#: shotnote/home.py:331
+msgid "Delete “%s”?"
+msgstr "Izbrišem »%s«?"
+
+#: shotnote/home.py:335
+msgid "Open in editor"
+msgstr "Uredi"
+
+#: shotnote/home.py:336 shotnote/home.py:581
+msgid "Add to group…"
+msgstr "Dodaj v skupino…"
+
+#: shotnote/home.py:342
+msgid "Rename…"
+msgstr "Preimenuj…"
+
+#: shotnote/home.py:369
+msgid "Delete group “%s”?"
+msgstr "Izbrišem skupino »%s«?"
+
+#: shotnote/home.py:369
+msgid "The folder with %d screenshots is moved to the trash."
+msgstr "Mapa s %d posnetki gre v smeti."
+
+#: shotnote/home.py:385
+msgid "Delete group (to trash)…"
+msgstr "Izbriši skupino (v smeti)…"
+
+#: shotnote/home.py:394
+msgid "Screenshot groups"
+msgstr "Skupine posnetkov"
+
+#: shotnote/home.py:402
+msgid "Stop"
+msgstr "Ustavi"
+
+#: shotnote/home.py:406
+msgid "Active: <b>%s</b>"
+msgstr "Aktivna: <b>%s</b>"
+
+#: shotnote/home.py:574
+msgid "Delete %d images?"
+msgstr "Izbrišem %d slik?"
+
+#: shotnote/home.py:630
+msgid "Delete %d groups?"
+msgstr "Izbrišem %d skupin?"
+
+#: shotnote/home.py:631
+msgid "The folders with %d screenshots in total go to the trash."
+msgstr "Mape s skupaj %d posnetki gredo v smeti."
+
+#: shotnote/home.py:642
+msgid "Delete groups (to trash)…"
+msgstr "Izbriši skupine (v smeti)…"
+
+#: shotnote/home.py:654 shotnote/home.py:308
+msgid "Error"
+msgstr "Napaka"
+
+#: shotnote/home.py:249
+msgid ""
+"%s\n"
+"Drop screenshots here to add them."
+msgstr ""
+"%s\n"
+"Povleci posnetke sem, da jih dodaš."
+
+#: shotnote/home.py:319
+msgid "Added to group “%s”."
+msgstr "Dodano v skupino »%s«."
+
+#: shotnote/home.py:379
+msgid "New screenshots go into this group"
+msgstr "Novi posnetki gredo v to skupino"
+
+#: shotnote/home.py:579
+msgid "Selected images: %d"
+msgstr "Izbranih slik: %d"
+
+#: shotnote/home.py:614
+msgid "Merge %d groups into “%s”?"
+msgstr "Združim %d skupin v »%s«?"
+
+#: shotnote/home.py:615
+msgid "The screenshots of the other groups (%d) go to the end of “%s”; the empty folders go to the trash."
+msgstr "Posnetki ostalih skupin (%d) gredo na konec skupine »%s«, prazne mape v smeti."
+
+#: shotnote/home.py:638
+msgid "Selected groups: %d"
+msgstr "Izbranih skupin: %d"
+
+#: shotnote/home.py:640
+msgid "Merge into “%s”…"
+msgstr "Združi v »%s«…"
+
+#: shotnote/home.py:663
+msgid "Cannot open image"
+msgstr "Slike ni mogoče odpreti"
+
+#: shotnote/main.py:24
+msgid "Screenshots with annotations"
+msgstr "Zajem zaslona z oznakami"
+
+#: shotnote/main.py:25
+msgid "image or .shotnote project to open"
+msgstr "slika ali projekt .shotnote, ki se odpre"
+
+#: shotnote/main.py:26
+msgid "show the start screen"
+msgstr "pokaži začetni zaslon"
+
+#: shotnote/main.py:27
+msgid "capture the full screen"
+msgstr "zajemi cel zaslon"
+
+#: shotnote/main.py:28
+msgid "wait S seconds before capturing"
+msgstr "pred zajemom počakaj S sekund"
+
+#: shotnote/prtsc.py:53
+msgid "Shortcut can only be set on GNOME/Zorin. Set it manually in your keyboard settings."
+msgstr "Bližnjico je mogoče nastaviti samo v GNOME/Zorin. Nastavi jo ročno v nastavitvah tipkovnice."
+
+#: shotnote/prtsc.py:97
+msgid "The PrtSc key opens GNOME's screenshot again."
+msgstr "Tipka PrtSc spet odpre GNOME-ov zajem zaslona."
+
+#: shotnote/prtsc.py:51
+msgid "Set the shortcut yourself in Settings › Keyboard › Custom Shortcuts, key PrtSc, command: %s"
+msgstr "Bližnjico nastavi sam v Nastavitve › Tipkovnica › Bližnjice po meri, tipka PrtSc, ukaz: %s"
+
+#: shotnote/prtsc.py:86
+msgid "The PrtSc key now opens ShotNote. GNOME's screenshot stays on Shift+PrtSc and Alt+PrtSc."
+msgstr "Tipka PrtSc zdaj odpre ShotNote. GNOME-ov zajem ostane na Shift+PrtSc in Alt+PrtSc."
+
+#: shotnote/richtext.py:43
+msgid "Text color"
+msgstr "Barva besedila"
+
+#: shotnote/richtext.py:31
+msgid "Bold (Ctrl+B)"
+msgstr "Krepko (Ctrl+B)"
+
+#: shotnote/richtext.py:31
+msgid "Italic (Ctrl+I)"
+msgstr "Ležeče (Ctrl+I)"
+
+#: shotnote/richtext.py:32
+msgid "Underline (Ctrl+U)"
+msgstr "Podčrtano (Ctrl+U)"
+
+#: shotnote/richtext.py:32
+msgid "Strikethrough"
+msgstr "Prečrtano"
+
+#: shotnote/richtext.py:52
+msgid "Clear formatting"
+msgstr "Počisti oblikovanje"
+
+#: shotnote/richtext.py:78
+msgid "Select part of the text and format it. Ctrl+Enter = confirm."
+msgstr "Izberi del besedila in ga oblikuj. Ctrl+Enter = potrdi."
+
+#: shotnote/tools.py:45
+msgid ""
+"Tools:  V select · B bubble · T text · A arrow · L line · R rectangle\n"
+"        E ellipse · N number · P pen · H highlighter · O highlight area\n"
+"        F spotlight · X pixelate · U blur · M magnifier · I color picker · C crop\n"
+"\n"
+"File:     Ctrl+N new screenshot · Ctrl+O open · Ctrl+S quick save · Ctrl+P print\n"
+"          (Save as… with .shotnote keeps all objects for later editing)\n"
+"          Ctrl+Shift+S save as · Ctrl+C copy · Ctrl+V paste image\n"
+"Select:   click, Ctrl+click or Shift+click (several objects), drag on empty space = selection box\n"
+"          Ctrl+A select all\n"
+"Edit:     Ctrl+Z undo · Ctrl+Y or Ctrl+Shift+Z redo\n"
+"          Ctrl+D duplicate · Del delete · Enter/F2/double-click edit text\n"
+"          Arrow keys move (Shift = 10 px) · PgUp/PgDn bring to front/send to back · Esc cancel\n"
+"View:     Ctrl + mouse wheel zoom · Ctrl+0 100 % · Ctrl+9 fit\n"
+"Group:    Ctrl+PgUp/PgDn previous/next screenshot · Alt+↑/↓ move screenshot\n"
+"          in the list: Ctrl+click / Shift+click select several · Ctrl+A select all\n"
+"          drag onto another group = move (Ctrl = copy) · F2 rename · Del delete\n"
+"In the text window: Ctrl+Enter confirms."
+msgstr ""
+"Orodja:  V izberi · B oblaček · T besedilo · A puščica · L črta · R pravokotnik\n"
+"         E elipsa · N številka · P svinčnik · H marker · O označi območje\n"
+"         F žaromet · X pikseliraj · U zamegli · M lupa · I pipeta · C obreži\n"
+"\n"
+"Datoteka:  Ctrl+N nov zajem · Ctrl+O odpri · Ctrl+S hitro shrani · Ctrl+P natisni\n"
+"           (Shrani kot… z .shotnote ohrani vse objekte za kasnejše urejanje)\n"
+"           Ctrl+Shift+S shrani kot · Ctrl+C kopiraj · Ctrl+V prilepi sliko\n"
+"Izbira:    klik, Ctrl+klik ali Shift+klik (več objektov), povleci po praznem = okvir za izbor\n"
+"           Ctrl+A izberi vse\n"
+"Urejanje:  Ctrl+Z razveljavi · Ctrl+Y ali Ctrl+Shift+Z ponovi\n"
+"           Ctrl+D podvoji · Del izbriši · Enter/F2/dvoklik uredi besedilo\n"
+"           Puščice premik (Shift = 10 px) · PgUp/PgDn na vrh/na dno · Esc prekliči\n"
+"Pogled:    Ctrl + kolesce zoom · Ctrl+0 100 % · Ctrl+9 prilagodi\n"
+"Skupina:   Ctrl+PgUp/PgDn prejšnji/naslednji posnetek · Alt+↑/↓ premakni posnetek\n"
+"           na seznamu: Ctrl+klik / Shift+klik izbere več · Ctrl+A izberi vse\n"
+"           povleci na drugo skupino = premik (Ctrl = kopija) · F2 preimenuj · Del izbriši\n"
+"V oknu za besedilo: Ctrl+Enter potrdi."
+
+#: shotnote/tools.py:28
+msgid "Click an object to select it, drag to move, use handles to resize. Double-click = edit text. Right-click = menu."
+msgstr "Klikni objekt za izbiro, povleci za premik, ročaje za velikost. Dvoklik = uredi besedilo. Desni klik = meni."
+
+#: shotnote/tools.py:29
+msgid "Drag the bubble frame (or click), type the text. Drag the orange dot to point the tail."
+msgstr "Povleci okvir oblačka (ali klikni), vpiši besedilo. Oranžno piko povleci, da obrneš repek."
+
+#: shotnote/tools.py:30
+msgid "Click where you want the text."
+msgstr "Klikni, kamor želiš besedilo."
+
+#: shotnote/tools.py:31
+msgid "Click to place a numbered marker."
+msgstr "Klikni za oštevilčeno oznako."
+
+#: shotnote/tools.py:32
+msgid "Drag over a sensitive area (pixelate)."
+msgstr "Povleci čez občutljivo območje (pikseliraj)."
+
+#: shotnote/tools.py:33
+msgid "Drag over the area you want to blur."
+msgstr "Povleci čez območje, ki ga želiš zamegliti."
+
+#: shotnote/tools.py:34
+msgid "Drag a circle/ellipse: shows a 2× zoom of the area underneath."
+msgstr "Povleci krog/elipso: prikaže 2× povečavo območja pod njo."
+
+#: shotnote/tools.py:35
+msgid "Click a color in the image. Click = color, Shift = fill, Ctrl = text."
+msgstr "Klikni barvo na sliki. Klik = barva, Shift = polnilo, Ctrl = besedilo."
+
+#: shotnote/tools.py:36
+msgid "Drag the area you want to keep."
+msgstr "Povleci območje, ki ga želiš obdržati."
+
+#: shotnote/tools.py:37
+msgid "Drag the area you want to highlight (the rest is dimmed)."
+msgstr "Povleci območje, ki ga želiš osvetliti (ostalo se zatemni)."
+
+#: shotnote/tools.py:38
+msgid "Drag a semi-transparent highlighted area."
+msgstr "Povleci polprosojno označeno območje."
+
+#: shotnote/tools.py:39
+msgid "Drag an arrow. Shift = straight/45°."
+msgstr "Povleci puščico. Shift = ravno/45°."
+
+#: shotnote/tools.py:40
+msgid "Drag a line. Shift = straight/45°."
+msgstr "Povleci črto. Shift = ravno/45°."
+
+#: shotnote/tools.py:41
+msgid "Drag a rectangle. Shift = square."
+msgstr "Povleci pravokotnik. Shift = kvadrat."
+
+#: shotnote/tools.py:42
+msgid "Drag an ellipse. Shift = circle."
+msgstr "Povleci elipso. Shift = krog."
+
+#: shotnote/tools.py:7
+msgid "Bubble"
+msgstr "Oblaček"
+
+#: shotnote/tools.py:9
+msgid "Arrow"
+msgstr "Puščica"
+
+#: shotnote/tools.py:10
+msgid "Line"
+msgstr "Črta"
+
+#: shotnote/tools.py:11
+msgid "Rectangle"
+msgstr "Pravokotnik"
+
+#: shotnote/tools.py:12
+msgid "Ellipse"
+msgstr "Elipsa"
+
+#: shotnote/tools.py:13
+msgid "Number"
+msgstr "Številka"
+
+#: shotnote/tools.py:14
+msgid "Pen"
+msgstr "Svinčnik"
+
+#: shotnote/tools.py:15
+msgid "Highlighter"
+msgstr "Marker"
+
+#: shotnote/tools.py:16
+msgid "Highlight area"
+msgstr "Označi območje"
+
+#: shotnote/tools.py:17
+msgid "Spotlight"
+msgstr "Žaromet"
+
+#: shotnote/tools.py:18
+msgid "Pixelate"
+msgstr "Pikseliraj"
+
+#: shotnote/tools.py:19
+msgid "Blur"
+msgstr "Zamegli"
+
+#: shotnote/tools.py:20
+msgid "Magnifier"
+msgstr "Lupa"
+
+#: shotnote/tools.py:21
+msgid "Color picker"
+msgstr "Pipeta"
+
+#: shotnote/tools.py:22
+msgid "Crop"
+msgstr "Obreži"
+
+#~ msgid "Moved to “%s”."
+#~ msgstr "Premaknjeno v »%s«."
+
+#~ msgid "Copied to “%s”."
+#~ msgstr "Kopirano v »%s«."
+
+#~ msgid "Drag to reorder"
+#~ msgstr "Povleci za preurejanje"
+
+#~ msgid "The .shotnote and .png files are moved to the trash."
+#~ msgstr "Datoteki .shotnote in .png gresta v smeti."
+
+#~ msgid "(no groups)"
+#~ msgstr "(ni skupin)"
+
+#~ msgid ""
+#~ "Tools:  V select · B bubble · T text · A arrow · L line · R rectangle\n"
+#~ "        E ellipse · N number · P pen · H highlighter · O highlight area\n"
+#~ "        F spotlight · X pixelate · U blur · M magnifier · I color picker · C crop\n"
+#~ "\n"
+#~ "File:     Ctrl+N new screenshot · Ctrl+O open · Ctrl+S quick save · Ctrl+P print\n"
+#~ "          (Save as… with .shotnote keeps all objects for later editing)\n"
+#~ "          Ctrl+Shift+S save as · Ctrl+C copy · Ctrl+V paste image\n"
+#~ "Select:   click, Shift+click (several objects), drag on empty space = selection box\n"
+#~ "          Ctrl+A select all\n"
+#~ "Edit:     Ctrl+Z undo · Ctrl+Y or Ctrl+Shift+Z redo\n"
+#~ "          Ctrl+D duplicate · Del delete · Enter/F2/double-click edit text\n"
+#~ "          Arrow keys move (Shift = 10 px) · PgUp/PgDn bring to front/send to back · Esc cancel\n"
+#~ "View:     Ctrl + mouse wheel zoom · Ctrl+0 100 % · Ctrl+9 fit\n"
+#~ "Group:    Ctrl+PgUp/PgDn previous/next screenshot · Alt+↑/↓ move screenshot\n"
+#~ "          in the list: F2 rename · Del delete\n"
+#~ "In the text window: Ctrl+Enter confirms."
+#~ msgstr ""
+#~ "Orodja:  V izberi · B oblaček · T besedilo · A puščica · L črta · R pravokotnik\n"
+#~ "         E elipsa · N številka · P svinčnik · H marker · O označi območje\n"
+#~ "         F žaromet · X pikseliraj · U zamegli · M lupa · I pipeta · C obreži\n"
+#~ "\n"
+#~ "Datoteka:  Ctrl+N nov zajem · Ctrl+O odpri · Ctrl+S hitro shrani · Ctrl+P natisni\n"
+#~ "           (Shrani kot… z .shotnote ohrani vse objekte za kasnejše urejanje)\n"
+#~ "           Ctrl+Shift+S shrani kot · Ctrl+C kopiraj · Ctrl+V prilepi sliko\n"
+#~ "Izbira:    klik, Shift+klik (več objektov), povleci po praznem = okvir za izbor\n"
+#~ "           Ctrl+A izberi vse\n"
+#~ "Urejanje:  Ctrl+Z razveljavi · Ctrl+Y ali Ctrl+Shift+Z ponovi\n"
+#~ "           Ctrl+D podvoji · Del izbriši · Enter/F2/dvoklik uredi besedilo\n"
+#~ "           Puščice premik (Shift = 10 px) · PgUp/PgDn na vrh/na dno · Esc prekliči\n"
+#~ "Pogled:    Ctrl + kolesce zoom · Ctrl+0 100 % · Ctrl+9 prilagodi\n"
+#~ "Skupina:   Ctrl+PgUp/PgDn prejšnji/naslednji posnetek · Alt+↑/↓ premakni posnetek\n"
+#~ "           na seznamu: F2 preimenuj · Del izbriši\n"
+#~ "V oknu za besedilo: Ctrl+Enter potrdi."
+
+#~ msgid "Installed: %s"
+#~ msgstr "Nameščeno: %s"
+
+#~ msgid "Launcher: %s"
+#~ msgstr "Zagonska ikona: %s"
+
+#~ msgid "PrtSc key: in the app, Options > PrtSc key opens ShotNote (or on the start screen)."
+#~ msgstr "Tipka PrtSc: v programu Možnosti > Tipka PrtSc odpre ShotNote (ali na začetnem zaslonu)."
+

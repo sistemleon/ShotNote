@@ -1,0 +1,26 @@
+[Desktop Entry]
+Type=Application
+Name=ShotNote
+GenericName=Screenshot Annotator
+GenericName[sl]=Urejevalnik posnetkov zaslona
+Comment=Take screenshots and annotate them with arrows, bubbles and text
+Comment[sl]=Zajem zaslona z oznakami: puščice, oblački in besedilo
+Keywords=screenshot;capture;annotate;arrow;highlight;blur;markup;
+Keywords[sl]=posnetek;zaslon;zajem;oznake;puščica;oblaček;zamegli;
+Exec=shotnote --home %F
+Icon=io.github.sistemleon.ShotNote
+Terminal=false
+StartupNotify=true
+Categories=Graphics;2DGraphics;RasterGraphics;
+MimeType=application/x-shotnote;image/png;image/jpeg;image/bmp;image/gif;image/webp;
+Actions=area;full;
+
+[Desktop Action area]
+Name=Capture Area or Window
+Name[sl]=Zajem območja ali okna
+Exec=shotnote
+
+[Desktop Action full]
+Name=Capture Full Screen
+Name[sl]=Zajem celega zaslona
+Exec=shotnote --full
