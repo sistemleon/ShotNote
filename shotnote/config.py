@@ -4,7 +4,7 @@ import os
 
 
 APP_ID = "io.github.sistemleon.ShotNote"
-VERSION = "1.0.0"
+VERSION = "1.0.1"
 
 
 def data_dir():
