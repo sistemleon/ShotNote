@@ -55,10 +55,10 @@ HOME_GRADIENTS = [
 ]
 
 HOME_CSS = b"""
-.sn-home { background: #fafafa; }
-.sn-title { font-size: 22pt; font-weight: bold; color: #2e2e2e; }
-.sn-sub { color: #555; }
-.sn-empty { color: #888; }
+.sn-home { background: @theme_base_color; }
+.sn-title { font-size: 22pt; font-weight: bold; color: @theme_fg_color; }
+.sn-sub { color: alpha(@theme_fg_color, 0.75); }
+.sn-empty { color: alpha(@theme_fg_color, 0.55); }
 .sn-btn { border-radius: 22px; padding: 10px 30px; font-weight: bold; }
 .sn-thumb { background: transparent; border: none; box-shadow: none; padding: 0; }
 .sn-thumb:hover { opacity: 0.85; }
