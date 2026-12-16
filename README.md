@@ -59,6 +59,10 @@ shotnote --home       start screen with recent screenshots and groups
 The ShotNote icon in the app menu opens the start screen. All keyboard shortcuts are
 in the app under **Help › Shortcuts**.
 
+**Back and forward.** The back/forward buttons on the side of the mouse (or Alt+← / Alt+→)
+move between the screenshots you opened in the editor, like in a web browser. Back from the
+first one takes you to the start screen, and forward from there returns you to the editor.
+
 **PrtSc key.** Turn on **Options › PrtSc key opens ShotNote** (or the switch on the start
 screen). GNOME's own screenshot tool stays on Shift+PrtSc and Alt+PrtSc, and turning the
 switch off gives PrtSc back. In the Flatpak version the app cannot change system shortcuts;

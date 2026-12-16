@@ -35,3 +35,28 @@ def set_app_icon(win):
         win.set_icon(GdkPixbuf.Pixbuf.new_from_file(svg))  # zagon iz izvorne kode, brez namestitve
     except GLib.Error:
         win.set_icon_name("applets-screenshooter")
+
+
+BACK_BUTTON, FORWARD_BUTTON = 8, 9  # stranska gumba na miški
+
+
+def nav_gesture(window, on_back, on_forward):
+    """Stranska gumba miške (nazaj/naprej) kjerkoli v oknu.
+
+    Gesti delujeta v fazi zajemanja, zato ju dobi okno, preden dogodek pride do gradnika pod kazalcem.
+    Vsaka posluša samo svoj gumb, zato običajni kliki ostanejo nedotaknjeni.
+    Vrnjene geste je treba hraniti, sicer jih pobere smetar.
+    """
+    gestures = []
+    for button, cb in ((BACK_BUTTON, on_back), (FORWARD_BUTTON, on_forward)):
+        g = Gtk.GestureMultiPress.new(window)
+        g.set_button(button)
+        g.set_propagation_phase(Gtk.PropagationPhase.CAPTURE)
+
+        def pressed(gesture, n_press, x, y, cb=cb):
+            gesture.set_state(Gtk.EventSequenceState.CLAIMED)
+            GLib.idle_add(lambda: cb() and False)
+
+        g.connect("pressed", pressed)
+        gestures.append(g)
+    return gestures

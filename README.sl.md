@@ -39,6 +39,10 @@ shotnote --home       začetni zaslon z nedavnimi posnetki in skupinami
 Ikona ShotNote v meniju aplikacij odpre začetni zaslon. Vse bližnjice so v programu pod
 **Pomoč › Bližnjice**.
 
+**Nazaj in naprej.** Stranska gumba miške nazaj/naprej (ali Alt+← / Alt+→) te premikata med
+posnetki, ki si jih odprl v urejevalniku, kot v brskalniku. Nazaj s prvega te pelje na začetni
+zaslon, naprej od tam pa nazaj v urejevalnik.
+
 **Tipka PrtSc.** Vklopi **Možnosti › Tipka PrtSc odpre ShotNote** (ali stikalo na začetnem
 zaslonu). GNOME-ov zajem ostane na Shift+PrtSc in Alt+PrtSc; ko stikalo izklopiš, dobi
 PrtSc nazaj. V različici Flatpak program sistemskih bližnjic ne more spreminjati, zato jo

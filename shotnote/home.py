@@ -5,7 +5,7 @@ import os
 import cairo
 from gi.repository import Gdk, GdkPixbuf, Gio, GLib, Gtk, Pango
 
-from .app import set_app_icon, window_closed, window_opened
+from .app import nav_gesture, set_app_icon, window_closed, window_opened
 from .capture import capture
 from .config import APP_NAME, CFG, IMAGE_EXT, SAVE_DIR
 from .dialogs import (
@@ -99,10 +99,13 @@ class Home(Gtk.Window):
 
     TW, TH, PAD = 260, 150, 20  # velikost okvirja sličice in rob preliva
 
-    def __init__(self):
+    def __init__(self, forward_path=None, nav_state=None):
         super().__init__(title=APP_NAME)
         window_opened()
         OPEN_WINDOWS.append(self)
+        self.forward_path = forward_path  # posnetek, v katerega vodi gumb naprej
+        self.nav_state = nav_state  # zgodovina urejevalnika (nazaj, naprej), ki se ob vrnitvi obnovi
+        self.nav_gesture = nav_gesture(self, lambda: None, self.nav_go_forward)
         self.connect("destroy", self.on_destroy)
         self.set_default_size(1000, 760)
         self.set_position(Gtk.WindowPosition.CENTER)
@@ -656,7 +659,8 @@ class Home(Gtk.Window):
 
     def open_path(self, path, temp=False):
         try:
-            Editor(path, temp_source=temp, fresh=temp).present()
+            ed = Editor(path, temp_source=temp, fresh=temp)
+            ed.present()
         except Exception as ex:  # noqa: BLE001
             d = Gtk.MessageDialog(
                 transient_for=self, modal=True, message_type=Gtk.MessageType.ERROR,
@@ -667,6 +671,7 @@ class Home(Gtk.Window):
             d.destroy()
             return
         self.destroy()
+        return ed
 
     def take_screenshot(self):
         self.hide()
@@ -704,8 +709,19 @@ class Home(Gtk.Window):
                 self.open_path(path)
                 return
 
+    def nav_go_forward(self):
+        if not (self.forward_path and os.path.isfile(self.forward_path)):
+            return
+        ed = self.open_path(self.forward_path)
+        if ed is not None and self.nav_state:
+            ed.nav_back, ed.nav_fwd = (list(x) for x in self.nav_state)
+
     def on_key(self, w, ev):
         ctrl = ev.state & Gdk.ModifierType.CONTROL_MASK
+        alt = ev.state & Gdk.ModifierType.MOD1_MASK
+        if ev.keyval == Gdk.KEY_Forward or (alt and ev.keyval == Gdk.KEY_Right):
+            self.nav_go_forward()
+            return True
         if ev.keyval == Gdk.KEY_Escape:
             if self.picked or self.picked_groups:
                 self.picked, self.picked_groups = [], []

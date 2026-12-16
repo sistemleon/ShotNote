@@ -8,7 +8,7 @@ import cairo
 from gi.repository import Gdk, GdkPixbuf, Gio, GLib, Gtk, Pango
 
 from .actions import ActionsMixin
-from .app import IMAGES, set_app_icon, window_closed, window_opened
+from .app import IMAGES, nav_gesture, set_app_icon, window_closed, window_opened
 from .canvas import CanvasMixin
 from .capture import capture
 from .config import APP_NAME, CFG, save_cfg
@@ -48,11 +48,15 @@ class Editor(CanvasMixin, GroupPanelMixin, ActionsMixin, Gtk.Window):
         self._gp_busy = False
         self._alive = True
         self.is_fresh = bool(fresh)  # nov zajem, ki še ni nikjer shranjen
+        self.src_path = None  # datoteka, iz katere je naložena slika
+        self.nav_back = []  # zgodovina premikanja (gumba nazaj/naprej na miški)
+        self.nav_fwd = []
         self.connect("destroy", self.on_destroy)
         self.connect("delete-event", self.on_delete_event)
         # druga okna so morda medtem dodala posnetke v isto skupino
         self.connect("focus-in-event", lambda w, e: self.gp.get_visible() and self.refresh_group_panel())
         self.connect("key-press-event", self.on_key)
+        self.nav_gesture = nav_gesture(self, self.nav_go_back, self.nav_go_forward)
 
         root = Gtk.Box(orientation=Gtk.Orientation.VERTICAL, spacing=2)
         self.add(root)
@@ -312,6 +316,10 @@ class Editor(CanvasMixin, GroupPanelMixin, ActionsMixin, Gtk.Window):
             (_("Save project with objects (.shotnote)…"), lambda: self.do_save_as("shotnote")),
             (_("Copy to clipboard   (Ctrl+C)"), self.do_copy),
             (_("Open screenshots folder"), self.open_folder),
+            None,
+            (_("Back   (Alt+←, mouse back button)"), self.nav_go_back),
+            (_("Forward   (Alt+→, mouse forward button)"), self.nav_go_forward),
+            (_("Start screen"), self.go_home),
             None,
             (_("Print…   (Ctrl+P)"), self.do_print),
             None,
@@ -575,6 +583,7 @@ class Editor(CanvasMixin, GroupPanelMixin, ActionsMixin, Gtk.Window):
             json.dump(data, f)
 
     def load(self, path, delete_after=False):
+        self.src_path = None if delete_after else path
         if path.lower().endswith(".shotnote"):
             self.load_project(path)
             self.undo_stack.clear()
@@ -623,6 +632,9 @@ class Editor(CanvasMixin, GroupPanelMixin, ActionsMixin, Gtk.Window):
         shift = e.state & Gdk.ModifierType.SHIFT_MASK
         alt = e.state & Gdk.ModifierType.MOD1_MASK
         kv = e.keyval
+        if (alt and kv in (Gdk.KEY_Left, Gdk.KEY_Right)) or kv in (Gdk.KEY_Back, Gdk.KEY_Forward):
+            self.nav_go_back() if kv in (Gdk.KEY_Left, Gdk.KEY_Back) else self.nav_go_forward()
+            return True
         if alt and self.group and kv in (Gdk.KEY_Up, Gdk.KEY_Down):
             self.move_item(-1 if kv == Gdk.KEY_Up else 1)
             return True

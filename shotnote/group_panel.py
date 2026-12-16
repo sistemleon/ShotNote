@@ -667,19 +667,71 @@ class GroupPanelMixin:
             return True
         return resp == Gtk.ResponseType.REJECT
 
-    def open_item(self, path):
+    def open_item(self, path, record=True):
+        """Odpre posnetek v tem oknu. record=False pri premiku po zgodovini (nazaj/naprej)."""
         if self.item_path and os.path.realpath(path) == os.path.realpath(self.item_path):
-            return
+            return False
         if not self.keep_unsaved():
             self.refresh_group_panel()
-            return
+            return False
         self.save_group_item()
+        here = self.nav_here()
         try:
             self.load(path)
         except Exception as ex:  # noqa: BLE001
             self.say(_("Cannot open image: %s") % ex)
-            return
+            return False
+        if record:
+            if here and (not self.nav_back or self.nav_back[-1] != here):
+                self.nav_back.append(here)
+            self.nav_fwd.clear()
         GLib.idle_add(self.initial_fit)
+        return True
+
+    # ----- zgodovina premikanja (nazaj / naprej)
+    def nav_here(self):
+        """Datoteka, ki je trenutno odprta, če obstaja na disku (sicer None)."""
+        for p in (self.item_path, self.saved_path, self.src_path):
+            if p and os.path.isfile(p):
+                return os.path.realpath(p)
+        return None
+
+    def nav_go_back(self):
+        while self.nav_back:
+            path = self.nav_back.pop()
+            if not os.path.isfile(path) or path == self.nav_here():
+                continue
+            here = self.nav_here()
+            if self.open_item(path, record=False):
+                if here:
+                    self.nav_fwd.append(here)
+            else:
+                self.nav_back.append(path)  # preklicano: ostani, kjer si
+            return
+        self.go_home()
+
+    def nav_go_forward(self):
+        while self.nav_fwd:
+            path = self.nav_fwd.pop()
+            if not os.path.isfile(path) or path == self.nav_here():
+                continue
+            here = self.nav_here()
+            if self.open_item(path, record=False):
+                if here:
+                    self.nav_back.append(here)
+            else:
+                self.nav_fwd.append(path)
+            return
+
+    def go_home(self):
+        """Nazaj na začetni zaslon; z gumbom naprej se vrneš v ta posnetek."""
+        if not self.keep_unsaved():
+            return
+        self.save_group_item()
+        from .home import Home  # home uvaža urejevalnik
+
+        Home(forward_path=self.nav_here(), nav_state=(self.nav_back, self.nav_fwd))
+        self.destroy()
 
     def open_group(self, group):
         items = group_items(group)
