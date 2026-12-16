@@ -29,7 +29,10 @@ For Linux with GNOME (Wayland and X11). Slovenian: [README.sl.md](README.sl.md).
 
 ### Flatpak
 
-Not on Flathub yet. To build and install the Flatpak yourself, see [Development](#development).
+Download `ShotNote.flatpak` from the [latest release](https://github.com/sistemleon/ShotNote/releases/latest)
+and open it with Software, or run `flatpak install --user ShotNote.flatpak`. The GNOME runtime
+is downloaded from Flathub automatically. ShotNote is not on Flathub itself, so install the file
+of a newer release to update.
 
 ### From source (Ubuntu, Zorin OS, Debian)
 

@@ -20,7 +20,11 @@ cd ShotNote
 ```
 
 ShotNote se namesti samo zate (v `~/.local`). `./uninstall.sh` ga odstrani; posnetki in
-nastavitve ostanejo. Različica za Flathub (aplikacija Software) je v pripravi.
+nastavitve ostanejo.
+
+Flatpak: prenesi `ShotNote.flatpak` iz [zadnje izdaje](https://github.com/sistemleon/ShotNote/releases/latest)
+in ga odpri s Software ali zaženi `flatpak install --user ShotNote.flatpak`. Runtime GNOME se
+prenese s Flathuba sam. ShotNote na Flathubu ni, zato za posodobitev namesti datoteko novejše izdaje.
 
 ## Uporaba
 
