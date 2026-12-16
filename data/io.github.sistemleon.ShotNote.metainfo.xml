@@ -92,6 +92,11 @@
   </supports>
 
   <releases>
+    <release version="1.0.3" date="2026-12-16">
+      <description>
+        <p>The back and forward buttons on the side of the mouse (or Alt+Left and Alt+Right) move between opened screenshots. Back from the first one goes to the start screen.</p>
+      </description>
+    </release>
     <release version="1.0.2" date="2026-12-16">
       <description>
         <p>Settings are kept between runs in the Flatpak version.</p>
