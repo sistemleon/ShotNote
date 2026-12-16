@@ -21,7 +21,13 @@ def _pictures_dir():
 
 
 SAVE_DIR = os.path.join(_pictures_dir(), "Screenshots")
-CONFIG_PATH = os.path.join(os.path.expanduser("~"), ".config", "shotnote", "config.json")
+def _config_dir():
+    from gi.repository import GLib  # noqa: PLC0415
+
+    return GLib.get_user_config_dir()  # ~/.config, v Flatpaku ~/.var/app/<ID>/config
+
+
+CONFIG_PATH = os.path.join(_config_dir(), "shotnote", "config.json")
 
 DEFAULT_CFG = {
     "c": [0.90, 0.10, 0.10, 1.0],
