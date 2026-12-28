@@ -5,6 +5,7 @@ import os
 import re
 import shutil
 from collections import OrderedDict
+from concurrent.futures import ThreadPoolExecutor
 
 import cairo
 from gi.repository import GdkPixbuf, Gio, GLib
@@ -169,20 +170,59 @@ def export_group_pdf(group, path):
 
 _THUMBS = OrderedDict()  # že pomanjšane sličice, nazadnje uporabljene na koncu
 _THUMBS_MAX = 1000
+_POOL = ThreadPoolExecutor(max_workers=min(4, os.cpu_count() or 1), thread_name_prefix="thumb")
+
+
+def thumb_key(path, w, h):
+    """Ključ sličice je vsebina na disku (inode + čas), ne ime: velja tudi po preštevilčenju. None = ni datoteke."""
+    try:
+        st = os.stat(path)
+    except OSError:
+        return None
+    return (st.st_dev, st.st_ino, st.st_mtime_ns, st.st_size, w, h)
+
+
+def cached_thumb(key):
+    pb = _THUMBS.get(key)
+    if pb:
+        _THUMBS.move_to_end(key)
+    return pb
+
+
+def _read_thumb(path, w, h):
+    key = thumb_key(path, w, h)  # pred branjem: če se datoteka vmes spremeni, ključ ne velja več
+    try:
+        return key, GdkPixbuf.Pixbuf.new_from_file_at_scale(path, w, h, True) if key else None
+    except GLib.Error:
+        return key, None
+
+
+def _keep_thumb(key, pb):
+    if pb:
+        _THUMBS[key] = pb
+        if len(_THUMBS) > _THUMBS_MAX:
+            _THUMBS.popitem(last=False)
+    return pb
 
 
 def thumb_pixbuf(path, w, h):
-    """Sličica datoteke ali None. Ključ je vsebina na disku (inode + čas), ne ime: velja tudi po preštevilčenju."""
-    try:
-        st = os.stat(path)
-        key = (st.st_dev, st.st_ino, st.st_mtime_ns, st.st_size, w, h)
-        pb = _THUMBS.pop(key, None) or GdkPixbuf.Pixbuf.new_from_file_at_scale(path, w, h, True)
-    except (OSError, GLib.Error):
-        return None
-    _THUMBS[key] = pb
-    if len(_THUMBS) > _THUMBS_MAX:
-        _THUMBS.popitem(last=False)
-    return pb
+    """Sličica datoteke ali None (takoj; če je še ni v pomnilniku, jo prebere z diska)."""
+    return cached_thumb(thumb_key(path, w, h)) or _keep_thumb(*_read_thumb(path, w, h))
+
+
+def load_thumb(path, w, h, done):
+    """Prebere sličico v ozadju in v glavni niti pokliče done(ključ, sličica ali None). Vrne opravilo (cancel())."""
+    def deliver(key, pb):
+        done(key, _keep_thumb(key, pb))
+        return False
+
+    def finished(job):
+        if not job.cancelled():
+            GLib.idle_add(deliver, *job.result())
+
+    job = _POOL.submit(_read_thumb, path, w, h)
+    job.add_done_callback(finished)
+    return job
 
 
 def group_matches(group, query):

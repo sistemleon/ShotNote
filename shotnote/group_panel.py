@@ -26,6 +26,7 @@ from .groups import (
     add_file_to_group,
     add_files_to_group,
     apply_order,
+    cached_thumb,
     clean_name,
     create_group,
     export_group_pdf,
@@ -35,9 +36,11 @@ from .groups import (
     groups_root,
     item_base,
     list_groups,
+    load_thumb,
     preview_png,
     rename_group,
     set_active_group,
+    thumb_key,
     thumb_pixbuf,
     transfer_items,
     trash_file,
@@ -207,9 +210,8 @@ class GroupPanelMixin:
         set_drop_target(row, self.on_row_drop)
         row.img = Gtk.Image()
         row.img.set_size_request(96, 60)
-        pb = thumb_pixbuf(it["png"], 96, 60)
-        if pb:
-            row.img.set_from_pixbuf(pb)
+        row.thumb_key = row.thumb_job = None
+        self.update_row_thumb(row)
         lbl = Gtk.Label(xalign=0)
         lbl.set_ellipsize(Pango.EllipsizeMode.END)
         lbl.set_markup("<small>%d</small>\n%s" % (idx + 1, GLib.markup_escape_text(it["name"])))
@@ -549,7 +551,31 @@ class GroupPanelMixin:
             return
         self.reorder(items, self.current_index(items))
 
+    def update_row_thumb(self, row):
+        """Sličica vrstice: iz pomnilnika takoj, sicer se prebere v ozadju (velika skupina se odpre brez čakanja)."""
+        key = thumb_key(row.item["png"], 96, 60)
+        if key is None or key == row.thumb_key:
+            return
+        pb = cached_thumb(key)
+        if pb:
+            row.img.set_from_pixbuf(pb)
+            row.thumb_key = key
+        elif row.thumb_job is None:
+            def done(got, pb):
+                row.thumb_job = None
+                if pb and row.get_parent() is self.gp_list and got == thumb_key(row.item["png"], 96, 60):
+                    row.img.set_from_pixbuf(pb)
+                    row.thumb_key = got
+
+            row.thumb_job = load_thumb(row.item["png"], 96, 60, done)
+
+    def cancel_thumbs(self):
+        for row in self.gp_list.get_children():
+            if row.thumb_job:
+                row.thumb_job.cancel()
+
     def clear_rows(self):
+        self.cancel_thumbs()
         for ch in self.gp_list.get_children():
             self.gp_list.remove(ch)
         self._gp_items = None
@@ -568,9 +594,7 @@ class GroupPanelMixin:
         rows = [self.gp_list.get_row_at_index(i) for i in range(len(items))]
         if not rebuilt:
             for row in rows:
-                pb = thumb_pixbuf(row.item["png"], 96, 60)
-                if pb and pb is not row.img.get_pixbuf():
-                    row.img.set_from_pixbuf(pb)
+                self.update_row_thumb(row)
         want, self._gp_select = self._gp_select, None
         i = self.current_index(items)
         cur = items[i]["path"] if i >= 0 else None

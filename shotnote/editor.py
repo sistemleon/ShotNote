@@ -533,6 +533,7 @@ class Editor(CanvasMixin, GroupPanelMixin, ActionsMixin, Gtk.Window):
 
     def on_destroy(self, w):
         self._alive = False
+        self.cancel_thumbs()
         try:
             CFG["win"] = list(self.get_size())
             save_cfg(CFG)

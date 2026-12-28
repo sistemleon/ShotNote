@@ -18,7 +18,7 @@ os.environ["HOME"] = _HOME
 os.environ.pop("XDG_CONFIG_HOME", None)
 
 from shotnote import config, groups, i18n, render  # noqa: E402  (sets the GTK versions first)
-from gi.repository import GdkPixbuf  # noqa: E402
+from gi.repository import GdkPixbuf, GLib  # noqa: E402
 from shotnote.dnd import items_payload, parse_payload  # noqa: E402
 from shotnote import keep  # noqa: E402
 
@@ -119,6 +119,16 @@ class Groups(unittest.TestCase):
         make_png(moved, 60, 60)
         self.assertEqual(groups.thumb_pixbuf(moved, 96, 60).get_width(), 60)
         self.assertIsNone(groups.thumb_pixbuf(moved + ".missing", 96, 60))
+
+    def test_thumbnail_loaded_in_background(self):
+        got = []
+        loop = GLib.MainLoop()
+        GLib.timeout_add_seconds(10, loop.quit)
+        groups.load_thumb(self.img, 96, 60, lambda key, pb: (got.append((key, pb)), loop.quit()))
+        loop.run()
+        key, pb = got[0]
+        self.assertEqual(key, groups.thumb_key(self.img, 96, 60))
+        self.assertIs(groups.thumb_pixbuf(self.img, 96, 60), pb)
 
     def test_search_matches_item_names(self):
         g = groups.create_group("Printing")
