@@ -92,6 +92,11 @@
   </supports>
 
   <releases>
+    <release version="1.0.5" date="2026-12-28">
+      <description>
+        <p>Moving between screenshots in large groups is much faster. A selection of several screenshots is kept when the window loses and regains focus.</p>
+      </description>
+    </release>
     <release version="1.0.4" date="2026-12-28">
       <description>
         <p>PrtSc saves the screenshot and copies it to the clipboard without opening the editor. An option opens the editor after every capture, as before. “Edit in ShotNote” can be added to the right-click menus of Files and Image Viewer.</p>
