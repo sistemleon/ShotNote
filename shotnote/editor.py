@@ -402,6 +402,7 @@ class Editor(CanvasMixin, GroupPanelMixin, ActionsMixin, Gtk.Window):
             (_("Choose save folder…"), self.choose_save_dir),
             None,
             (_("PrtSc key opens ShotNote"), self.toggle_prtsc, prtsc_enabled()),
+            (_("Open the editor right after PrtSc"), set_opt("edit_after_capture"), CFG["edit_after_capture"]),
             None,
         ])
         # jezik: imena jezikov so vedno v svojem jeziku, da jih najde vsak

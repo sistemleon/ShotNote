@@ -11,12 +11,8 @@ from gi.repository import Gdk, GdkPixbuf, Gio, GLib, Gtk
 from .i18n import _
 
 
-def newest_shell_screenshot(since):
-    """Pot do najnovejšega posnetka, ki ga je GNOME Shell shranil po času `since` (ali None).
-
-    GNOME 46 včasih posnetek shrani v ~/Slike/Posnetki zaslona, portalu pa ga ne vrne
-    ("InteractiveScreenshot didn't return a file"). Original pustimo na mestu.
-    """
+def screenshot_dirs():
+    """Mapa s slikami in njene podmape (GNOME shranjuje v eno od njih, ime je odvisno od jezika)."""
     dirs = []
     pics = GLib.get_user_special_dir(GLib.UserDirectory.DIRECTORY_PICTURES)
     for base in (pics, os.path.expanduser("~/Pictures")):
@@ -28,8 +24,17 @@ def newest_shell_screenshot(since):
                 dirs.append(sub)
         if base not in dirs:
             dirs.append(base)
+    return dirs
+
+
+def newest_shell_screenshot(since):
+    """Pot do najnovejšega posnetka, ki ga je GNOME Shell shranil po času `since` (ali None).
+
+    GNOME 46 včasih posnetek shrani v ~/Slike/Posnetki zaslona, portalu pa ga ne vrne
+    ("InteractiveScreenshot didn't return a file"). Original pustimo na mestu.
+    """
     best = None
-    for d in dirs:
+    for d in screenshot_dirs():
         try:
             names = os.listdir(d)
         except OSError:
@@ -55,7 +60,7 @@ def copy_to_temp(path):
     return tmp
 
 
-def capture_portal(callback, interactive=True):
+def capture_portal(callback, interactive=True, in_place=False):
     """Zajem preko xdg-desktop-portal (Wayland in X11). callback(path | None)"""
     bus = Gio.bus_get_sync(Gio.BusType.SESSION, None)
     sender = bus.get_unique_name()[1:].replace(".", "_")
@@ -83,7 +88,7 @@ def capture_portal(callback, interactive=True):
             if path:
                 size = os.path.getsize(path)
                 if size > 0 and poll["last"] == (path, size):
-                    callback(copy_to_temp(path))
+                    callback(path if in_place else copy_to_temp(path))
                     return False
                 poll["last"] = (path, size)
             if poll["n"] >= 25:  # ~5 s
@@ -145,9 +150,10 @@ def capture_gnome_screenshot(callback, interactive=True):
     proc.wait_async(None, done)
 
 
-def capture(callback, interactive=True):
+def capture(callback, interactive=True, in_place=False):
+    """in_place: klicatelj datoteke ne bo izbrisal, zato lahko dobi GNOME-ov original namesto kopije."""
     try:
-        capture_portal(callback, interactive)
+        capture_portal(callback, interactive, in_place)
     except Exception as e:  # noqa: BLE001
         print(_("Portal failed (%s), trying gnome-screenshot") % e, file=sys.stderr)
         try:

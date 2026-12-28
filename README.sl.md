@@ -29,15 +29,25 @@ prenese s Flathuba sam. ShotNote na Flathubu ni, zato za posodobitev namesti dat
 ## Uporaba
 
 ```
-shotnote              zajem območja ali okna, nato urejanje
+shotnote              zajem območja ali okna: shrani in kopira
 shotnote --full       zajem celega zaslona
 shotnote --delay 5    zajem z zamikom 5 s
-shotnote slika.png    odpre sliko ali projekt .shotnote
+shotnote slika.png    uredi sliko ali projekt .shotnote
 shotnote --home       začetni zaslon z nedavnimi posnetki in skupinami
 ```
 
 Ikona ShotNote v meniju aplikacij odpre začetni zaslon. Vse bližnjice so v programu pod
 **Pomoč › Bližnjice**.
+
+**Po zajemu.** PrtSc posnetek shrani in kopira v odložišče, urejevalnik pa ostane zaprt.
+Za urejanje klikni sliko z desnim gumbom v Datotekah ali pregledovalniku slik in izberi
+**Uredi v ShotNote**. Če naj se urejevalnik odpre po vsakem zajemu, vklopi **Možnosti ›
+Odpri urejevalnik takoj po PrtSc** (tudi na začetnem zaslonu).
+
+**Meni na desni klik.** `./install.sh` doda *Uredi v ShotNote* v Datoteke (potrebuje
+`sudo apt install python3-nautilus`) in v pregledovalnik slik (Eye of GNOME). Flatpak tega ne
+more sam: v mapi z izvorno kodo zaženi `python3 build-aux/install.py --menus`. Ukaz se v
+Datotekah pokaže po ponovnem zagonu z `nautilus -q`. Brez tega uporabi **Odpri z… › ShotNote**.
 
 **Nazaj in naprej.** Stranska gumba miške nazaj/naprej (ali Alt+← / Alt+→) te premikata med
 posnetki, ki si jih odprl v urejevalniku, kot v brskalniku. Nazaj s prvega te pelje na začetni

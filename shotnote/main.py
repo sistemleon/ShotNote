@@ -1,6 +1,6 @@
 """Zagon iz ukazne vrstice.
 
-    shotnote                 zajem (izbira območja ali okna), nato urejevalnik
+    shotnote                 zajem (izbira območja ali okna): shrani in kopira, po želji odpre urejevalnik
     shotnote --full          zajem celega zaslona
     shotnote --delay 5       zajem z zamikom 5 s
     shotnote slika.png       odpre sliko ali projekt .shotnote v urejevalniku
@@ -14,10 +14,13 @@ from gi.repository import GLib, Gtk
 
 from . import __version__
 from .capture import capture
-from .config import APP_ID, APP_NAME
+from .config import APP_ID, APP_NAME, CFG
+from .dialogs import copy_file_to_clipboard
 from .editor import Editor
+from .groups import editable_path
 from .home import Home
 from .i18n import _
+from .keep import keep_capture
 
 
 def parse_args(argv):
@@ -40,7 +43,7 @@ def main(argv=None):
     files = [f for f in args.files if os.path.isfile(f)]
     if files:
         for f in files:
-            Editor(f)
+            Editor(editable_path(f))
         Gtk.main()
         return 0
     if args.home:
@@ -48,14 +51,24 @@ def main(argv=None):
         Gtk.main()
         return 0
 
+    edit = CFG["edit_after_capture"]
+
     def got(path):
-        if path:
+        if not path:
+            Gtk.main_quit()
+        elif edit:
             Editor(path, temp_source=True, fresh=True)
         else:
+            try:
+                copy_file_to_clipboard(keep_capture(path))
+            except (OSError, GLib.Error) as e:  # posnetka ni bilo mogoče shraniti: naj se ne izgubi
+                print(_("Error while saving: %s") % e, file=sys.stderr)
+                Editor(path, fresh=True)
+                return
             Gtk.main_quit()
 
     def start():
-        capture(got, interactive=not args.full)
+        capture(got, interactive=not args.full, in_place=not edit)
         return False
 
     GLib.timeout_add(int(100 + max(0, args.delay) * 1000), start)

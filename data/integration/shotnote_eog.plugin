@@ -1,0 +1,12 @@
+[Plugin]
+Loader=python3
+Module=shotnote_eog
+IAge=2
+Name=Edit in ShotNote
+Name[sl]=Uredi v ShotNote
+Description=Adds “Edit in ShotNote” to the right-click menu
+Description[sl]=Doda »Uredi v ShotNote« v meni na desni klik
+Icon=io.github.sistemleon.ShotNote
+Authors=ShotNote contributors
+Copyright=Copyright © 2026 ShotNote contributors
+Website=https://github.com/sistemleon/ShotNote

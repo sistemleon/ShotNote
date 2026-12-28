@@ -27,11 +27,11 @@ msgstr "PNG, JPG, BMP, PDF, ShotNote projekt"
 msgid "Select"
 msgstr "Izberi"
 
-#: shotnote/actions.py:393 shotnote/group_panel.py:478 shotnote/home.py:690
+#: shotnote/actions.py:393 shotnote/group_panel.py:478 shotnote/home.py:701
 msgid "Open"
 msgstr "Odpri"
 
-#: shotnote/actions.py:395 shotnote/home.py:692
+#: shotnote/actions.py:395 shotnote/home.py:703
 msgid "Images"
 msgstr "Slike"
 
@@ -79,7 +79,7 @@ msgstr "Shrani sliko"
 msgid "Save folder"
 msgstr "Mapa za shranjevanje"
 
-#: shotnote/actions.py:392 shotnote/home.py:689
+#: shotnote/actions.py:392 shotnote/home.py:700
 msgid "Open image"
 msgstr "Odpri sliko"
 
@@ -115,7 +115,7 @@ msgstr "Napaka pri shranjevanju: %s"
 msgid "Cannot open folder: %s"
 msgstr "Mape ni mogoče odpreti: %s"
 
-#: shotnote/actions.py:408 shotnote/editor.py:531 shotnote/group_panel.py:682
+#: shotnote/actions.py:408 shotnote/editor.py:532 shotnote/group_panel.py:682
 msgid "Cannot open image: %s"
 msgstr "Slike ni mogoče odpreti: %s"
 
@@ -155,19 +155,19 @@ msgstr "Izbran objekt nima besedila."
 msgid "Picked color #%02x%02x%02x"
 msgstr "Izbrana barva #%02x%02x%02x"
 
-#: shotnote/capture.py:127
+#: shotnote/capture.py:132
 msgid "No portal and no gnome-screenshot"
 msgstr "Ni portala ni gnome-screenshot"
 
-#: shotnote/capture.py:152
+#: shotnote/capture.py:158
 msgid "Portal failed (%s), trying gnome-screenshot"
 msgstr "Portal ni uspel (%s), poskušam gnome-screenshot"
 
-#: shotnote/capture.py:90
+#: shotnote/capture.py:95
 msgid "Screenshot portal returned code %d without an image."
 msgstr "Portal za zajem je vrnil kodo %d brez slike."
 
-#: shotnote/capture.py:156
+#: shotnote/capture.py:162
 msgid "Screenshot not possible: %s"
 msgstr "Zajem ni mogoč: %s"
 
@@ -187,7 +187,7 @@ msgstr "Preimenuj"
 msgid "New name:"
 msgstr "Novo ime:"
 
-#: shotnote/dialogs.py:228 shotnote/home.py:415
+#: shotnote/dialogs.py:228 shotnote/home.py:422
 msgid "Search groups or screenshots…"
 msgstr "Išči skupino ali posnetek…"
 
@@ -203,7 +203,7 @@ msgstr "Izvozi kot"
 msgid "A file with this name already exists."
 msgstr "Datoteka s tem imenom že obstaja."
 
-#: shotnote/dialogs.py:219 shotnote/home.py:220
+#: shotnote/dialogs.py:219 shotnote/home.py:227
 msgid "No results."
 msgstr "Ni zadetkov."
 
@@ -211,11 +211,11 @@ msgstr "Ni zadetkov."
 msgid "New group…"
 msgstr "Nova skupina…"
 
-#: shotnote/dialogs.py:251 shotnote/group_panel.py:905 shotnote/home.py:426
+#: shotnote/dialogs.py:251 shotnote/group_panel.py:905 shotnote/home.py:433
 msgid "New group"
 msgstr "Nova skupina"
 
-#: shotnote/dialogs.py:251 shotnote/group_panel.py:905 shotnote/home.py:426
+#: shotnote/dialogs.py:251 shotnote/group_panel.py:905 shotnote/home.py:433
 msgid "Group name (e.g. Login guide):"
 msgstr "Ime skupine (npr. Navodila za prijavo):"
 
@@ -287,11 +287,11 @@ msgstr "Skupina"
 msgid "Options"
 msgstr "Možnosti"
 
-#: shotnote/editor.py:418 shotnote/home.py:176
+#: shotnote/editor.py:419 shotnote/home.py:183
 msgid "Language / Jezik"
 msgstr "Jezik / Language"
 
-#: shotnote/editor.py:421
+#: shotnote/editor.py:422
 msgid "Help"
 msgstr "Pomoč"
 
@@ -335,27 +335,27 @@ msgstr "Prejšnji posnetek   (Ctrl+PgUp)"
 msgid "Next screenshot   (Ctrl+PgDn)"
 msgstr "Naslednji posnetek   (Ctrl+PgDn)"
 
-#: shotnote/editor.py:381 shotnote/home.py:384
+#: shotnote/editor.py:381 shotnote/home.py:391
 msgid "Rename group…"
 msgstr "Preimenuj skupino…"
 
-#: shotnote/editor.py:382 shotnote/home.py:381
+#: shotnote/editor.py:382 shotnote/home.py:388
 msgid "Stop capturing into the group"
 msgstr "Ustavi zajemanje v skupino"
 
-#: shotnote/editor.py:384 shotnote/home.py:385
+#: shotnote/editor.py:384 shotnote/home.py:392
 msgid "Export group as PDF…"
 msgstr "Izvozi skupino kot PDF…"
 
-#: shotnote/editor.py:385 shotnote/home.py:386
+#: shotnote/editor.py:385 shotnote/home.py:393
 msgid "Open group folder"
 msgstr "Odpri mapo skupine"
 
-#: shotnote/editor.py:411 shotnote/home.py:204
+#: shotnote/editor.py:412 shotnote/home.py:211
 msgid "Automatic (system language)"
 msgstr "Samodejno (jezik sistema)"
 
-#: shotnote/editor.py:749 shotnote/editor.py:421
+#: shotnote/editor.py:750 shotnote/editor.py:422
 msgid "Shortcuts"
 msgstr "Bližnjice"
 
@@ -563,7 +563,11 @@ msgstr "Izberi mapo za shranjevanje…"
 msgid "PrtSc key opens ShotNote"
 msgstr "Tipka PrtSc odpre ShotNote"
 
-#: shotnote/editor.py:767 shotnote/group_panel.py:311 shotnote/group_panel.py:322
+#: shotnote/editor.py:405 shotnote/home.py:170
+msgid "Open the editor right after PrtSc"
+msgstr "Odpri urejevalnik takoj po PrtSc"
+
+#: shotnote/editor.py:768 shotnote/group_panel.py:311 shotnote/group_panel.py:322
 msgid "Error: %s"
 msgstr "Napaka: %s"
 
@@ -627,11 +631,11 @@ msgstr "Novo ime posnetka:"
 msgid "The screenshot is in the trash."
 msgstr "Posnetek je v smeteh."
 
-#: shotnote/group_panel.py:927 shotnote/group_panel.py:106 shotnote/home.py:351
+#: shotnote/group_panel.py:927 shotnote/group_panel.py:106 shotnote/home.py:358
 msgid "Rename group"
 msgstr "Preimenuj skupino"
 
-#: shotnote/group_panel.py:927 shotnote/home.py:351
+#: shotnote/group_panel.py:927 shotnote/home.py:358
 msgid "New group name:"
 msgstr "Novo ime skupine:"
 
@@ -683,7 +687,7 @@ msgstr "Izvozi PDF"
 msgid "Open folder"
 msgstr "Odpri mapo"
 
-#: shotnote/group_panel.py:301 shotnote/group_panel.py:339 shotnote/home.py:569
+#: shotnote/group_panel.py:301 shotnote/group_panel.py:339 shotnote/home.py:580
 msgid "Added to “%s”: %d"
 msgstr "Dodano v »%s«: %d"
 
@@ -695,11 +699,11 @@ msgstr "Trenutni posnetek ni v nobeni skupini."
 msgid "If you continue, it will be discarded."
 msgstr "Če nadaljuješ, se zavrže."
 
-#: shotnote/group_panel.py:661 shotnote/group_panel.py:63 shotnote/home.py:318
+#: shotnote/group_panel.py:661 shotnote/group_panel.py:63 shotnote/home.py:325
 msgid "Add to group"
 msgstr "Dodaj v skupino"
 
-#: shotnote/group_panel.py:752 shotnote/groups.py:197
+#: shotnote/group_panel.py:752 shotnote/groups.py:197 shotnote/keep.py:47
 msgid "Screenshot %d"
 msgstr "Posnetek %d"
 
@@ -735,7 +739,7 @@ msgstr "Skupina »%s« je ustvarjena. Novi posnetki gredo vanjo."
 msgid "No group is open."
 msgstr "Ni odprte skupine."
 
-#: shotnote/group_panel.py:956 shotnote/home.py:356
+#: shotnote/group_panel.py:956 shotnote/home.py:363
 msgid "Export group as PDF"
 msgstr "Izvozi skupino kot PDF"
 
@@ -743,7 +747,7 @@ msgstr "Izvozi skupino kot PDF"
 msgid "Add to “%s”"
 msgstr "Dodaj v »%s«"
 
-#: shotnote/group_panel.py:475 shotnote/home.py:331
+#: shotnote/group_panel.py:475 shotnote/home.py:338
 msgid "Copying failed."
 msgstr "Kopiranje ni uspelo."
 
@@ -751,11 +755,11 @@ msgstr "Kopiranje ni uspelo."
 msgid "Rename…   (F2)"
 msgstr "Preimenuj…   (F2)"
 
-#: shotnote/group_panel.py:481 shotnote/home.py:341
+#: shotnote/group_panel.py:481 shotnote/home.py:348
 msgid "Copy to clipboard"
 msgstr "Kopiraj v odložišče"
 
-#: shotnote/group_panel.py:482 shotnote/home.py:342
+#: shotnote/group_panel.py:482 shotnote/home.py:349
 msgid "Export as…"
 msgstr "Izvozi kot…"
 
@@ -771,19 +775,19 @@ msgstr "Kopiraj v drugo skupino…"
 msgid "Duplicate in this group"
 msgstr "Podvoji v tej skupini"
 
-#: shotnote/group_panel.py:487 shotnote/home.py:343
+#: shotnote/group_panel.py:487 shotnote/home.py:350
 msgid "Show in folder"
 msgstr "Pokaži v mapi"
 
-#: shotnote/group_panel.py:489 shotnote/group_panel.py:511 shotnote/home.py:346
+#: shotnote/group_panel.py:489 shotnote/group_panel.py:511 shotnote/home.py:353
 msgid "Delete (to trash)…"
 msgstr "Izbriši (v smeti)…"
 
-#: shotnote/group_panel.py:509 shotnote/home.py:585
+#: shotnote/group_panel.py:509 shotnote/home.py:596
 msgid "Export to folder…"
 msgstr "Izvozi v mapo…"
 
-#: shotnote/group_panel.py:518 shotnote/home.py:574
+#: shotnote/group_panel.py:518 shotnote/home.py:585
 msgid "Exported %d images to %s"
 msgstr "Izvoženih %d slik v %s"
 
@@ -807,11 +811,11 @@ msgstr "Ga dodam v skupino »%s«, preden odprem drugega?"
 msgid "New screenshots go into group “%s”."
 msgstr "Novi posnetki gredo v skupino »%s«."
 
-#: shotnote/group_panel.py:969 shotnote/home.py:368
+#: shotnote/group_panel.py:969 shotnote/home.py:375
 msgid "Exported %d pages: %s"
 msgstr "Izvoženo %d strani: %s"
 
-#: shotnote/group_panel.py:472 shotnote/home.py:327
+#: shotnote/group_panel.py:472 shotnote/home.py:334
 msgid "Exported: %s"
 msgstr "Izvoženo: %s"
 
@@ -822,6 +826,10 @@ msgstr "Izbranih posnetkov: %d"
 #: shotnote/groups.py:95
 msgid "A group with this name already exists."
 msgstr "Skupina s tem imenom že obstaja."
+
+#: shotnote/home.py:173
+msgid "When off, the screenshot is only saved and copied to the clipboard."
+msgstr "Ko je izklopljeno, se posnetek samo shrani in kopira v odložišče."
 
 #: shotnote/home.py:127
 msgid "Edit a screenshot"
@@ -839,83 +847,83 @@ msgstr "Naredi posnetek…"
 msgid "Open image…"
 msgstr "Odpri sliko…"
 
-#: shotnote/home.py:334
+#: shotnote/home.py:341
 msgid "The file is moved to the trash."
 msgstr "Datoteka gre v smeti."
 
-#: shotnote/home.py:406
+#: shotnote/home.py:413
 msgid "New screenshots no longer go into the group."
 msgstr "Novi posnetki ne gredo več v skupino."
 
-#: shotnote/home.py:577
+#: shotnote/home.py:588
 msgid "The files go to the trash."
 msgstr "Datoteke gredo v smeti."
 
-#: shotnote/home.py:298
+#: shotnote/home.py:305
 msgid "No screenshots yet."
 msgstr "Ni še posnetkov."
 
-#: shotnote/home.py:334
+#: shotnote/home.py:341
 msgid "Delete “%s”?"
 msgstr "Izbrišem »%s«?"
 
-#: shotnote/home.py:338
+#: shotnote/home.py:345
 msgid "Open in editor"
 msgstr "Uredi"
 
-#: shotnote/home.py:339 shotnote/home.py:584
+#: shotnote/home.py:346 shotnote/home.py:595
 msgid "Add to group…"
 msgstr "Dodaj v skupino…"
 
-#: shotnote/home.py:345
+#: shotnote/home.py:352
 msgid "Rename…"
 msgstr "Preimenuj…"
 
-#: shotnote/home.py:372
+#: shotnote/home.py:379
 msgid "Delete group “%s”?"
 msgstr "Izbrišem skupino »%s«?"
 
-#: shotnote/home.py:372
+#: shotnote/home.py:379
 msgid "The folder with %d screenshots is moved to the trash."
 msgstr "Mapa s %d posnetki gre v smeti."
 
-#: shotnote/home.py:388
+#: shotnote/home.py:395
 msgid "Delete group (to trash)…"
 msgstr "Izbriši skupino (v smeti)…"
 
-#: shotnote/home.py:397
+#: shotnote/home.py:404
 msgid "Screenshot groups"
 msgstr "Skupine posnetkov"
 
-#: shotnote/home.py:405
+#: shotnote/home.py:412
 msgid "Stop"
 msgstr "Ustavi"
 
-#: shotnote/home.py:409
+#: shotnote/home.py:416
 msgid "Active: <b>%s</b>"
 msgstr "Aktivna: <b>%s</b>"
 
-#: shotnote/home.py:577
+#: shotnote/home.py:588
 msgid "Delete %d images?"
 msgstr "Izbrišem %d slik?"
 
-#: shotnote/home.py:633
+#: shotnote/home.py:644
 msgid "Delete %d groups?"
 msgstr "Izbrišem %d skupin?"
 
-#: shotnote/home.py:634
+#: shotnote/home.py:645
 msgid "The folders with %d screenshots in total go to the trash."
 msgstr "Mape s skupaj %d posnetki gredo v smeti."
 
-#: shotnote/home.py:645
+#: shotnote/home.py:656
 msgid "Delete groups (to trash)…"
 msgstr "Izbriši skupine (v smeti)…"
 
-#: shotnote/home.py:657 shotnote/home.py:311
+#: shotnote/home.py:668 shotnote/home.py:318
 msgid "Error"
 msgstr "Napaka"
 
-#: shotnote/home.py:252
+#: shotnote/home.py:259
 msgid ""
 "%s\n"
 "Drop screenshots here to add them."
@@ -923,55 +931,55 @@ msgstr ""
 "%s\n"
 "Povleci posnetke sem, da jih dodaš."
 
-#: shotnote/home.py:322
+#: shotnote/home.py:329
 msgid "Added to group “%s”."
 msgstr "Dodano v skupino »%s«."
 
-#: shotnote/home.py:382
+#: shotnote/home.py:389
 msgid "New screenshots go into this group"
 msgstr "Novi posnetki gredo v to skupino"
 
-#: shotnote/home.py:582
+#: shotnote/home.py:593
 msgid "Selected images: %d"
 msgstr "Izbranih slik: %d"
 
-#: shotnote/home.py:617
+#: shotnote/home.py:628
 msgid "Merge %d groups into “%s”?"
 msgstr "Združim %d skupin v »%s«?"
 
-#: shotnote/home.py:618
+#: shotnote/home.py:629
 msgid "The screenshots of the other groups (%d) go to the end of “%s”; the empty folders go to the trash."
 msgstr "Posnetki ostalih skupin (%d) gredo na konec skupine »%s«, prazne mape v smeti."
 
-#: shotnote/home.py:641
+#: shotnote/home.py:652
 msgid "Selected groups: %d"
 msgstr "Izbranih skupin: %d"
 
-#: shotnote/home.py:643
+#: shotnote/home.py:654
 msgid "Merge into “%s”…"
 msgstr "Združi v »%s«…"
 
-#: shotnote/home.py:667
+#: shotnote/home.py:678
 msgid "Cannot open image"
 msgstr "Slike ni mogoče odpreti"
 
-#: shotnote/main.py:24
+#: shotnote/main.py:27
 msgid "Screenshots with annotations"
 msgstr "Zajem zaslona z oznakami"
 
-#: shotnote/main.py:25
+#: shotnote/main.py:28
 msgid "image or .shotnote project to open"
 msgstr "slika ali projekt .shotnote, ki se odpre"
 
-#: shotnote/main.py:26
+#: shotnote/main.py:29
 msgid "show the start screen"
 msgstr "pokaži začetni zaslon"
 
-#: shotnote/main.py:27
+#: shotnote/main.py:30
 msgid "capture the full screen"
 msgstr "zajemi cel zaslon"
 
-#: shotnote/main.py:28
+#: shotnote/main.py:31
 msgid "wait S seconds before capturing"
 msgstr "pred zajemom počakaj S sekund"
 

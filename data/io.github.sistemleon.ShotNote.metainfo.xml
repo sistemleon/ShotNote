@@ -15,13 +15,13 @@
 
   <description>
     <p>
-      ShotNote takes a screenshot and opens it straight in an editor, where you
-      can point things out with arrows, speech bubbles, numbered steps and text,
+      ShotNote takes a screenshot, saves it and copies it to the clipboard. In
+      the editor you can point things out with arrows, speech bubbles, numbered steps and text,
       and hide passwords or e-mail addresses with blur or pixelation.
     </p>
     <p xml:lang="sl">
-      ShotNote zajame zaslon in posnetek takoj odpre v urejevalniku, kjer stvari
-      pokažeš s puščicami, oblački, oštevilčenimi koraki in besedilom, gesla ali
+      ShotNote zajame zaslon, posnetek shrani in kopira v odložišče. V
+      urejevalniku stvari pokažeš s puščicami, oblački, oštevilčenimi koraki in besedilom, gesla ali
       e-poštne naslove pa skriješ z zameglitvijo ali pikselizacijo.
     </p>
     <p>

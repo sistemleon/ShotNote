@@ -5,6 +5,8 @@
     python3 build-aux/install.py --prefix /usr/local # system-wide (run with sudo)
     python3 build-aux/install.py --prefix /app       # inside a Flatpak build
     python3 build-aux/install.py --uninstall         # remove from ~/.local
+    python3 build-aux/install.py --menus             # only "Edit in ShotNote" in the right-click
+                                                     # menus (for the Flatpak, which cannot add it)
 
 Layout under PREFIX:
     bin/shotnote                                   launcher
@@ -14,8 +16,12 @@ Layout under PREFIX:
     share/metainfo/APP_ID.metainfo.xml
     share/mime/packages/APP_ID.xml                 the .shotnote file type
     share/icons/hicolor/{scalable,symbolic}/apps/  icons
+Only in ~/.local (right-click menus of Files and Image Viewer):
+    share/nautilus-python/extensions/shotnote_nautilus.py
+    share/eog/plugins/shotnote_eog.{plugin,py}
 """
 import argparse
+import ast
 import os
 import shutil
 import subprocess
@@ -32,6 +38,14 @@ from shotnote.main import main  # noqa: E402
 
 sys.exit(main())
 """
+
+HOME_PREFIX = os.path.expanduser("~/.local")
+EOG_PLUGIN = "shotnote_eog"
+MENUS = [
+    ("shotnote_nautilus.py", "share/nautilus-python/extensions/shotnote_nautilus.py"),
+    ("shotnote_eog.plugin", "share/eog/plugins/shotnote_eog.plugin"),
+    ("shotnote_eog.py", "share/eog/plugins/shotnote_eog.py"),
+]
 
 # files left behind by the old single-file version (python3 shotnote.py --install)
 LEGACY = [
@@ -76,6 +90,38 @@ def refresh_caches(prefix):
             subprocess.run(cmd, check=False, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
 
 
+def set_eog_plugin(on):
+    """Switch the plugin on or off in Image Viewer's settings (nothing happens without Image Viewer)."""
+    key = ["org.gnome.eog.plugins", "active-plugins"]
+    if not shutil.which("gsettings"):
+        return
+    r = subprocess.run(["gsettings", "get", *key], capture_output=True, text=True, check=False)
+    if r.returncode != 0:
+        return
+    active = ast.literal_eval(r.stdout.strip().replace("@as ", ""))
+    wanted = [p for p in active if p != EOG_PLUGIN] + ([EOG_PLUGIN] if on else [])
+    if wanted != active:
+        subprocess.run(["gsettings", "set", *key, str(wanted)], check=False)
+
+
+def install_menus():
+    for name, rel in MENUS:
+        dst = os.path.join(HOME_PREFIX, rel)
+        os.makedirs(os.path.dirname(dst), exist_ok=True)
+        shutil.copyfile(os.path.join(ROOT, "data", "integration", name), dst)
+    set_eog_plugin(True)
+    print("Added “Edit in ShotNote” to the right-click menus of Files and Image Viewer")
+    print("  Files needs the package python3-nautilus and a restart: nautilus -q")
+
+
+def uninstall_menus():
+    set_eog_plugin(False)
+    for _name, rel in MENUS:
+        p = os.path.join(HOME_PREFIX, rel)
+        if os.path.exists(p):
+            os.remove(p)
+
+
 def install(prefix, destdir, caches):
     root = destdir + prefix if destdir else prefix
     for src, rel in files(prefix):
@@ -96,6 +142,8 @@ def install(prefix, destdir, caches):
             removed.append(rel)
     if caches and not destdir:
         refresh_caches(prefix)
+    if prefix == HOME_PREFIX and not destdir:
+        install_menus()
     print("Installed ShotNote into %s" % root)
     print("  run: %s" % launcher)
     if removed:
@@ -111,20 +159,29 @@ def uninstall(prefix):
         if os.path.exists(p):
             os.remove(p)
     shutil.rmtree(os.path.join(prefix, "share", "shotnote"), ignore_errors=True)
+    if prefix == HOME_PREFIX:
+        uninstall_menus()
     refresh_caches(prefix)
     print("Removed ShotNote from %s (your screenshots and settings are kept)" % prefix)
 
 
 def main():
     ap = argparse.ArgumentParser(description="Install ShotNote")
-    ap.add_argument("--prefix", default=os.path.expanduser("~/.local"))
+    ap.add_argument("--prefix", default=HOME_PREFIX)
     ap.add_argument("--destdir", default=os.environ.get("DESTDIR", ""),
                     help="stage the files under this directory (for packagers)")
     ap.add_argument("--no-caches", action="store_true", help="do not refresh the desktop caches")
     ap.add_argument("--uninstall", action="store_true")
+    ap.add_argument("--menus", action="store_true",
+                    help="add (or with --uninstall remove) only the right-click menu items")
     a = ap.parse_args()
     prefix = os.path.abspath(os.path.expanduser(a.prefix))
-    if a.uninstall:
+    if a.menus:
+        if a.uninstall:
+            uninstall_menus()
+        else:
+            install_menus()
+    elif a.uninstall:
         uninstall(prefix)
     else:
         install(prefix, a.destdir.rstrip("/"), caches=not a.no_caches and prefix != "/app")

@@ -7,7 +7,7 @@ from gi.repository import Gdk, GdkPixbuf, Gio, GLib, Gtk, Pango
 
 from .app import nav_gesture, set_app_icon, window_closed, window_opened
 from .capture import capture
-from .config import APP_NAME, CFG, IMAGE_EXT, SAVE_DIR
+from .config import APP_NAME, CFG, IMAGE_EXT, SAVE_DIR, save_cfg
 from .dialogs import (
     ask_name,
     choose_group,
@@ -167,6 +167,13 @@ class Home(Gtk.Window):
         self.prt_msg.set_no_show_all(True)  # prikaže se šele s sporočilom
         prt.connect("toggled", self.on_prtsc)
         box.pack_start(prt, False, False, 0)
+        edit = Gtk.CheckButton(label=_("Open the editor right after PrtSc"))
+        edit.set_halign(Gtk.Align.CENTER)
+        edit.get_style_context().add_class("sn-sub")
+        edit.set_tooltip_text(_("When off, the screenshot is only saved and copied to the clipboard."))
+        edit.set_active(CFG["edit_after_capture"])
+        edit.connect("toggled", self.on_edit_after)
+        box.pack_start(edit, False, False, 0)
         box.pack_start(self.prt_msg, False, False, 0)
 
         # jezik
@@ -442,6 +449,10 @@ class Home(Gtk.Window):
         ok, msg = set_prtsc(btn.get_active())
         self.prt_msg.set_text(msg)
         self.prt_msg.show()
+
+    def on_edit_after(self, btn):
+        CFG["edit_after_capture"] = btn.get_active()
+        save_cfg(CFG)
 
     def thumb(self, path, grad):
         tw, th, pad = self.TW, self.TH, self.PAD

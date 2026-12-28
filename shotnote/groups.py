@@ -210,6 +210,14 @@ def add_file_to_group(src, group, name=None):
     return base + ".shotnote"
 
 
+def editable_path(path):
+    """Slika posnetka iz skupine -> njen .shotnote, da oznake ostanejo urejljive. Druge poti vrne enake."""
+    project = os.path.splitext(path)[0] + ".shotnote"
+    if path.lower().endswith(".png") and group_of_path(path) and os.path.isfile(project):
+        return project
+    return path
+
+
 def preview_png(path):
     """Slika, ki predstavlja datoteko (pri .shotnote sosednji .png)."""
     if path.lower().endswith(".shotnote"):

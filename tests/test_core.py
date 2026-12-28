@@ -20,6 +20,7 @@ os.environ.pop("XDG_CONFIG_HOME", None)
 from shotnote import config, groups, i18n, render  # noqa: E402  (sets the GTK versions first)
 from gi.repository import GdkPixbuf  # noqa: E402
 from shotnote.dnd import items_payload, parse_payload  # noqa: E402
+from shotnote import keep  # noqa: E402
 
 
 def tearDownModule():
@@ -111,6 +112,60 @@ class Groups(unittest.TestCase):
         self.assertTrue(groups.group_matches(g, "paper"))
         self.assertTrue(groups.group_matches(g, "print"))
         self.assertFalse(groups.group_matches(g, "login"))
+
+
+class QuietCapture(unittest.TestCase):
+    """PrtSc without the editor: where the screenshot ends up."""
+
+    def setUp(self):
+        self.pics = tempfile.mkdtemp(dir=_HOME)
+        self.shots = os.path.join(self.pics, "Screenshots")
+        os.makedirs(self.shots)
+        self._saved = keep.SAVE_DIR, keep.screenshot_dirs
+        keep.SAVE_DIR = self.shots
+        keep.screenshot_dirs = lambda: [self.shots, self.pics]
+        config.CFG["save_dir"] = self.shots
+        config.CFG.pop("active_group", None)
+
+    def tearDown(self):
+        keep.SAVE_DIR, keep.screenshot_dirs = self._saved
+        config.CFG.pop("active_group", None)
+
+    def test_saved_by_gnome_stays_in_place(self):
+        shot = make_png(os.path.join(self.shots, "Screenshot.png"))
+        self.assertEqual(keep.keep_capture(shot), shot)
+        self.assertEqual(os.listdir(self.shots), ["Screenshot.png"])
+
+    def test_portal_path_is_matched_to_the_original(self):
+        shot = make_png(os.path.join(self.shots, "Screenshot.png"))
+        doc = shutil.copy(shot, tempfile.mkdtemp(dir=_HOME))
+        self.assertEqual(keep.keep_capture(doc), shot)
+        self.assertEqual(os.listdir(self.shots), ["Screenshot.png"])
+
+    def test_same_name_different_image_is_not_overwritten(self):
+        shot = make_png(os.path.join(self.shots, "Screenshot.png"))
+        other = make_png(os.path.join(tempfile.mkdtemp(dir=_HOME), "Screenshot.png"), 400, 300)
+        out = keep.keep_capture(other)
+        self.assertNotEqual(out, shot)
+        self.assertEqual(len(os.listdir(self.shots)), 2)
+
+    def test_chosen_folder_gets_a_copy(self):
+        shot = make_png(os.path.join(self.shots, "Screenshot.png"))
+        config.CFG["save_dir"] = os.path.join(self.pics, "Mine")
+        out = keep.keep_capture(shot)
+        self.assertEqual(out, os.path.join(self.pics, "Mine", "Screenshot.png"))
+        self.assertTrue(os.path.exists(shot) and os.path.exists(out))
+
+    def test_active_group(self):
+        shot = make_png(os.path.join(self.shots, "Screenshot.png"))
+        g = groups.create_group("Steps")
+        config.CFG["active_group"] = g
+        out = keep.keep_capture(shot)
+        self.assertEqual(out, groups.group_items(g)[0]["png"])
+        self.assertTrue(os.path.exists(shot))
+        # editing the picture from the file manager opens the editable project
+        self.assertEqual(groups.editable_path(out), groups.group_items(g)[0]["path"])
+        self.assertEqual(groups.editable_path(shot), shot)
 
 
 class Bubble(unittest.TestCase):

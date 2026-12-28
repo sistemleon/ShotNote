@@ -47,6 +47,7 @@ DEFAULT_CFG = {
     "save_dir": SAVE_DIR,
     "auto_copy": False,
     "auto_save": False,
+    "edit_after_capture": False,  # PrtSc: False = samo shrani in kopira, True = odpre urejevalnik
     "lang": "auto",  # auto = jezik sistema, "sl" ali "en"
 }
 

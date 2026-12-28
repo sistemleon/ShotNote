@@ -49,15 +49,25 @@ again; your screenshots and settings are kept. Fedora: `sudo dnf install python3
 ## Usage
 
 ```
-shotnote              capture an area or a window, then edit it
+shotnote              capture an area or a window, save it and copy it
 shotnote --full       capture the full screen
 shotnote --delay 5    capture after 5 seconds
-shotnote image.png    open an image or a .shotnote project
+shotnote image.png    edit an image or a .shotnote project
 shotnote --home       start screen with recent screenshots and groups
 ```
 
 The ShotNote icon in the app menu opens the start screen. All keyboard shortcuts are
 in the app under **Help › Shortcuts**.
+
+**After a capture.** PrtSc saves the screenshot and copies it to the clipboard; the editor
+stays closed. To edit it, right-click the image in Files or Image Viewer and choose
+**Edit in ShotNote**. To open the editor after every capture instead, turn on
+**Options › Open the editor right after PrtSc** (also on the start screen).
+
+**Right-click menus.** `./install.sh` adds *Edit in ShotNote* to Files (needs
+`sudo apt install python3-nautilus`) and Image Viewer (Eye of GNOME). A Flatpak cannot do this
+itself: run `python3 build-aux/install.py --menus` from the source folder. `nautilus -q`
+restarts Files so that the item appears. Without it, use **Open With… › ShotNote**.
 
 **Back and forward.** The back/forward buttons on the side of the mouse (or Alt+← / Alt+→)
 move between the screenshots you opened in the editor, like in a web browser. Back from the
@@ -111,7 +121,7 @@ python3 -m shotnote --home
 |---|---|
 | `shotnote/` | the app: `editor.py` with `canvas.py`, `group_panel.py` and `actions.py`, `home.py` (start screen), `render.py` (drawing), `groups.py`, `capture.py`, `i18n.py` … |
 | `po/` | translations |
-| `data/` | desktop file, AppStream metadata, file type, icons, screenshots |
+| `data/` | desktop file, AppStream metadata, file type, icons, screenshots, right-click menus (`integration/`) |
 | `build-aux/` | `install.py` (used by `install.sh` and the Flatpak) and the Flatpak manifest |
 | `tests/`, `tools/` | tests and the translation tool |
 
