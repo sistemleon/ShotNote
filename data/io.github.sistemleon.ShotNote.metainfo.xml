@@ -92,6 +92,11 @@
   </supports>
 
   <releases>
+    <release version="1.0.8" date="2026-12-28">
+      <description>
+        <p>Screenshots in a group can have a description, which is printed below the picture in the PDF. ShotNote shows when a new version is available; it asks GitHub once a day and this can be turned off in Options. A screenshot can be open in two windows without losing changes. Saving a project with blurred or pixelated areas warns that it keeps the original image.</p>
+      </description>
+    </release>
     <release version="1.0.7" date="2026-12-28">
       <description>
         <p>Closing the editor no longer loses changes: screenshots in a group are saved and other unsaved screenshots ask first. The original no longer shows at the edges of a blurred area or through the magnifier. The group list follows the open screenshot. Saving is safer when it is interrupted.</p>
