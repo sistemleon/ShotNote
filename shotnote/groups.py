@@ -4,6 +4,7 @@ import json
 import os
 import re
 import shutil
+from collections import OrderedDict
 
 import cairo
 from gi.repository import GdkPixbuf, Gio, GLib
@@ -166,11 +167,22 @@ def export_group_pdf(group, path):
     return n
 
 
+_THUMBS = OrderedDict()  # že pomanjšane sličice, nazadnje uporabljene na koncu
+_THUMBS_MAX = 1000
+
+
 def thumb_pixbuf(path, w, h):
+    """Sličica datoteke ali None. Ključ je vsebina na disku (inode + čas), ne ime: velja tudi po preštevilčenju."""
     try:
-        return GdkPixbuf.Pixbuf.new_from_file_at_scale(path, w, h, True)
-    except GLib.Error:
+        st = os.stat(path)
+        key = (st.st_dev, st.st_ino, st.st_mtime_ns, st.st_size, w, h)
+        pb = _THUMBS.pop(key, None) or GdkPixbuf.Pixbuf.new_from_file_at_scale(path, w, h, True)
+    except (OSError, GLib.Error):
         return None
+    _THUMBS[key] = pb
+    if len(_THUMBS) > _THUMBS_MAX:
+        _THUMBS.popitem(last=False)
+    return pb
 
 
 def group_matches(group, query):

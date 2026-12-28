@@ -106,6 +106,20 @@ class Groups(unittest.TestCase):
         self.assertEqual(sorted(os.listdir(groups.group_dir(a))),
                          ["01 a1.png", "01 a1.shotnote", "02 a3.png", "02 a3.shotnote"])
 
+    def test_thumbnails_are_cached_by_content(self):
+        g = groups.create_group("Thumbs")
+        for n in ("one", "two"):
+            groups.add_file_to_group(self.img, g, n)
+        items = groups.group_items(g)
+        first = groups.thumb_pixbuf(items[0]["png"], 96, 60)
+        self.assertIs(groups.thumb_pixbuf(items[0]["png"], 96, 60), first)
+        groups.apply_order(g, [items[1], items[0]])  # renumbering renames the files, the picture is the same
+        moved = groups.group_items(g)[1]["png"]
+        self.assertIs(groups.thumb_pixbuf(moved, 96, 60), first)
+        make_png(moved, 60, 60)
+        self.assertEqual(groups.thumb_pixbuf(moved, 96, 60).get_width(), 60)
+        self.assertIsNone(groups.thumb_pixbuf(moved + ".missing", 96, 60))
+
     def test_search_matches_item_names(self):
         g = groups.create_group("Printing")
         groups.add_file_to_group(self.img, g, "Paper settings")

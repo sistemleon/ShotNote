@@ -130,6 +130,8 @@ class GroupPanelMixin:
         self.gp_anchor = None
         self._gp_defer = None
         self._gp_select = None
+        self._gp_items = None  # posnetki, za katere so zgrajene vrstice
+        self._gp_shown = None  # posnetek, na katerega je bil nazadnje postavljen izbor
         self.gp_list.set_activate_on_single_click(True)
         self.gp_list.connect("row-activated", self.on_gp_row)
         ph = Gtk.Label(label=_("The group is empty.\nTake a screenshot with +."))
@@ -547,10 +549,41 @@ class GroupPanelMixin:
             return
         self.reorder(items, self.current_index(items))
 
-    def refresh_group_panel(self):
-        self._gp_busy = True
+    def clear_rows(self):
         for ch in self.gp_list.get_children():
             self.gp_list.remove(ch)
+        self._gp_items = None
+        self._gp_shown = None
+        self.gp_anchor = None
+
+    def refresh_rows(self, items):
+        """Vrstice zgradi na novo le, če so se posnetki spremenili; sicer osveži sličice in izbor."""
+        rebuilt = items != self._gp_items
+        if rebuilt:
+            self.clear_rows()
+            for i, it in enumerate(items):
+                self.gp_list.add(self.make_gp_row(i, it))
+            self._gp_items = items
+            self.gp_list.show_all()
+        rows = [self.gp_list.get_row_at_index(i) for i in range(len(items))]
+        if not rebuilt:
+            for row in rows:
+                pb = thumb_pixbuf(row.item["png"], 96, 60)
+                if pb and pb is not row.img.get_pixbuf():
+                    row.img.set_from_pixbuf(pb)
+        want, self._gp_select = self._gp_select, None
+        i = self.current_index(items)
+        cur = items[i]["path"] if i >= 0 else None
+        if not want and cur and cur == self._gp_shown and rows[i].is_selected():
+            return  # isti posnetek: morebitni izbor več vrstic naj ostane
+        self._gp_shown = cur
+        self.gp_list.unselect_all()
+        for j in want or ([i] if i >= 0 else []):
+            self.gp_list.select_row(rows[j])
+        self.gp_anchor = rows[i] if i >= 0 else None
+
+    def refresh_group_panel(self):
+        self._gp_busy = True
         if self.group and not os.path.isdir(group_dir(self.group)):
             self.group = None
             self.item_path = None
@@ -562,17 +595,10 @@ class GroupPanelMixin:
         if self.group:
             self.gp_title.set_markup("<b>%s</b>" % GLib.markup_escape_text(self.group))
             self.gp_active.set_active(active_group() == self.group)
-            cur = os.path.realpath(self.item_path) if self.item_path else None
-            want = self._gp_select
-            self._gp_select = None
-            for i, it in enumerate(group_items(self.group)):
-                row = self.make_gp_row(i, it)
-                self.gp_list.add(row)
-                if (i in want) if want else (cur and os.path.realpath(it["path"]) == cur):
-                    self.gp_list.select_row(row)
-            self.gp_anchor = None
-            self.gp_list.show_all()
+            self.refresh_rows(group_items(self.group))
             self.refresh_others()
+        else:
+            self.clear_rows()
         self._gp_busy = False
         self.update_title()
 
