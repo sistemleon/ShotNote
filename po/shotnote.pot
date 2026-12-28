@@ -6,7 +6,7 @@ msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 
-#: shotnote/actions.py:77 shotnote/actions.py:362 shotnote/actions.py:388
+#: shotnote/actions.py:77 shotnote/actions.py:362 shotnote/actions.py:393
 msgid "Cancel"
 msgstr ""
 
@@ -14,7 +14,7 @@ msgstr ""
 msgid "OK"
 msgstr ""
 
-#: shotnote/actions.py:362 shotnote/dialogs.py:103 shotnote/editor.py:140
+#: shotnote/actions.py:362 shotnote/dialogs.py:103 shotnote/editor.py:148
 msgid "Save"
 msgstr ""
 
@@ -22,19 +22,19 @@ msgstr ""
 msgid "PNG, JPG, BMP, PDF, ShotNote project"
 msgstr ""
 
-#: shotnote/actions.py:388 shotnote/tools.py:6
+#: shotnote/actions.py:393 shotnote/tools.py:6
 msgid "Select"
 msgstr ""
 
-#: shotnote/actions.py:405 shotnote/group_panel.py:487 shotnote/home.py:701
+#: shotnote/actions.py:410 shotnote/group_panel.py:579 shotnote/home.py:719
 msgid "Open"
 msgstr ""
 
-#: shotnote/actions.py:407 shotnote/home.py:703
+#: shotnote/actions.py:412 shotnote/home.py:721
 msgid "Images"
 msgstr ""
 
-#: shotnote/actions.py:439
+#: shotnote/actions.py:444
 msgid "Image pasted. Move it and resize it with the handles."
 msgstr ""
 
@@ -54,7 +54,7 @@ msgstr ""
 msgid "Resize"
 msgstr ""
 
-#: shotnote/actions.py:251 shotnote/editor.py:111
+#: shotnote/actions.py:251 shotnote/editor.py:119
 msgid "Shadow"
 msgstr ""
 
@@ -66,7 +66,7 @@ msgstr ""
 msgid "Copied (tip: sudo apt install wl-clipboard so it stays in the clipboard after closing)."
 msgstr ""
 
-#: shotnote/actions.py:304 shotnote/group_panel.py:484
+#: shotnote/actions.py:304 shotnote/group_panel.py:576
 msgid "Copied to clipboard."
 msgstr ""
 
@@ -78,23 +78,31 @@ msgstr ""
 msgid "Save image"
 msgstr ""
 
-#: shotnote/actions.py:386
+#: shotnote/actions.py:391
 msgid "Save folder"
 msgstr ""
 
-#: shotnote/actions.py:404 shotnote/home.py:700
+#: shotnote/actions.py:409 shotnote/home.py:718
 msgid "Open image"
 msgstr ""
 
-#: shotnote/actions.py:427
+#: shotnote/actions.py:432
 msgid "No image in the clipboard."
 msgstr ""
 
-#: shotnote/actions.py:353 shotnote/actions.py:380 shotnote/actions.py:338
+#: shotnote/actions.py:353 shotnote/actions.py:385 shotnote/actions.py:338
 msgid "Saved: %s"
 msgstr ""
 
-#: shotnote/actions.py:393
+#: shotnote/actions.py:377
+msgid "Save the project with the original image?"
+msgstr ""
+
+#: shotnote/actions.py:378
+msgid "A .shotnote project keeps the original under blurred and pixelated areas, and anyone who gets the file can uncover it. To share the image, save it as PNG or PDF."
+msgstr ""
+
+#: shotnote/actions.py:398
 msgid "Save folder: %s"
 msgstr ""
 
@@ -110,35 +118,35 @@ msgstr ""
 msgid "Border width (px):"
 msgstr ""
 
-#: shotnote/actions.py:355 shotnote/actions.py:382 shotnote/actions.py:340
+#: shotnote/actions.py:355 shotnote/actions.py:387 shotnote/actions.py:340
 msgid "Error while saving: %s"
 msgstr ""
 
-#: shotnote/actions.py:401 shotnote/group_panel.py:1081
+#: shotnote/actions.py:406 shotnote/group_panel.py:1183
 msgid "Cannot open folder: %s"
 msgstr ""
 
-#: shotnote/actions.py:420 shotnote/editor.py:542 shotnote/group_panel.py:784
+#: shotnote/actions.py:425 shotnote/editor.py:566 shotnote/group_panel.py:885
 msgid "Cannot open image: %s"
 msgstr ""
 
-#: shotnote/canvas.py:568 shotnote/editor.py:127
+#: shotnote/canvas.py:568 shotnote/editor.py:135
 msgid "Edit text"
 msgstr ""
 
-#: shotnote/canvas.py:569 shotnote/editor.py:128
+#: shotnote/canvas.py:569 shotnote/editor.py:136
 msgid "Duplicate"
 msgstr ""
 
-#: shotnote/canvas.py:570 shotnote/editor.py:129
+#: shotnote/canvas.py:570 shotnote/editor.py:137
 msgid "To front"
 msgstr ""
 
-#: shotnote/canvas.py:571 shotnote/editor.py:130
+#: shotnote/canvas.py:571 shotnote/editor.py:138
 msgid "To back"
 msgstr ""
 
-#: shotnote/canvas.py:572 shotnote/editor.py:131
+#: shotnote/canvas.py:572 shotnote/editor.py:139
 msgid "Delete"
 msgstr ""
 
@@ -182,15 +190,15 @@ msgstr ""
 msgid "PNG, JPG, BMP, PDF"
 msgstr ""
 
-#: shotnote/dialogs.py:170
+#: shotnote/dialogs.py:177
 msgid "Rename"
 msgstr ""
 
-#: shotnote/dialogs.py:170
+#: shotnote/dialogs.py:177
 msgid "New name:"
 msgstr ""
 
-#: shotnote/dialogs.py:235 shotnote/home.py:422
+#: shotnote/dialogs.py:242 shotnote/home.py:440
 msgid "Search groups or screenshots…"
 msgstr ""
 
@@ -202,23 +210,27 @@ msgstr ""
 msgid "Export as"
 msgstr ""
 
-#: shotnote/dialogs.py:175 shotnote/dialogs.py:94
+#: shotnote/dialogs.py:182 shotnote/dialogs.py:94
 msgid "A file with this name already exists."
 msgstr ""
 
-#: shotnote/dialogs.py:226 shotnote/home.py:228
+#: shotnote/dialogs.py:233 shotnote/home.py:244
 msgid "No results."
 msgstr ""
 
-#: shotnote/dialogs.py:255 shotnote/editor.py:383 shotnote/group_panel.py:96
+#: shotnote/dialogs.py:138 shotnote/home.py:686 shotnote/home.py:337
+msgid "Error"
+msgstr ""
+
+#: shotnote/dialogs.py:262 shotnote/editor.py:402 shotnote/group_panel.py:97
 msgid "New group…"
 msgstr ""
 
-#: shotnote/dialogs.py:258 shotnote/group_panel.py:1008 shotnote/home.py:433
+#: shotnote/dialogs.py:265 shotnote/group_panel.py:1110 shotnote/home.py:451
 msgid "New group"
 msgstr ""
 
-#: shotnote/dialogs.py:258 shotnote/group_panel.py:1008 shotnote/home.py:433
+#: shotnote/dialogs.py:265 shotnote/group_panel.py:1110 shotnote/home.py:451
 msgid "Group name (e.g. Login guide):"
 msgstr ""
 
@@ -226,755 +238,783 @@ msgstr ""
 msgid "Replace “%s”?"
 msgstr ""
 
-#: shotnote/editor.py:87
+#: shotnote/editor.py:95
 msgid "Color/outline"
 msgstr ""
 
-#: shotnote/editor.py:88
+#: shotnote/editor.py:96
 msgid "Fill"
 msgstr ""
 
-#: shotnote/editor.py:89 shotnote/richtext.py:14 shotnote/tools.py:8
+#: shotnote/editor.py:97 shotnote/richtext.py:14 shotnote/tools.py:8
 msgid "Text"
 msgstr ""
 
-#: shotnote/editor.py:94
+#: shotnote/editor.py:102
 msgid "Thickness"
 msgstr ""
 
-#: shotnote/editor.py:99 shotnote/richtext.py:47
+#: shotnote/editor.py:107 shotnote/richtext.py:47
 msgid "Size"
 msgstr ""
 
-#: shotnote/editor.py:106
+#: shotnote/editor.py:114
 msgid "Font"
 msgstr ""
 
-#: shotnote/editor.py:110
+#: shotnote/editor.py:118
 msgid "Dashed"
 msgstr ""
 
-#: shotnote/editor.py:112
+#: shotnote/editor.py:120
 msgid "Filled"
 msgstr ""
 
-#: shotnote/editor.py:113
+#: shotnote/editor.py:121
 msgid "Double arrow"
 msgstr ""
 
-#: shotnote/editor.py:117
+#: shotnote/editor.py:125
 msgid "Opacity %"
 msgstr ""
 
-#: shotnote/editor.py:315
+#: shotnote/editor.py:334
 msgid "File"
 msgstr ""
 
-#: shotnote/editor.py:338
+#: shotnote/editor.py:357
 msgid "Recent screenshots"
 msgstr ""
 
-#: shotnote/editor.py:343
+#: shotnote/editor.py:362
 msgid "Edit"
 msgstr ""
 
-#: shotnote/editor.py:362
+#: shotnote/editor.py:381
 msgid "Image"
 msgstr ""
 
-#: shotnote/editor.py:375
+#: shotnote/editor.py:394
 msgid "View"
 msgstr ""
 
-#: shotnote/editor.py:382 shotnote/groups.py:79
+#: shotnote/editor.py:401 shotnote/groups.py:81
 msgid "Group"
 msgstr ""
 
-#: shotnote/editor.py:409
+#: shotnote/editor.py:428
 msgid "Options"
 msgstr ""
 
-#: shotnote/editor.py:429 shotnote/home.py:184
+#: shotnote/editor.py:449 shotnote/home.py:193
 msgid "Language / Jezik"
 msgstr ""
 
-#: shotnote/editor.py:432
+#: shotnote/editor.py:452
 msgid "Help"
 msgstr ""
 
-#: shotnote/editor.py:125
+#: shotnote/editor.py:133
 msgid "Undo"
 msgstr ""
 
-#: shotnote/editor.py:126
+#: shotnote/editor.py:134
 msgid "Redo"
 msgstr ""
 
-#: shotnote/editor.py:137
+#: shotnote/editor.py:145
 msgid "Copy and close"
 msgstr ""
 
-#: shotnote/editor.py:138
+#: shotnote/editor.py:146
 msgid "Copy"
 msgstr ""
 
-#: shotnote/editor.py:139
+#: shotnote/editor.py:147
 msgid "Save as…"
 msgstr ""
 
-#: shotnote/editor.py:142
+#: shotnote/editor.py:150
 msgid "Fit"
 msgstr ""
 
-#: shotnote/editor.py:260
+#: shotnote/editor.py:272
 msgid "Click = color, Shift = fill, Ctrl = text"
 msgstr ""
 
-#: shotnote/editor.py:388
+#: shotnote/editor.py:407
 msgid "Show group panel"
 msgstr ""
 
-#: shotnote/editor.py:389
+#: shotnote/editor.py:408
 msgid "Previous screenshot   (Ctrl+PgUp)"
 msgstr ""
 
-#: shotnote/editor.py:390
+#: shotnote/editor.py:409
 msgid "Next screenshot   (Ctrl+PgDn)"
 msgstr ""
 
-#: shotnote/editor.py:391 shotnote/home.py:391
+#: shotnote/editor.py:410 shotnote/home.py:409
 msgid "Rename group…"
 msgstr ""
 
-#: shotnote/editor.py:392 shotnote/home.py:388
+#: shotnote/editor.py:411 shotnote/home.py:406
 msgid "Stop capturing into the group"
 msgstr ""
 
-#: shotnote/editor.py:394 shotnote/home.py:392
+#: shotnote/editor.py:413 shotnote/home.py:410
 msgid "Export group as PDF…"
 msgstr ""
 
-#: shotnote/editor.py:395 shotnote/home.py:393
+#: shotnote/editor.py:414 shotnote/home.py:411
 msgid "Open group folder"
 msgstr ""
 
-#: shotnote/editor.py:422 shotnote/home.py:212
+#: shotnote/editor.py:442 shotnote/home.py:228
 msgid "Automatic (system language)"
 msgstr ""
 
-#: shotnote/editor.py:775 shotnote/editor.py:432
+#: shotnote/editor.py:809 shotnote/editor.py:452
 msgid "Shortcuts"
 msgstr ""
 
-#: shotnote/editor.py:255
+#: shotnote/editor.py:267
 msgid "Quick colors"
 msgstr ""
 
-#: shotnote/editor.py:316
+#: shotnote/editor.py:300
+msgid "New version: %s"
+msgstr ""
+
+#: shotnote/editor.py:335
 msgid "New screenshot – area / window   (Ctrl+N)"
 msgstr ""
 
-#: shotnote/editor.py:317
+#: shotnote/editor.py:336
 msgid "New screenshot – full screen"
 msgstr ""
 
-#: shotnote/editor.py:318
+#: shotnote/editor.py:337
 msgid "New screenshot with 3 s delay"
 msgstr ""
 
-#: shotnote/editor.py:319
+#: shotnote/editor.py:338
 msgid "New screenshot with 5 s delay"
 msgstr ""
 
-#: shotnote/editor.py:321
+#: shotnote/editor.py:340
 msgid "Open image…   (Ctrl+O)"
 msgstr ""
 
-#: shotnote/editor.py:322
+#: shotnote/editor.py:341
 msgid "Paste image as object   (Ctrl+V)"
 msgstr ""
 
-#: shotnote/editor.py:324
+#: shotnote/editor.py:343
 msgid "Save   (Ctrl+S)"
 msgstr ""
 
-#: shotnote/editor.py:325
+#: shotnote/editor.py:344
 msgid "Save as…   (Ctrl+Shift+S)"
 msgstr ""
 
-#: shotnote/editor.py:326
+#: shotnote/editor.py:345
 msgid "Save project with objects (.shotnote)…"
 msgstr ""
 
-#: shotnote/editor.py:327
+#: shotnote/editor.py:346
 msgid "Copy to clipboard   (Ctrl+C)"
 msgstr ""
 
-#: shotnote/editor.py:328
+#: shotnote/editor.py:347
 msgid "Open screenshots folder"
 msgstr ""
 
-#: shotnote/editor.py:330
+#: shotnote/editor.py:349
 msgid "Back   (Alt+←, mouse back button)"
 msgstr ""
 
-#: shotnote/editor.py:331
+#: shotnote/editor.py:350
 msgid "Forward   (Alt+→, mouse forward button)"
 msgstr ""
 
-#: shotnote/editor.py:332
+#: shotnote/editor.py:351
 msgid "Start screen"
 msgstr ""
 
-#: shotnote/editor.py:334
+#: shotnote/editor.py:353
 msgid "Print…   (Ctrl+P)"
 msgstr ""
 
-#: shotnote/editor.py:336
+#: shotnote/editor.py:355
 msgid "Close window   (Ctrl+Q)"
 msgstr ""
 
-#: shotnote/editor.py:344
+#: shotnote/editor.py:363
 msgid "Undo   (Ctrl+Z)"
 msgstr ""
 
-#: shotnote/editor.py:345
+#: shotnote/editor.py:364
 msgid "Redo   (Ctrl+Y)"
 msgstr ""
 
-#: shotnote/editor.py:347
+#: shotnote/editor.py:366
 msgid "Edit text   (Enter)"
 msgstr ""
 
-#: shotnote/editor.py:348
+#: shotnote/editor.py:367
 msgid "Duplicate   (Ctrl+D)"
 msgstr ""
 
-#: shotnote/editor.py:349
+#: shotnote/editor.py:368
 msgid "To front   (PgUp)"
 msgstr ""
 
-#: shotnote/editor.py:350
+#: shotnote/editor.py:369
 msgid "To back   (PgDn)"
 msgstr ""
 
-#: shotnote/editor.py:351
+#: shotnote/editor.py:370
 msgid "Delete   (Del)"
 msgstr ""
 
-#: shotnote/editor.py:353
+#: shotnote/editor.py:372
 msgid "Align left"
 msgstr ""
 
-#: shotnote/editor.py:354
+#: shotnote/editor.py:373
 msgid "Align right"
 msgstr ""
 
-#: shotnote/editor.py:355
+#: shotnote/editor.py:374
 msgid "Align top"
 msgstr ""
 
-#: shotnote/editor.py:356
+#: shotnote/editor.py:375
 msgid "Align bottom"
 msgstr ""
 
-#: shotnote/editor.py:357
+#: shotnote/editor.py:376
 msgid "Center horizontally"
 msgstr ""
 
-#: shotnote/editor.py:358
+#: shotnote/editor.py:377
 msgid "Center vertically"
 msgstr ""
 
-#: shotnote/editor.py:359
+#: shotnote/editor.py:378
 msgid "Distribute horizontally (3+)"
 msgstr ""
 
-#: shotnote/editor.py:360
+#: shotnote/editor.py:379
 msgid "Distribute vertically (3+)"
 msgstr ""
 
-#: shotnote/editor.py:363
+#: shotnote/editor.py:382
 msgid "Rotate 90° right"
 msgstr ""
 
-#: shotnote/editor.py:364
+#: shotnote/editor.py:383
 msgid "Rotate 90° left"
 msgstr ""
 
-#: shotnote/editor.py:365
+#: shotnote/editor.py:384
 msgid "Flip horizontally"
 msgstr ""
 
-#: shotnote/editor.py:366
+#: shotnote/editor.py:385
 msgid "Flip vertically"
 msgstr ""
 
-#: shotnote/editor.py:368
+#: shotnote/editor.py:387
 msgid "Grayscale"
 msgstr ""
 
-#: shotnote/editor.py:369
+#: shotnote/editor.py:388
 msgid "Invert colors"
 msgstr ""
 
-#: shotnote/editor.py:371
+#: shotnote/editor.py:390
 msgid "Resize…"
 msgstr ""
 
-#: shotnote/editor.py:372
+#: shotnote/editor.py:391
 msgid "Add border / shadow…"
 msgstr ""
 
-#: shotnote/editor.py:373
+#: shotnote/editor.py:392
 msgid "Torn edge"
 msgstr ""
 
-#: shotnote/editor.py:376
+#: shotnote/editor.py:395
 msgid "Zoom in   (Ctrl +)"
 msgstr ""
 
-#: shotnote/editor.py:377
+#: shotnote/editor.py:396
 msgid "Zoom out   (Ctrl -)"
 msgstr ""
 
-#: shotnote/editor.py:378
+#: shotnote/editor.py:397
 msgid "100 %   (Ctrl+0)"
 msgstr ""
 
-#: shotnote/editor.py:379
+#: shotnote/editor.py:398
 msgid "Fit to window   (Ctrl+9)"
 msgstr ""
 
-#: shotnote/editor.py:384
+#: shotnote/editor.py:403
 msgid "Open group…"
 msgstr ""
 
-#: shotnote/editor.py:385
+#: shotnote/editor.py:404
 msgid "Add this image to a group…"
 msgstr ""
 
-#: shotnote/editor.py:410
+#: shotnote/editor.py:429
 msgid "Copy to clipboard automatically after capture"
 msgstr ""
 
-#: shotnote/editor.py:411
+#: shotnote/editor.py:430
 msgid "Save automatically after capture"
 msgstr ""
 
-#: shotnote/editor.py:412
+#: shotnote/editor.py:431
 msgid "Choose save folder…"
 msgstr ""
 
-#: shotnote/editor.py:414 shotnote/home.py:158
+#: shotnote/editor.py:433 shotnote/home.py:167
 msgid "PrtSc key opens ShotNote"
 msgstr ""
 
-#: shotnote/editor.py:415 shotnote/home.py:171
+#: shotnote/editor.py:434 shotnote/home.py:180
 msgid "Open the editor right after PrtSc"
 msgstr ""
 
-#: shotnote/editor.py:793 shotnote/group_panel.py:320 shotnote/group_panel.py:331
+#: shotnote/editor.py:435
+msgid "Check for new versions (once a day, on GitHub)"
+msgstr ""
+
+#: shotnote/editor.py:827 shotnote/group_panel.py:412 shotnote/group_panel.py:423
 msgid "Error: %s"
 msgstr ""
 
-#: shotnote/group_panel.py:72 shotnote/group_panel.py:112
+#: shotnote/group_panel.py:73 shotnote/group_panel.py:113
 msgid "Hide panel"
 msgstr ""
 
-#: shotnote/group_panel.py:82
+#: shotnote/group_panel.py:83
 msgid "Search groups…"
 msgstr ""
 
-#: shotnote/group_panel.py:121
+#: shotnote/group_panel.py:122
 msgid "Every new screenshot (also with PrtSc) is added to the end of this group."
 msgstr ""
 
-#: shotnote/group_panel.py:126
+#: shotnote/group_panel.py:127
 msgid "Search screenshots…"
 msgstr ""
 
-#: shotnote/group_panel.py:166
+#: shotnote/group_panel.py:167
 msgid "New screenshot in this group"
 msgstr ""
 
-#: shotnote/group_panel.py:173
+#: shotnote/group_panel.py:174
 msgid "Drag screenshots onto a group to move them (hold Ctrl to copy). Click opens the group."
 msgstr ""
 
-#: shotnote/group_panel.py:210
+#: shotnote/group_panel.py:211
 msgid "Drag to reorder or onto another group (hold Ctrl to copy)"
 msgstr ""
 
-#: shotnote/group_panel.py:415
+#: shotnote/group_panel.py:238
+msgid "Shown under the screenshot in the exported PDF. Ctrl+PgUp/PgDn goes to the previous/next screenshot."
+msgstr ""
+
+#: shotnote/group_panel.py:507
 msgid "Open group"
 msgstr ""
 
-#: shotnote/group_panel.py:422
+#: shotnote/group_panel.py:514
 msgid "Add this image to a group"
 msgstr ""
 
-#: shotnote/group_panel.py:530
+#: shotnote/group_panel.py:622
 msgid "Move to group"
 msgstr ""
 
-#: shotnote/group_panel.py:530
+#: shotnote/group_panel.py:622
 msgid "Copy to group"
 msgstr ""
 
-#: shotnote/group_panel.py:732
+#: shotnote/group_panel.py:833
 msgid "If you don't save it, the changes will be lost."
 msgstr ""
 
-#: shotnote/group_panel.py:734 shotnote/group_panel.py:761
+#: shotnote/group_panel.py:835 shotnote/group_panel.py:862
 msgid "Discard"
 msgstr ""
 
-#: shotnote/group_panel.py:924
+#: shotnote/group_panel.py:1026
 msgid "Rename screenshot"
 msgstr ""
 
-#: shotnote/group_panel.py:924
+#: shotnote/group_panel.py:1026
 msgid "New screenshot name:"
 msgstr ""
 
-#: shotnote/group_panel.py:974
+#: shotnote/group_panel.py:1076
 msgid "The screenshot is in the trash."
 msgstr ""
 
-#: shotnote/group_panel.py:1030 shotnote/group_panel.py:111 shotnote/home.py:359
+#: shotnote/group_panel.py:1132 shotnote/group_panel.py:112 shotnote/home.py:377
 msgid "Rename group"
 msgstr ""
 
-#: shotnote/group_panel.py:1030 shotnote/home.py:359
+#: shotnote/group_panel.py:1132 shotnote/home.py:377
 msgid "New group name:"
 msgstr ""
 
-#: shotnote/group_panel.py:1052 shotnote/group_panel.py:996
+#: shotnote/group_panel.py:1154 shotnote/group_panel.py:1098
 msgid "Capturing into the group has stopped."
 msgstr ""
 
-#: shotnote/group_panel.py:76
+#: shotnote/group_panel.py:77
 msgid "Click a group and this screenshot goes to its end."
 msgstr ""
 
-#: shotnote/group_panel.py:120
+#: shotnote/group_panel.py:121
 msgid "New screenshots go here"
 msgstr ""
 
-#: shotnote/group_panel.py:144
+#: shotnote/group_panel.py:145
 msgid ""
 "The group is empty.\n"
 "Take a screenshot with +."
 msgstr ""
 
-#: shotnote/group_panel.py:157
+#: shotnote/group_panel.py:158
 msgid "Move up (Alt+↑)"
 msgstr ""
 
-#: shotnote/group_panel.py:158
+#: shotnote/group_panel.py:159
 msgid "Move down (Alt+↓)"
 msgstr ""
 
-#: shotnote/group_panel.py:159
+#: shotnote/group_panel.py:160
 msgid "Rename screenshot (F2)"
 msgstr ""
 
-#: shotnote/group_panel.py:160
+#: shotnote/group_panel.py:161
 msgid "Delete screenshot (to trash)"
 msgstr ""
 
-#: shotnote/group_panel.py:172
+#: shotnote/group_panel.py:173
 msgid "Other groups"
 msgstr ""
 
-#: shotnote/group_panel.py:187
+#: shotnote/group_panel.py:188
 msgid "Export PDF"
 msgstr ""
 
-#: shotnote/group_panel.py:189
+#: shotnote/group_panel.py:190
 msgid "Open folder"
 msgstr ""
 
-#: shotnote/group_panel.py:310 shotnote/group_panel.py:348 shotnote/home.py:580
+#: shotnote/group_panel.py:246
+msgid "Description"
+msgstr ""
+
+#: shotnote/group_panel.py:298
+msgid "This screenshot was deleted or moved in another window."
+msgstr ""
+
+#: shotnote/group_panel.py:313
+msgid "Updated with the changes from another window."
+msgstr ""
+
+#: shotnote/group_panel.py:402 shotnote/group_panel.py:440 shotnote/home.py:598
 msgid "Added to “%s”: %d"
 msgstr ""
 
-#: shotnote/group_panel.py:731
+#: shotnote/group_panel.py:797
+msgid "Another window changed this screenshot too. Your version was saved as a copy at the end of the group."
+msgstr ""
+
+#: shotnote/group_panel.py:832
 msgid "Save the screenshot before closing?"
 msgstr ""
 
-#: shotnote/group_panel.py:757
+#: shotnote/group_panel.py:858
 msgid "The current screenshot is not in any group."
 msgstr ""
 
-#: shotnote/group_panel.py:759
+#: shotnote/group_panel.py:860
 msgid "If you continue, it will be discarded."
 msgstr ""
 
-#: shotnote/group_panel.py:763 shotnote/group_panel.py:68 shotnote/home.py:326
+#: shotnote/group_panel.py:864 shotnote/group_panel.py:69 shotnote/home.py:344
 msgid "Add to group"
 msgstr ""
 
-#: shotnote/group_panel.py:854 shotnote/groups.py:249 shotnote/keep.py:47
+#: shotnote/group_panel.py:955 shotnote/groups.py:279 shotnote/keep.py:47
 msgid "Screenshot %d"
 msgstr ""
 
-#: shotnote/group_panel.py:860
+#: shotnote/group_panel.py:962
 msgid "Added to group “%s” as screenshot %d."
 msgstr ""
 
-#: shotnote/group_panel.py:929
+#: shotnote/group_panel.py:1031
 msgid "Renamed to “%s”."
 msgstr ""
 
-#: shotnote/group_panel.py:955
+#: shotnote/group_panel.py:1057
 msgid "Delete screenshot “%s”?"
 msgstr ""
 
-#: shotnote/group_panel.py:957
+#: shotnote/group_panel.py:1059
 msgid "Delete %d screenshots?"
 msgstr ""
 
-#: shotnote/group_panel.py:958
+#: shotnote/group_panel.py:1060
 msgid "The .shotnote and .png files go to the trash."
 msgstr ""
 
-#: shotnote/group_panel.py:974
+#: shotnote/group_panel.py:1076
 msgid "Screenshots moved to trash: %d"
 msgstr ""
 
-#: shotnote/group_panel.py:1024
+#: shotnote/group_panel.py:1126
 msgid "Group “%s” created. New screenshots go into it."
 msgstr ""
 
-#: shotnote/group_panel.py:1028 shotnote/group_panel.py:1056
+#: shotnote/group_panel.py:1130 shotnote/group_panel.py:1158
 msgid "No group is open."
 msgstr ""
 
-#: shotnote/group_panel.py:1059 shotnote/home.py:364
+#: shotnote/group_panel.py:1161 shotnote/home.py:382
 msgid "Export group as PDF"
 msgstr ""
 
-#: shotnote/group_panel.py:396
+#: shotnote/group_panel.py:488
 msgid "Add to “%s”"
 msgstr ""
 
-#: shotnote/group_panel.py:484 shotnote/home.py:339
+#: shotnote/group_panel.py:576 shotnote/home.py:357
 msgid "Copying failed."
 msgstr ""
 
-#: shotnote/group_panel.py:488
+#: shotnote/group_panel.py:580
 msgid "Rename…   (F2)"
 msgstr ""
 
-#: shotnote/group_panel.py:490 shotnote/home.py:349
+#: shotnote/group_panel.py:582 shotnote/home.py:367
 msgid "Copy to clipboard"
 msgstr ""
 
-#: shotnote/group_panel.py:491 shotnote/home.py:350
+#: shotnote/group_panel.py:583 shotnote/home.py:368
 msgid "Export as…"
 msgstr ""
 
-#: shotnote/group_panel.py:493 shotnote/group_panel.py:516
+#: shotnote/group_panel.py:585 shotnote/group_panel.py:608
 msgid "Move to another group…"
 msgstr ""
 
-#: shotnote/group_panel.py:494 shotnote/group_panel.py:517
+#: shotnote/group_panel.py:586 shotnote/group_panel.py:609
 msgid "Copy to another group…"
 msgstr ""
 
-#: shotnote/group_panel.py:495
+#: shotnote/group_panel.py:587
 msgid "Duplicate in this group"
 msgstr ""
 
-#: shotnote/group_panel.py:496 shotnote/home.py:351
+#: shotnote/group_panel.py:588 shotnote/home.py:369
 msgid "Show in folder"
 msgstr ""
 
-#: shotnote/group_panel.py:498 shotnote/group_panel.py:520 shotnote/home.py:354
+#: shotnote/group_panel.py:590 shotnote/group_panel.py:612 shotnote/home.py:372
 msgid "Delete (to trash)…"
 msgstr ""
 
-#: shotnote/group_panel.py:518 shotnote/home.py:596
+#: shotnote/group_panel.py:610 shotnote/home.py:614
 msgid "Export to folder…"
 msgstr ""
 
-#: shotnote/group_panel.py:527 shotnote/home.py:585
+#: shotnote/group_panel.py:619 shotnote/home.py:603
 msgid "Exported %d images to %s"
 msgstr ""
 
-#: shotnote/group_panel.py:539 shotnote/group_panel.py:303 shotnote/group_panel.py:345
+#: shotnote/group_panel.py:631 shotnote/group_panel.py:395 shotnote/group_panel.py:437
 msgid "Moved to “%s”: %d"
 msgstr ""
 
-#: shotnote/group_panel.py:539 shotnote/group_panel.py:303 shotnote/group_panel.py:345
+#: shotnote/group_panel.py:631 shotnote/group_panel.py:395 shotnote/group_panel.py:437
 msgid "Copied to “%s”: %d"
 msgstr ""
 
-#: shotnote/group_panel.py:549
+#: shotnote/group_panel.py:641 shotnote/group_panel.py:318
 msgid "(copy)"
 msgstr ""
 
-#: shotnote/group_panel.py:758
+#: shotnote/group_panel.py:859
 msgid "Add it to group “%s” before opening another one?"
 msgstr ""
 
-#: shotnote/group_panel.py:996
+#: shotnote/group_panel.py:1098
 msgid "New screenshots go into group “%s”."
 msgstr ""
 
-#: shotnote/group_panel.py:1071 shotnote/home.py:375
+#: shotnote/group_panel.py:1173 shotnote/home.py:393
 msgid "Exported %d pages: %s"
 msgstr ""
 
-#: shotnote/group_panel.py:481 shotnote/home.py:335
+#: shotnote/group_panel.py:573 shotnote/home.py:353
 msgid "Exported: %s"
 msgstr ""
 
-#: shotnote/group_panel.py:514
+#: shotnote/group_panel.py:606
 msgid "Selected screenshots: %d"
 msgstr ""
 
-#: shotnote/group_panel.py:716
+#: shotnote/group_panel.py:817
 msgid "Close anyway? The last changes will be lost."
 msgstr ""
 
-#: shotnote/groups.py:98
+#: shotnote/groups.py:100
 msgid "A group with this name already exists."
 msgstr ""
 
-#: shotnote/home.py:174
+#: shotnote/home.py:183
 msgid "When off, the screenshot is only saved and copied to the clipboard."
 msgstr ""
 
-#: shotnote/home.py:128
+#: shotnote/home.py:130
 msgid "Edit a screenshot"
 msgstr ""
 
-#: shotnote/home.py:130
+#: shotnote/home.py:132
 msgid "Pick a recent screenshot or drop an image here"
 msgstr ""
 
-#: shotnote/home.py:141
+#: shotnote/home.py:150
 msgid "Take a screenshot…"
 msgstr ""
 
-#: shotnote/home.py:144
+#: shotnote/home.py:153
 msgid "Open image…"
 msgstr ""
 
-#: shotnote/home.py:342
+#: shotnote/home.py:360
 msgid "The file is moved to the trash."
 msgstr ""
 
-#: shotnote/home.py:413
+#: shotnote/home.py:431
 msgid "New screenshots no longer go into the group."
 msgstr ""
 
-#: shotnote/home.py:588
+#: shotnote/home.py:606
 msgid "The files go to the trash."
 msgstr ""
 
-#: shotnote/home.py:306
+#: shotnote/home.py:214
+msgid "Version %s is available"
+msgstr ""
+
+#: shotnote/home.py:324
 msgid "No screenshots yet."
 msgstr ""
 
-#: shotnote/home.py:342
+#: shotnote/home.py:360
 msgid "Delete “%s”?"
 msgstr ""
 
-#: shotnote/home.py:346
+#: shotnote/home.py:364
 msgid "Open in editor"
 msgstr ""
 
-#: shotnote/home.py:347 shotnote/home.py:595
+#: shotnote/home.py:365 shotnote/home.py:613
 msgid "Add to group…"
 msgstr ""
 
-#: shotnote/home.py:353
+#: shotnote/home.py:371
 msgid "Rename…"
 msgstr ""
 
-#: shotnote/home.py:379
+#: shotnote/home.py:397
 msgid "Delete group “%s”?"
 msgstr ""
 
-#: shotnote/home.py:379
+#: shotnote/home.py:397
 msgid "The folder with %d screenshots is moved to the trash."
 msgstr ""
 
-#: shotnote/home.py:395
+#: shotnote/home.py:413
 msgid "Delete group (to trash)…"
 msgstr ""
 
-#: shotnote/home.py:404
+#: shotnote/home.py:422
 msgid "Screenshot groups"
 msgstr ""
 
-#: shotnote/home.py:412
+#: shotnote/home.py:430
 msgid "Stop"
 msgstr ""
 
-#: shotnote/home.py:416
+#: shotnote/home.py:434
 msgid "Active: <b>%s</b>"
 msgstr ""
 
-#: shotnote/home.py:588
+#: shotnote/home.py:606
 msgid "Delete %d images?"
 msgstr ""
 
-#: shotnote/home.py:644
+#: shotnote/home.py:662
 msgid "Delete %d groups?"
 msgstr ""
 
-#: shotnote/home.py:645
+#: shotnote/home.py:663
 msgid "The folders with %d screenshots in total go to the trash."
 msgstr ""
 
-#: shotnote/home.py:656
+#: shotnote/home.py:674
 msgid "Delete groups (to trash)…"
 msgstr ""
 
-#: shotnote/home.py:668 shotnote/home.py:319
-msgid "Error"
-msgstr ""
-
-#: shotnote/home.py:260
+#: shotnote/home.py:276
 msgid ""
 "%s\n"
 "Drop screenshots here to add them."
 msgstr ""
 
-#: shotnote/home.py:330
+#: shotnote/home.py:348
 msgid "Added to group “%s”."
 msgstr ""
 
-#: shotnote/home.py:389
+#: shotnote/home.py:407
 msgid "New screenshots go into this group"
 msgstr ""
 
-#: shotnote/home.py:593
+#: shotnote/home.py:611
 msgid "Selected images: %d"
 msgstr ""
 
-#: shotnote/home.py:628
+#: shotnote/home.py:646
 msgid "Merge %d groups into “%s”?"
 msgstr ""
 
-#: shotnote/home.py:629
+#: shotnote/home.py:647
 msgid "The screenshots of the other groups (%d) go to the end of “%s”; the empty folders go to the trash."
 msgstr ""
 
-#: shotnote/home.py:652
+#: shotnote/home.py:670
 msgid "Selected groups: %d"
 msgstr ""
 
-#: shotnote/home.py:654
+#: shotnote/home.py:672
 msgid "Merge into “%s”…"
 msgstr ""
 
-#: shotnote/home.py:678 shotnote/main.py:41
+#: shotnote/home.py:696 shotnote/main.py:41
 msgid "Cannot open image"
 msgstr ""
 

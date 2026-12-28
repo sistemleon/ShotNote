@@ -7,11 +7,12 @@ import os
 import tempfile
 import time
 import unittest
+from unittest import mock
 
 from test_core import _HOME, config, groups, make_png  # sets up the throwaway home first
 from gi.repository import Gtk
 
-from shotnote import app, group_panel
+from shotnote import actions, app, group_panel
 from shotnote.editor import Editor
 
 RECT = {"k": "rect", "pts": [(5, 5), (50, 50)], "c": (1, 0, 0, 1), "w": 3}
@@ -30,6 +31,7 @@ class EditorWindow(unittest.TestCase):
         self.root = tempfile.mkdtemp(dir=_HOME)
         config.CFG["save_dir"] = self.root
         config.CFG.pop("active_group", None)
+        config.CFG["check_updates"] = False
         self.img = make_png(os.path.join(self.root, "shot.png"), 300, 200)
         self.windows = []
 
@@ -124,6 +126,76 @@ class EditorWindow(unittest.TestCase):
         with self.assertRaises(KeyError):
             Editor(items[1]["path"])
         self.assertEqual(app._windows, n)
+
+    def test_description_is_saved(self):
+        g, items = self.group(2)
+        w = self.editor(items[0]["path"])
+        self.assertTrue(w.note_box.get_visible())
+        png = groups.file_key(items[0]["png"])
+        w.note = "Click **Save** č"
+        w.goto_item(1)
+        self.assertEqual(w.note, "")
+        self.assertEqual(groups.read_note(items[0]["path"]), "Click **Save** č")
+        self.assertEqual(groups.file_key(items[0]["png"]), png)  # the picture is not written again
+        w.goto_item(-1)
+        self.assertEqual(w.note, "Click **Save** č")
+        pdf = os.path.join(self.root, "g.pdf")
+        self.assertEqual(groups.export_group_pdf(g, pdf), 2)
+        self.assertGreater(os.path.getsize(pdf), 0)
+        self.assertFalse(self.editor(self.img).note_box.get_visible())
+
+    def test_two_windows(self):
+        g, items = self.group(2)
+        a, b = self.editor(items[0]["path"]), self.editor(items[0]["path"])
+        a.shapes.append(dict(RECT))
+        a.save_group_item()
+        b.autosave_tick()  # no changes of its own: takes over
+        self.assertEqual(len(b.shapes), 1)
+        self.assertEqual(len(groups.group_items(g)), 2)
+        a.note = "from a"
+        a.save_group_item()
+        b.shapes.append(dict(RECT))
+        b.save_group_item()  # both changed: both stay
+        now = groups.group_items(g)
+        self.assertEqual(len(now), 3)
+        self.assertEqual(groups.read_note(now[0]["path"]), "from a")
+        self.assertEqual(b.item_path, now[2]["path"])
+        self.assertEqual(len(b.shapes), 2)
+        a.autosave_tick()
+        b.autosave_tick()
+        self.assertEqual(len(groups.group_items(g)), 3)
+
+    def test_other_window_renames_and_deletes(self):
+        g, items = self.group(3)
+        a, b = self.editor(items[0]["path"]), self.editor(items[0]["path"])
+        a.move_item(1)
+        b.shapes.append(dict(RECT))
+        b.save_group_item()
+        self.assertEqual(b.item_path, a.item_path)
+        self.assertEqual([it["name"] for it in groups.group_items(g)], ["s1", "s0", "s2"])
+        os.remove(b.item_path)
+        b.autosave_tick()
+        self.assertIsNone(b.item_path)
+        self.assertFalse(b.unsaved())
+        self.assertEqual(len(groups.group_items(g)), 2)
+
+    def test_project_with_hidden_areas_asks(self):
+        w = self.editor(self.img)
+        asked = []
+        real, actions.confirm = actions.confirm, lambda *a: bool(asked.append(1))
+        chooser, Gtk.FileChooserDialog = Gtk.FileChooserDialog, mock.MagicMock()
+        target = os.path.join(self.root, "x.shotnote")
+        try:
+            Gtk.FileChooserDialog.return_value.run.return_value = Gtk.ResponseType.OK
+            Gtk.FileChooserDialog.return_value.get_filename.return_value = target
+            w.shapes.append(dict(RECT, k="blur"))
+            w.do_save_as("shotnote")
+            self.assertEqual((asked, os.path.exists(target)), ([1], False))
+            w.shapes[:] = [dict(RECT)]
+            w.do_save_as("shotnote")
+            self.assertEqual((asked, os.path.exists(target)), ([1], True))
+        finally:
+            actions.confirm, Gtk.FileChooserDialog = real, chooser
 
     def test_pasted_images_survive_and_are_released(self):
         _g, items = self.group(2)

@@ -17,6 +17,7 @@ from .dialogs import (
     export_files_to_folder,
     filter_entry,
     info,
+    open_url,
     popup_menu,
     rename_file_dialog,
     show_in_folder,
@@ -42,6 +43,7 @@ from .groups import (
     trash_file,
 )
 from .i18n import OPEN_WINDOWS, _, apply_lang
+from .update import PAGE_URL, check_update
 from .prtsc import prtsc_enabled, prtsc_manual_hint, prtsc_supported, set_prtsc
 
 
@@ -132,6 +134,13 @@ class Home(Gtk.Window):
         box.pack_start(title, False, False, 0)
         box.pack_start(sub, False, False, 0)
 
+        self.update_btn = Gtk.Button()
+        self.update_btn.set_halign(Gtk.Align.CENTER)
+        self.update_btn.set_no_show_all(True)  # prikaže se šele, ko je na voljo nova verzija
+        self.update_btn.connect("clicked", lambda b: open_url(PAGE_URL))
+        self.new_version = None
+        box.pack_start(self.update_btn, False, False, 0)
+
         self.recent_box = Gtk.Box(orientation=Gtk.Orientation.VERTICAL)
         box.pack_start(self.recent_box, False, False, 0)
         self.build_recent()
@@ -197,6 +206,13 @@ class Home(Gtk.Window):
 
         self.connect("key-press-event", self.on_key)
         self.show_all()
+        check_update(self.show_update)
+
+    def show_update(self, version):
+        self.new_version = version
+        if self in OPEN_WINDOWS:
+            self.update_btn.set_label(_("Version %s is available") % version)
+            self.update_btn.show()
 
     def on_destroy(self, w):
         if self in OPEN_WINDOWS:
@@ -280,6 +296,8 @@ class Home(Gtk.Window):
     def after_lang_change(self):
         self.fill_lang_combo()
         self.build_groups()
+        if self.new_version:
+            self.show_update(self.new_version)
 
     def build_recent(self):
         for ch in self.recent_box.get_children():

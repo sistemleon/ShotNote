@@ -32,6 +32,7 @@ from .groups import (
     clean_name,
     create_group,
     export_group_pdf,
+    file_key,
     group_dir,
     group_items,
     group_matches,
@@ -226,6 +227,97 @@ class GroupPanelMixin:
         box.pack_start(lbl, True, True, 0)
         row.add(ev)
         return row
+
+    # ----- opis posnetka (v .shotnote, v PDF-ju pod sliko)
+    def build_note_box(self):
+        self.note_view = Gtk.TextView()
+        self.note_view.set_wrap_mode(Gtk.WrapMode.WORD_CHAR)
+        self.note_view.set_accepts_tab(False)
+        for side in ("left", "right", "top", "bottom"):
+            getattr(self.note_view, "set_%s_margin" % side)(6)
+        self.note_view.set_tooltip_text(_("Shown under the screenshot in the exported PDF. "
+                                          "Ctrl+PgUp/PgDn goes to the previous/next screenshot."))
+        sw = Gtk.ScrolledWindow()
+        sw.set_shadow_type(Gtk.ShadowType.IN)
+        sw.set_size_request(-1, 58)
+        sw.add(self.note_view)
+        box = Gtk.Box(spacing=6)
+        box.set_border_width(4)
+        lbl = Gtk.Label(label=_("Description"))
+        lbl.set_valign(Gtk.Align.START)
+        box.pack_start(lbl, False, False, 0)
+        box.pack_start(sw, True, True, 0)
+        box.show_all()
+        box.set_no_show_all(True)  # vidno samo pri posnetkih v skupini
+        box.hide()
+        self.note_box = box
+        return box
+
+    @property
+    def note(self):
+        buf = self.note_view.get_buffer()
+        return buf.get_text(buf.get_start_iter(), buf.get_end_iter(), False).strip()
+
+    @note.setter
+    def note(self, text):
+        if text != self.note:
+            self.note_view.get_buffer().set_text(text)
+
+    # ----- isti posnetek v več oknih
+    def on_focus_in(self, w, e):
+        """Drugo okno je morda medtem spremenilo ta posnetek ali skupino."""
+        if not (self.drag or self.cur):
+            self.sync_with_disk()
+        if self.gp.get_visible():
+            self.refresh_group_panel()
+        return False
+
+    def sync_with_disk(self):
+        """Uskladi odprti posnetek z datoteko, če jo je spremenilo drugo okno (tudi drug proces).
+
+        Preimenovani datoteki sledi. Če tu ni sprememb, prevzame novo vsebino; če so, gre ta različica
+        v svoj posnetek na koncu skupine, da se ne izgubi nobena. Vrne True, če je nastal spor.
+        """
+        if not self.item_path or self.disk_key is None:
+            return False
+        key = file_key(self.item_path)
+        if key == self.disk_key:
+            return False
+        moved = next((it["path"] for it in group_items(self.group) if file_key(it["path"]) == self.disk_key), None)
+        if moved:
+            self.item_path = self.saved_path = moved
+            return False
+        changed = self.content_sig() != self.saved_sig
+        if key is None:
+            if changed and os.path.isdir(os.path.dirname(self.item_path)):
+                self.disk_key = None  # drugje izbrisan, tu pa spremenjen: shrani se znova
+                return False
+            self.item_path = self.saved_path = self.disk_key = None
+            self.kept_sig = None if changed else self.content_sig()
+            self.refresh_group_panel()
+            self.say(_("This screenshot was deleted or moved in another window."))
+            return False
+        if not changed:
+            try:
+                self.load_project(self.item_path)
+            except Exception as ex:  # noqa: BLE001
+                self.disk_key = key
+                self.say(_("Cannot open image: %s") % ex)
+                return False
+            self.undo_stack.clear()
+            self.redo_stack.clear()
+            self.sel = None
+            self.saved_sig = self.kept_sig = self.content_sig()
+            self.refresh_size()
+            self.area.queue_draw()
+            self.say(_("Updated with the changes from another window."))
+            return False
+        items = group_items(self.group)
+        m = ITEM_RE.match(os.path.basename(self.item_path))
+        num = items[-1]["num"] + 1
+        self.item_path = item_base(self.group, num, "%s %s" % (m.group(2), _("(copy)")), num) + ".shotnote"
+        self.disk_key = None
+        return True
 
     # ----- izbor in vlečenje na plošči skupine
     def selected_rows(self):
@@ -652,6 +744,7 @@ class GroupPanelMixin:
         else:
             self.clear_rows()
         self._gp_busy = False
+        self.note_box.set_visible(bool(self.item_path))
         self.update_title()
 
     def show_group_panel(self, show=True):
@@ -675,18 +768,23 @@ class GroupPanelMixin:
             self.set_title(APP_NAME)
 
     def content_sig(self):
-        return (id(self.base), json.dumps(self.shapes, sort_keys=True, default=str))
+        return (id(self.base), json.dumps(self.shapes, sort_keys=True, default=str), self.note)
 
     def save_group_item(self, force=False):
         """Shrani posnetek skupine (.shotnote + .png), če se je spremenil. Vrne True, če je shranil."""
-        if not self.item_path or self.base is None:
+        if self.base is None:
+            return False
+        conflict = self.sync_with_disk()
+        if not self.item_path:
             return False
         sig = self.content_sig()
         if not force and sig == self.saved_sig and os.path.exists(self.item_path):
             return False
         self.save_project(self.item_path)
+        self.disk_key = file_key(self.item_path)
         png = self.item_path[: -len(".shotnote")] + ".png"
-        write_atomic(png, image_bytes(self.to_pixbuf()))
+        if force or conflict or not self.saved_sig or sig[:2] != self.saved_sig[:2] or not os.path.exists(png):
+            write_atomic(png, image_bytes(self.to_pixbuf()))  # samo zaradi opisa slike ne kodiramo znova
         self.saved_sig = sig
         self.saved_path = self.item_path
         for row in self.gp_list.get_children():
@@ -694,6 +792,9 @@ class GroupPanelMixin:
                 pb = thumb_pixbuf(png, 96, 60)
                 if pb:
                     row.img.set_from_pixbuf(pb)
+        if conflict:
+            self.refresh_group_panel()
+            self.say(_("Another window changed this screenshot too. Your version was saved as a copy at the end of the group."))
         return True
 
     def autosave_tick(self):
@@ -854,6 +955,7 @@ class GroupPanelMixin:
         name = clean_name(name) or (_("Screenshot %d") % num)
         self.group = group
         self.item_path = item_base(group, num, name, num) + ".shotnote"
+        self.disk_key = None
         self.is_fresh = False
         self.save_group_item(force=True)
         self.show_group_panel(True)

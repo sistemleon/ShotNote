@@ -131,6 +131,13 @@ def export_file_dialog(parent, src):
     return path
 
 
+def open_url(url):
+    try:
+        Gio.AppInfo.launch_default_for_uri(url, None)
+    except GLib.Error as ex:
+        info(None, _("Error"), "%s\n%s" % (url, ex.message))
+
+
 def show_in_folder(path):
     """Odpre upravitelja datotek z označeno datoteko (ali vsaj njeno mapo)."""
     uri = Gio.File.new_for_path(path).get_uri()

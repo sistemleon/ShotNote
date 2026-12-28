@@ -12,10 +12,10 @@ from gi.repository import Gdk, Gio, GLib, Gtk
 from .app import add_image
 from .capture import clipboard_pixbuf
 from .config import CFG, save_cfg
-from .dialogs import with_ext
+from .dialogs import confirm, with_ext
 from .files import image_bytes, write_atomic
 from .i18n import _
-from .render import move_shape, pixbuf_to_surface, shape_bbox
+from .render import hidden_shapes, move_shape, pixbuf_to_surface, shape_bbox
 
 
 class ActionsMixin:
@@ -372,6 +372,11 @@ class ActionsMixin:
         dlg.destroy()
         path = with_ext(self, path, (".png", ".jpg", ".jpeg", ".bmp", ".pdf", ".shotnote"))
         if not path:
+            return
+        if path.lower().endswith(".shotnote") and hidden_shapes(self.shapes) and not confirm(
+                self, _("Save the project with the original image?"),
+                _("A .shotnote project keeps the original under blurred and pixelated areas, and anyone who gets "
+                  "the file can uncover it. To share the image, save it as PNG or PDF.")):
             return
         try:
             self.saved_path = self.write_image(path)

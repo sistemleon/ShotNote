@@ -12,13 +12,19 @@ from .app import IMAGES, add_image, nav_gesture, set_app_icon, window_closed, wi
 from .canvas import CanvasMixin
 from .capture import capture
 from .config import APP_NAME, CFG, save_cfg
+from .dialogs import open_url
 from .group_panel import GroupPanelMixin
 from .files import write_atomic
-from .groups import active_group, group_of_path, list_groups
+from .groups import active_group, file_key, group_of_path, list_groups
 from .i18n import OPEN_WINDOWS, _, apply_lang
 from .prtsc import prtsc_enabled, set_prtsc
 from .render import ALPHA, APPLIES, move_shape, pixbuf_to_surface
 from .tools import HINTS, SHORTCUTS, TOOLS, TOOL_KEYS
+from .update import PAGE_URL, check_update
+
+
+# bližnjice, ki delujejo tudi med pisanjem opisa
+NOTE_KEYS = (Gdk.KEY_Page_Up, Gdk.KEY_Page_Down, Gdk.KEY_s, Gdk.KEY_S, Gdk.KEY_q, Gdk.KEY_Q)
 
 
 class Editor(CanvasMixin, GroupPanelMixin, ActionsMixin, Gtk.Window):
@@ -46,6 +52,8 @@ class Editor(CanvasMixin, GroupPanelMixin, ActionsMixin, Gtk.Window):
         self.group = None  # ime odprte skupine
         self.item_path = None  # .shotnote trenutnega posnetka v skupini
         self.saved_sig = None
+        self.disk_key = None  # datoteka posnetka, kot smo jo nazadnje prebrali ali shranili (glej sync_with_disk)
+        self.new_version = None
         self.kept_sig = None  # stanje, ki je shranjeno ali kopirano; razlika = pred zapiranjem vprašamo
         self.image_keys = []  # vstavljene slike tega okna v IMAGES
         self._base_png = (None, b"")  # osnovna slika in njen PNG: ob shranjevanju oznak se ne kodira znova
@@ -58,7 +66,7 @@ class Editor(CanvasMixin, GroupPanelMixin, ActionsMixin, Gtk.Window):
         self.connect("destroy", self.on_destroy)
         self.connect("delete-event", self.on_delete_event)
         # druga okna so morda medtem dodala posnetke v isto skupino
-        self.connect("focus-in-event", lambda w, e: self.gp.get_visible() and self.refresh_group_panel())
+        self.connect("focus-in-event", self.on_focus_in)
         self.connect("key-press-event", self.on_key)
         self.nav_gesture = nav_gesture(self, self.nav_go_back, self.nav_go_forward)
 
@@ -169,7 +177,10 @@ class Editor(CanvasMixin, GroupPanelMixin, ActionsMixin, Gtk.Window):
         self.scroller.add(self.area)
         middle = Gtk.Box(spacing=0)
         middle.pack_start(self.build_group_panel(), False, False, 0)
-        middle.pack_start(self.scroller, True, True, 0)
+        right = Gtk.Box(orientation=Gtk.Orientation.VERTICAL)
+        right.pack_start(self.scroller, True, True, 0)
+        right.pack_start(self.build_note_box(), False, False, 0)
+        middle.pack_start(right, True, True, 0)
         root.pack_start(middle, True, True, 0)
 
         # --- statusna vrstica
@@ -198,6 +209,7 @@ class Editor(CanvasMixin, GroupPanelMixin, ActionsMixin, Gtk.Window):
         self.show_all()
         GLib.timeout_add(150, self.initial_fit)
         GLib.timeout_add_seconds(2, self.autosave_tick)
+        check_update(self.show_update)
         if fresh and self.base is not None and active_group():
             self.add_to_group(active_group())
         elif fresh and self.base is not None and list_groups():
@@ -280,6 +292,13 @@ class Editor(CanvasMixin, GroupPanelMixin, ActionsMixin, Gtk.Window):
             self.color_btn.set_rgba(rgba)
             self.on_prop_changed(self.color_btn, "c")
         return True
+
+    def show_update(self, version):
+        """V menijski vrstici pokaže, da je na voljo nova verzija."""
+        self.new_version = version
+        if self._alive:
+            self.update_item.set_label(_("New version: %s") % version)
+            self.update_item.show()
 
     def build_menu(self):
         bar = Gtk.MenuBar()
@@ -413,6 +432,7 @@ class Editor(CanvasMixin, GroupPanelMixin, ActionsMixin, Gtk.Window):
             None,
             (_("PrtSc key opens ShotNote"), self.toggle_prtsc, prtsc_enabled()),
             (_("Open the editor right after PrtSc"), set_opt("edit_after_capture"), CFG["edit_after_capture"]),
+            (_("Check for new versions (once a day, on GitHub)"), set_opt("check_updates"), CFG["check_updates"]),
             None,
         ])
         # jezik: imena jezikov so vedno v svojem jeziku, da jih najde vsak
@@ -430,6 +450,10 @@ class Editor(CanvasMixin, GroupPanelMixin, ActionsMixin, Gtk.Window):
         li.set_submenu(lm)
         om.append(li)
         top(_("Help"), [(_("Shortcuts"), self.show_help)])
+        self.update_item = Gtk.MenuItem.new_with_label("")
+        self.update_item.set_no_show_all(True)
+        self.update_item.connect("activate", lambda i: open_url(PAGE_URL))
+        bar.append(self.update_item)
         return bar
 
     # ----- lastnosti
@@ -556,6 +580,7 @@ class Editor(CanvasMixin, GroupPanelMixin, ActionsMixin, Gtk.Window):
 
     # ----- nalaganje / zoom
     def load_project(self, path):
+        disk_key = file_key(path)  # pred branjem: če se datoteka vmes spremeni, to opazi sync_with_disk
         with open(path, "r", encoding="utf-8") as f:
             data = json.load(f)
         # najprej vse preberemo in šele nato zamenjamo: pokvarjena datoteka ne sme načeti odprtega posnetka
@@ -580,6 +605,8 @@ class Editor(CanvasMixin, GroupPanelMixin, ActionsMixin, Gtk.Window):
             if s["k"] == "img":
                 s["key"] = keys.get(s["key"])
         self.base, self._base_png, self.shapes = base, (base, png), shapes
+        self.note = str(data.get("note") or "")
+        self.disk_key = disk_key
 
     def drop_images(self):
         for key in self.image_keys:
@@ -603,6 +630,8 @@ class Editor(CanvasMixin, GroupPanelMixin, ActionsMixin, Gtk.Window):
             "shapes": self.shapes,
             "images": imgs,
         }
+        if self.note:
+            data["note"] = self.note
         write_atomic(path, json.dumps(data).encode("utf-8"))
 
     def load(self, path, delete_after=False):
@@ -631,6 +660,8 @@ class Editor(CanvasMixin, GroupPanelMixin, ActionsMixin, Gtk.Window):
         self.drop_images()
         self.base = pixbuf_to_surface(pb)
         self.shapes = []
+        self.note = ""
+        self.disk_key = None
         self.kept_sig = self.content_sig()
         self.sel = None
         self.undo_stack.clear()
@@ -652,9 +683,10 @@ class Editor(CanvasMixin, GroupPanelMixin, ActionsMixin, Gtk.Window):
 
     # ----- tipke
     def on_key(self, widget, e):
-        if isinstance(self.get_focus(), (Gtk.Entry, Gtk.TextView)):
-            return False
         ctrl = e.state & Gdk.ModifierType.CONTROL_MASK
+        if isinstance(self.get_focus(), (Gtk.Entry, Gtk.TextView)) and not (
+                ctrl and self.get_focus() is self.note_view and e.keyval in NOTE_KEYS):
+            return False
         shift = e.state & Gdk.ModifierType.SHIFT_MASK
         alt = e.state & Gdk.ModifierType.MOD1_MASK
         kv = e.keyval
@@ -763,6 +795,8 @@ class Editor(CanvasMixin, GroupPanelMixin, ActionsMixin, Gtk.Window):
         if it and not it.get_active():
             it.set_active(True)  # set_lang ne naredi nič, ker je jezik že nastavljen
         self.say(_(HINTS.get(self.tool, "")))
+        if self.new_version:
+            self.show_update(self.new_version)
         if self.group:
             self.refresh_group_panel()
 

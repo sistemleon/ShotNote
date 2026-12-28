@@ -4,7 +4,7 @@ import os
 
 
 APP_ID = "io.github.sistemleon.ShotNote"
-VERSION = "1.0.7"
+VERSION = "1.0.8"
 
 
 def data_dir():
@@ -48,6 +48,7 @@ DEFAULT_CFG = {
     "auto_copy": False,
     "auto_save": False,
     "edit_after_capture": False,  # PrtSc: False = samo shrani in kopira, True = odpre urejevalnik
+    "check_updates": True,  # enkrat na dan vpraša GitHub za zadnjo verzijo
     "lang": "auto",  # auto = jezik sistema, "sl" ali "en"
 }
 

@@ -20,7 +20,7 @@ os.environ.pop("XDG_CONFIG_HOME", None)
 
 import cairo  # noqa: E402
 
-from shotnote import config, files, groups, i18n, render  # noqa: E402  (sets the GTK versions first)
+from shotnote import config, files, groups, i18n, render, update  # noqa: E402  (sets the GTK versions first)
 from gi.repository import GdkPixbuf, GLib  # noqa: E402
 from shotnote.dnd import items_payload, parse_payload  # noqa: E402
 from shotnote import keep  # noqa: E402
@@ -262,6 +262,46 @@ class Files(unittest.TestCase):
         p = os.path.join(tempfile.mkdtemp(dir=_HOME), "a.jpg")
         files.write_atomic(p, files.image_bytes(pb, "jpeg"))
         self.assertGreater(GdkPixbuf.Pixbuf.new_from_file(p).get_pixels()[0], 250)
+
+
+class Updates(unittest.TestCase):
+    def setUp(self):
+        for k in ("update_latest", "update_checked"):
+            config.CFG.pop(k, None)
+        config.CFG["check_updates"] = True
+
+    def ask(self, tag):
+        found, calls, loop = [], [], GLib.MainLoop()
+
+        def fetch():
+            calls.append(1)
+            GLib.timeout_add(50, loop.quit)
+            if tag is None:
+                raise OSError("offline")
+            return tag
+
+        GLib.timeout_add(300, loop.quit)
+        update.check_update(found.append, fetch)
+        loop.run()
+        return found, len(calls)
+
+    def test_versions(self):
+        self.assertEqual(update.parse_version("v1.10.0"), (1, 10, 0))
+        self.assertIsNone(update.parse_version("v1.0; rm"))
+        self.assertTrue(update.newer("v999.0.0"))
+        self.assertFalse(update.newer("v" + config.VERSION))
+        self.assertFalse(update.newer(None))
+
+    def test_asks_once_a_day(self):
+        self.assertEqual(self.ask("v999.0.0"), (["999.0.0"], 1))
+        self.assertEqual(self.ask("v999.0.0"), (["999.0.0"], 0))
+
+    def test_same_version_offline_and_off(self):
+        self.assertEqual(self.ask(None), ([], 1))
+        self.assertEqual(self.ask("v" + config.VERSION), ([], 1))
+        config.CFG.pop("update_checked")
+        config.CFG["check_updates"] = False
+        self.assertEqual(self.ask("v999.0.0"), ([], 0))
 
 
 class DragPayload(unittest.TestCase):

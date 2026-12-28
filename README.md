@@ -79,6 +79,10 @@ switch off gives PrtSc back. In the Flatpak version the app cannot change system
 add one yourself in **Settings › Keyboard › Custom Shortcuts** with the command
 `flatpak run io.github.sistemleon.ShotNote`.
 
+**New versions.** ShotNote asks GitHub once a day for the number of the latest release and shows a
+link when there is a newer one. Nothing about you or your screenshots is sent. Turn it off with
+**Options › Check for new versions**.
+
 ### Screenshot groups
 
 Create a group with **Group › New group…** or on the start screen. While a group is
@@ -90,12 +94,20 @@ active, every new screenshot (also from PrtSc) is added to its end.
 - In the panel on the left of the editor: click to open, Ctrl+click and Shift+click to
   select several, drag to reorder, drag onto another group to move (hold Ctrl to copy),
   F2 to rename, Del to move to the trash.
+- Write a **description** under the screenshot, for example the text of a step. In the PDF it is
+  printed below the picture.
 - Changes are saved automatically. **Export PDF** puts the whole group into one PDF.
+- A screenshot can be open in two windows: a window without changes takes over the new version, and
+  if both changed it, the second one is saved as a copy at the end of the group.
 
 ### The .shotnote format
 
 A `.shotnote` file is JSON: `{"version": 1, "base": <PNG as base64>, "shapes": [...], "images": {...}}`.
-`shapes` lists the annotation objects with their kind, points, colours and text.
+`shapes` lists the annotation objects with their kind, points, colours and text; the optional
+`note` is the description.
+
+**Do not share a `.shotnote` with hidden private data.** It keeps the original image under blurred
+and pixelated areas. Share the PNG or the PDF.
 
 ## Translations
 

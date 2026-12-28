@@ -79,7 +79,13 @@ skupina aktivna, gre vsak nov posnetek (tudi s PrtSc) na njen konec.
   Del pošlje v smeti.
 - Na začetnem zaslonu: Ctrl+klik in Shift+klik izbereta več ploščic ali skupin; ploščico
   povlečeš na skupino, več skupin pa z desnim klikom združiš.
+- Pod posnetek lahko napišeš **opis**, na primer besedilo koraka. V PDF-ju je izpisan pod sliko.
 - Spremembe se shranijo same. **Izvozi PDF** da celo skupino v en PDF.
+- Posnetek je lahko odprt v dveh oknih: okno brez sprememb prevzame novo različico, če sta ga
+  spremenili obe, pa se druga shrani kot kopija na koncu skupine.
+- Datoteke `.shotnote` z zakritimi podatki ne deli: pod zameglitvijo hrani izvirnik. Deli PNG ali PDF.
+- ShotNote enkrat na dan na GitHubu preveri številko zadnje verzije. Izklop: **Možnosti ›
+  Preverjaj nove verzije**.
 
 ### Jezik
 

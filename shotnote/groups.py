@@ -8,11 +8,13 @@ from collections import OrderedDict
 from concurrent.futures import ThreadPoolExecutor
 
 import cairo
-from gi.repository import GdkPixbuf, Gio, GLib
+from gi.repository import GdkPixbuf, Gio, GLib, PangoCairo
 
+from .app import _scratch
 from .config import CFG, SAVE_DIR, save_cfg
 from .files import image_bytes, write_atomic
 from .i18n import OPEN_WINDOWS, _
+from .render import text_layout
 
 
 ITEM_RE = re.compile(r"^(\d+) (.+)\.shotnote$", re.IGNORECASE)
@@ -146,8 +148,29 @@ def trash_file(path):
         raise OSError(ex.message) from ex
 
 
+def file_key(path):
+    """Istovetnost vsebine na disku (preimenovanje je ne spremeni, novo shranjevanje jo). None = ni datoteke."""
+    try:
+        st = os.stat(path)
+    except OSError:
+        return None
+    return st.st_dev, st.st_ino, st.st_mtime_ns, st.st_size
+
+
+def read_note(path):
+    """Opis posnetka iz .shotnote (prazen niz, če ga ni)."""
+    try:
+        with open(path, "r", encoding="utf-8") as f:
+            return str(json.load(f).get("note") or "").strip()
+    except (OSError, ValueError, AttributeError):
+        return ""
+
+
+NOTE_MIN_PAGE = 360  # ožji posnetki z opisom dobijo širšo stran, da se besedilo ne lomi po besedah
+
+
 def export_group_pdf(group, path):
-    """Vsi posnetki skupine kot strani enega PDF-ja (vsaka stran v velikosti posnetka)."""
+    """Vsi posnetki skupine kot strani enega PDF-ja (stran v velikosti posnetka, pod njim opis)."""
     pdf = None
     n = 0
     for it in group_items(group):
@@ -155,13 +178,23 @@ def export_group_pdf(group, path):
             continue
         img = cairo.ImageSurface.create_from_png(it["png"])
         w, h = img.get_width(), img.get_height()
+        page_w, page_h, note = w, h, read_note(it["path"])
+        if note:
+            page_w = max(w, NOTE_MIN_PAGE)
+            fs = max(13, page_w / 60)  # berljivo tudi, ko se široka stran pomanjša na papir
+            text = {"text": note, "fs": fs}
+            page_h = h + text_layout(_scratch, text, page_w - 2 * fs).get_pixel_size()[1] + 2 * fs
         if pdf is None:
-            pdf = cairo.PDFSurface(path, w, h)
+            pdf = cairo.PDFSurface(path, page_w, page_h)
         else:
-            pdf.set_size(w, h)
+            pdf.set_size(page_w, page_h)
         c = cairo.Context(pdf)
-        c.set_source_surface(img, 0, 0)
+        c.set_source_surface(img, (page_w - w) / 2, 0)
         c.paint()
+        if note:
+            c.set_source_rgb(0, 0, 0)
+            c.move_to(fs, h + fs)
+            PangoCairo.show_layout(c, text_layout(c, text, page_w - 2 * fs))
         c.show_page()
         n += 1
     if pdf is not None:
@@ -176,11 +209,8 @@ _POOL = ThreadPoolExecutor(max_workers=min(4, os.cpu_count() or 1), thread_name_
 
 def thumb_key(path, w, h):
     """Ključ sličice je vsebina na disku (inode + čas), ne ime: velja tudi po preštevilčenju. None = ni datoteke."""
-    try:
-        st = os.stat(path)
-    except OSError:
-        return None
-    return (st.st_dev, st.st_ino, st.st_mtime_ns, st.st_size, w, h)
+    key = file_key(path)
+    return key and key + (w, h)
 
 
 def cached_thumb(key):
