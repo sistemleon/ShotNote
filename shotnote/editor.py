@@ -8,11 +8,12 @@ import cairo
 from gi.repository import Gdk, GdkPixbuf, Gio, GLib, Gtk, Pango
 
 from .actions import ActionsMixin
-from .app import IMAGES, nav_gesture, set_app_icon, window_closed, window_opened
+from .app import IMAGES, add_image, nav_gesture, set_app_icon, window_closed, window_opened
 from .canvas import CanvasMixin
 from .capture import capture
 from .config import APP_NAME, CFG, save_cfg
 from .group_panel import GroupPanelMixin
+from .files import write_atomic
 from .groups import active_group, group_of_path, list_groups
 from .i18n import OPEN_WINDOWS, _, apply_lang
 from .prtsc import prtsc_enabled, set_prtsc
@@ -45,6 +46,9 @@ class Editor(CanvasMixin, GroupPanelMixin, ActionsMixin, Gtk.Window):
         self.group = None  # ime odprte skupine
         self.item_path = None  # .shotnote trenutnega posnetka v skupini
         self.saved_sig = None
+        self.kept_sig = None  # stanje, ki je shranjeno ali kopirano; razlika = pred zapiranjem vprašamo
+        self.image_keys = []  # vstavljene slike tega okna v IMAGES
+        self._base_png = (None, b"")  # osnovna slika in njen PNG: ob shranjevanju oznak se ne kodira znova
         self._gp_busy = False
         self._alive = True
         self.is_fresh = bool(fresh)  # nov zajem, ki še ni nikjer shranjen
@@ -183,8 +187,14 @@ class Editor(CanvasMixin, GroupPanelMixin, ActionsMixin, Gtk.Window):
         self.drag_dest_set(Gtk.DestDefaults.ALL, [Gtk.TargetEntry.new("text/uri-list", 0, 0)], Gdk.DragAction.COPY)
         self.connect("drag-data-received", self.on_drop)
         if path:
-            self.load(path, delete_after=temp_source)
+            try:
+                self.load(path, delete_after=temp_source)
+            except Exception:
+                self.destroy()  # sicer bi nevidno okno držalo program odprt
+                raise
         self.is_fresh = bool(fresh) and self.base is not None  # po load(), ki zastavico ponastavi
+        if self.is_fresh:
+            self.kept_sig = None
         self.show_all()
         GLib.timeout_add(150, self.initial_fit)
         GLib.timeout_add_seconds(2, self.autosave_tick)
@@ -323,7 +333,7 @@ class Editor(CanvasMixin, GroupPanelMixin, ActionsMixin, Gtk.Window):
             None,
             (_("Print…   (Ctrl+P)"), self.do_print),
             None,
-            (_("Close window   (Ctrl+Q)"), self.destroy),
+            (_("Close window   (Ctrl+Q)"), self.close),
         ])
         recent = Gtk.MenuItem.new_with_label(_("Recent screenshots"))
         rsub = Gtk.Menu()
@@ -534,6 +544,7 @@ class Editor(CanvasMixin, GroupPanelMixin, ActionsMixin, Gtk.Window):
     def on_destroy(self, w):
         self._alive = False
         self.cancel_thumbs()
+        self.drop_images()
         try:
             CFG["win"] = list(self.get_size())
             save_cfg(CFG)
@@ -547,12 +558,12 @@ class Editor(CanvasMixin, GroupPanelMixin, ActionsMixin, Gtk.Window):
     def load_project(self, path):
         with open(path, "r", encoding="utf-8") as f:
             data = json.load(f)
-        self.base = cairo.ImageSurface.create_from_png(io.BytesIO(base64.b64decode(data["base"])))
+        # najprej vse preberemo in šele nato zamenjamo: pokvarjena datoteka ne sme načeti odprtega posnetka
+        png = base64.b64decode(data["base"])
+        base = cairo.ImageSurface.create_from_png(io.BytesIO(png))
         remap = {}
         for old, b64 in data.get("images", {}).items():
-            key = len(IMAGES) + 1
-            IMAGES[key] = cairo.ImageSurface.create_from_png(io.BytesIO(base64.b64decode(b64)))
-            remap[int(old)] = key
+            remap[int(old)] = cairo.ImageSurface.create_from_png(io.BytesIO(base64.b64decode(b64)))
         shapes = []
         for s in data["shapes"]:
             s["pts"] = [tuple(pt) for pt in s["pts"]]
@@ -561,14 +572,25 @@ class Editor(CanvasMixin, GroupPanelMixin, ActionsMixin, Gtk.Window):
                     s[ck] = tuple(s[ck])
             if s.get("tail"):
                 s["tail"] = tuple(s["tail"])
-            if s["k"] == "img":
-                s["key"] = remap.get(s["key"], s["key"])
             shapes.append(s)
-        self.shapes = shapes
+        self.drop_images()
+        keys = {old: add_image(surf) for old, surf in remap.items()}
+        self.image_keys = list(keys.values())
+        for s in shapes:
+            if s["k"] == "img":
+                s["key"] = keys.get(s["key"])
+        self.base, self._base_png, self.shapes = base, (base, png), shapes
+
+    def drop_images(self):
+        for key in self.image_keys:
+            IMAGES.pop(key, None)
+        self.image_keys = []
 
     def save_project(self, path):
-        buf = io.BytesIO()
-        self.base.write_to_png(buf)
+        if self._base_png[0] is not self.base:
+            buf = io.BytesIO()
+            self.base.write_to_png(buf)
+            self._base_png = (self.base, buf.getvalue())
         imgs = {}
         for s in self.shapes:
             if s["k"] == "img" and s["key"] in IMAGES:
@@ -577,12 +599,11 @@ class Editor(CanvasMixin, GroupPanelMixin, ActionsMixin, Gtk.Window):
                 imgs[str(s["key"])] = base64.b64encode(b.getvalue()).decode()
         data = {
             "version": 1,
-            "base": base64.b64encode(buf.getvalue()).decode(),
+            "base": base64.b64encode(self._base_png[1]).decode(),
             "shapes": self.shapes,
             "images": imgs,
         }
-        with open(path, "w", encoding="utf-8") as f:
-            json.dump(data, f)
+        write_atomic(path, json.dumps(data).encode("utf-8"))
 
     def load(self, path, delete_after=False):
         self.src_path = None if delete_after else path
@@ -596,7 +617,8 @@ class Editor(CanvasMixin, GroupPanelMixin, ActionsMixin, Gtk.Window):
             self.saved_path = path
             g = group_of_path(path)
             self.item_path = path if g else None
-            self.saved_sig = self.content_sig()
+            self.saved_sig = self.kept_sig = self.content_sig()
+            self.is_fresh = False
             if g:
                 self.group = g
                 self.show_group_panel(True)
@@ -606,8 +628,10 @@ class Editor(CanvasMixin, GroupPanelMixin, ActionsMixin, Gtk.Window):
             self.area.queue_draw()
             return
         pb = GdkPixbuf.Pixbuf.new_from_file(path)
+        self.drop_images()
         self.base = pixbuf_to_surface(pb)
         self.shapes = []
+        self.kept_sig = self.content_sig()
         self.sel = None
         self.undo_stack.clear()
         self.redo_stack.clear()
@@ -676,7 +700,7 @@ class Editor(CanvasMixin, GroupPanelMixin, ActionsMixin, Gtk.Window):
             elif k == Gdk.KEY_a:
                 self.select_all()
             elif k == Gdk.KEY_q:
-                self.destroy()
+                self.close()
             elif k == Gdk.KEY_p:
                 self.do_print()
             elif k in (Gdk.KEY_plus, Gdk.KEY_equal, Gdk.KEY_KP_Add):

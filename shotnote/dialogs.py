@@ -7,6 +7,7 @@ import cairo
 from gi.repository import Gdk, GdkPixbuf, Gio, GLib, Gtk, Pango
 
 from .config import CFG, SAVE_DIR
+from .files import image_bytes, write_atomic
 from .groups import (
     active_group,
     clean_name,
@@ -84,6 +85,17 @@ def copy_file_to_clipboard(path):
         return False
 
 
+def with_ext(parent, path, exts):
+    """Pot z eno od končnic exts (sicer doda prvo). None, če bi s tem prepisali datoteko in uporabnik tega noče."""
+    if not path or path.lower().endswith(tuple(exts)):
+        return path
+    path += exts[0]
+    if os.path.exists(path) and not confirm(parent, _("Replace “%s”?") % os.path.basename(path),
+                                            _("A file with this name already exists.")):
+        return None
+    return path
+
+
 def export_file_dialog(parent, src):
     """Izvozi sliko (ali .shotnote kot sliko) v PNG, JPG, BMP ali PDF. Vrne pot ali None."""
     src = preview_png(src)
@@ -99,6 +111,7 @@ def export_file_dialog(parent, src):
     dlg.add_filter(flt)
     path = dlg.get_filename() if dlg.run() == Gtk.ResponseType.OK else None
     dlg.destroy()
+    path = with_ext(parent, path, (".png", ".jpg", ".jpeg", ".bmp", ".pdf"))
     if not path:
         return None
     ext = os.path.splitext(path)[1].lower()
@@ -114,13 +127,7 @@ def export_file_dialog(parent, src):
         pdf.finish()
         return path
     fmt = {".jpg": "jpeg", ".jpeg": "jpeg", ".bmp": "bmp"}.get(ext, "png")
-    if ext not in (".png", ".jpg", ".jpeg", ".bmp"):
-        path += ".png"
-    pb = GdkPixbuf.Pixbuf.new_from_file(src)
-    if fmt == "jpeg" and pb.get_has_alpha():
-        pb = pb.composite_color_simple(pb.get_width(), pb.get_height(), GdkPixbuf.InterpType.NEAREST, 255, 1,
-                                       0xFFFFFF, 0xFFFFFF)
-    pb.savev(path, fmt, [], [])
+    write_atomic(path, image_bytes(GdkPixbuf.Pixbuf.new_from_file(src), fmt))
     return path
 
 

@@ -20,6 +20,7 @@ from .dialogs import (
     popup_menu,
     rename_file_dialog,
     show_in_folder,
+    with_ext,
 )
 from .dnd import INFO_ITEMS, URI_TARGET, parse_payload, set_drop_target, uri_paths
 from .editor import Editor
@@ -368,9 +369,8 @@ class Home(Gtk.Window):
             dlg.set_current_name(g + ".pdf")
             path = dlg.get_filename() if dlg.run() == Gtk.ResponseType.OK else None
             dlg.destroy()
+            path = with_ext(self, path, (".pdf",))
             if path:
-                if not path.lower().endswith(".pdf"):
-                    path += ".pdf"
                 n = export_group_pdf(g, path)
                 info(self, _("Exported %d pages: %s") % (n, path))
 

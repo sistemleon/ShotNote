@@ -1,4 +1,5 @@
 """Skupno stanje aplikacije: odprta okna, vstavljene slike, ikona okna."""
+import itertools
 import os
 
 import cairo
@@ -16,11 +17,21 @@ def window_closed():
     """Zadnje zaprto okno konča program."""
     global _windows
     _windows -= 1
-    if _windows <= 0:
+    if _windows <= 0 and Gtk.main_level():
         Gtk.main_quit()
 
 
 IMAGES = {}  # vstavljene slike (objekti tipa "img")
+_image_keys = itertools.count(1)
+
+
+def add_image(surf):
+    """Shrani vstavljeno sliko in vrne njen ključ."""
+    key = next(_image_keys)
+    IMAGES[key] = surf
+    return key
+
+
 _scratch = cairo.Context(cairo.ImageSurface(cairo.FORMAT_ARGB32, 1, 1))
 _windows = 0  # odprta okna; ko se zapre zadnje, se program konča
 

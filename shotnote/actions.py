@@ -9,9 +9,11 @@ import subprocess
 import cairo
 from gi.repository import Gdk, Gio, GLib, Gtk
 
-from .app import IMAGES
+from .app import add_image
 from .capture import clipboard_pixbuf
 from .config import CFG, save_cfg
+from .dialogs import with_ext
+from .files import image_bytes, write_atomic
 from .i18n import _
 from .render import move_shape, pixbuf_to_surface, shape_bbox
 
@@ -300,8 +302,9 @@ class ActionsMixin:
             self.say(_("Copied (tip: sudo apt install wl-clipboard so it stays in the clipboard after closing)."))
         else:
             self.say(_("Copied to clipboard."))
+        self.kept_sig = self.content_sig()
         if close:
-            GLib.timeout_add(150, self.destroy)
+            GLib.timeout_add(150, self.close)
 
     def write_image(self, path):
         ext = os.path.splitext(path)[1].lower()
@@ -319,8 +322,12 @@ class ActionsMixin:
         fmt = {".jpg": "jpeg", ".jpeg": "jpeg", ".bmp": "bmp"}.get(ext, "png")
         if ext not in (".png", ".jpg", ".jpeg", ".bmp"):
             path += ".png"
-        self.to_pixbuf().savev(path, fmt, [], [])
+        write_atomic(path, image_bytes(self.to_pixbuf(), fmt))
         return path
+
+    @staticmethod
+    def new_file_name(ext):
+        return "%s_%s.%s" % (_("Screenshot"), datetime.datetime.now().strftime("%Y-%m-%d_%H-%M-%S"), ext)
 
     def do_quick_save(self):
         if self.base is None:
@@ -338,10 +345,11 @@ class ActionsMixin:
             else:
                 os.makedirs(CFG["save_dir"], exist_ok=True)
                 path = os.path.join(
-                    CFG["save_dir"], datetime.datetime.now().strftime("Zaslon_%Y-%m-%d_%H-%M-%S.png")
+                    CFG["save_dir"], self.new_file_name("png")
                 )
             self.saved_path = self.write_image(path)
             self.is_fresh = False
+            self.kept_sig = self.content_sig()
             self.say(_("Saved: %s") % self.saved_path)
         except Exception as ex:  # noqa: BLE001
             self.say(_("Error while saving: %s") % ex)
@@ -354,20 +362,24 @@ class ActionsMixin:
         dlg.add_buttons(_("Cancel"), Gtk.ResponseType.CANCEL, _("Save"), Gtk.ResponseType.OK)
         dlg.set_do_overwrite_confirmation(True)
         dlg.set_current_folder(CFG["save_dir"])
-        dlg.set_current_name(datetime.datetime.now().strftime("Zaslon_%Y-%m-%d_%H-%M-%S.") + ext)
+        dlg.set_current_name(self.new_file_name(ext))
         flt = Gtk.FileFilter()
         flt.set_name(_("PNG, JPG, BMP, PDF, ShotNote project"))
         for pat in ("*.png", "*.jpg", "*.jpeg", "*.bmp", "*.pdf", "*.shotnote"):
             flt.add_pattern(pat)
         dlg.add_filter(flt)
-        if dlg.run() == Gtk.ResponseType.OK:
-            try:
-                self.saved_path = self.write_image(dlg.get_filename())
-                self.is_fresh = False
-                self.say(_("Saved: %s") % self.saved_path)
-            except Exception as ex:  # noqa: BLE001
-                self.say(_("Error while saving: %s") % ex)
+        path = dlg.get_filename() if dlg.run() == Gtk.ResponseType.OK else None
         dlg.destroy()
+        path = with_ext(self, path, (".png", ".jpg", ".jpeg", ".bmp", ".pdf", ".shotnote"))
+        if not path:
+            return
+        try:
+            self.saved_path = self.write_image(path)
+            self.is_fresh = False
+            self.kept_sig = self.content_sig()
+            self.say(_("Saved: %s") % self.saved_path)
+        except Exception as ex:  # noqa: BLE001
+            self.say(_("Error while saving: %s") % ex)
 
     def choose_save_dir(self):
         dlg = Gtk.FileChooserDialog(
@@ -414,8 +426,8 @@ class ActionsMixin:
         if pb is None:
             self.say(_("No image in the clipboard."))
             return
-        key = len(IMAGES) + 1
-        IMAGES[key] = pixbuf_to_surface(pb)
+        key = add_image(pixbuf_to_surface(pb))
+        self.image_keys.append(key)
         w, h = pb.get_width(), pb.get_height()
         f = min(1.0, (self.base.get_width() * 0.8) / w, (self.base.get_height() * 0.8) / h)
         w, h = w * f, h * f

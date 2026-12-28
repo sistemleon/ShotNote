@@ -17,7 +17,7 @@ jobs:
       - name: Lint
         run: pyflakes3 shotnote tests tools build-aux
       - name: Unit tests
-        run: xvfb-run -a python3 -m unittest discover -s tests -v
+        run: SHOTNOTE_GUI_TESTS=1 xvfb-run -a python3 -m unittest discover -s tests -v
       - name: Translations complete
         run: python3 tools/update_po.py --check
       - name: Desktop file

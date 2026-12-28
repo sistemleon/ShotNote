@@ -11,6 +11,7 @@ import cairo
 from gi.repository import GdkPixbuf, Gio, GLib
 
 from .config import CFG, SAVE_DIR, save_cfg
+from .files import image_bytes, write_atomic
 from .i18n import OPEN_WINDOWS, _
 
 
@@ -138,11 +139,11 @@ def apply_order(group, items):
 
 
 def trash_file(path):
-    """V smeti (če gre), sicer izbriše."""
+    """V smeti. Če ne gre, javi napako: uporabniku smo obljubili smeti, zato trajno ne brišemo."""
     try:
         Gio.File.new_for_path(path).trash(None)
-    except GLib.Error:
-        os.remove(path)
+    except GLib.Error as ex:
+        raise OSError(ex.message) from ex
 
 
 def export_group_pdf(group, path):
@@ -235,8 +236,7 @@ def group_matches(group, query):
 
 def write_project_file(base_png_bytes, dst, shapes=None):
     data = {"version": 1, "base": base64.b64encode(base_png_bytes).decode(), "shapes": shapes or [], "images": {}}
-    with open(dst, "w", encoding="utf-8") as f:
-        json.dump(data, f)
+    write_atomic(dst, json.dumps(data).encode("utf-8"))
 
 
 def add_file_to_group(src, group, name=None):
@@ -255,10 +255,9 @@ def add_file_to_group(src, group, name=None):
             shutil.copyfile(png, base + ".png")
     else:
         pb = GdkPixbuf.Pixbuf.new_from_file(src)
-        ok, data = pb.save_to_bufferv("png", [], [])
-        write_project_file(bytes(data), base + ".shotnote")
-        with open(base + ".png", "wb") as f:
-            f.write(bytes(data))
+        data = image_bytes(pb)
+        write_project_file(data, base + ".shotnote")
+        write_atomic(base + ".png", data)
     return base + ".shotnote"
 
 

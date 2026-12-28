@@ -18,8 +18,10 @@ from .dialogs import (
     make_group_row,
     popup_menu,
     show_in_folder,
+    with_ext,
 )
 from .dnd import INFO_ITEMS, ITEMS_TARGET, items_payload, parse_payload, set_drop_target, uri_paths
+from .files import image_bytes, write_atomic
 from .groups import (
     ITEM_RE,
     active_group,
@@ -135,6 +137,8 @@ class GroupPanelMixin:
         self._gp_select = None
         self._gp_items = None  # posnetki, za katere so zgrajene vrstice
         self._gp_shown = None  # posnetek, na katerega je bil nazadnje postavljen izbor
+        self._gp_reveal = None  # vrstica, ki jo je treba pripeljati v vidni del
+        self.gp_list.connect("size-allocate", lambda w, al: GLib.idle_add(self.reveal_pending))
         self.gp_list.set_activate_on_single_click(True)
         self.gp_list.connect("row-activated", self.on_gp_row)
         ph = Gtk.Label(label=_("The group is empty.\nTake a screenshot with +."))
@@ -146,6 +150,7 @@ class GroupPanelMixin:
         sw.set_policy(Gtk.PolicyType.NEVER, Gtk.PolicyType.AUTOMATIC)
         sw.set_vexpand(True)
         sw.add(self.gp_list)
+        self.gp_scroll = sw
         grp.pack_start(sw, True, True, 0)
 
         tools = Gtk.Box(spacing=2)
@@ -585,6 +590,7 @@ class GroupPanelMixin:
     def refresh_rows(self, items):
         """Vrstice zgradi na novo le, če so se posnetki spremenili; sicer osveži sličice in izbor."""
         rebuilt = items != self._gp_items
+        before = self._gp_shown
         if rebuilt:
             self.clear_rows()
             for i, it in enumerate(items):
@@ -605,6 +611,28 @@ class GroupPanelMixin:
         for j in want or ([i] if i >= 0 else []):
             self.gp_list.select_row(rows[j])
         self.gp_anchor = rows[i] if i >= 0 else None
+        if want:
+            self.reveal_row(rows[min(want)])
+        elif cur and cur != before:  # isti posnetek: seznam naj ostane, kjer ga je pustil uporabnik
+            self.reveal_row(rows[i])
+
+    def reveal_row(self, row):
+        """Pomakne seznam toliko, da je vrstica vidna; nova vrstica počaka na razporeditev."""
+        self._gp_reveal = row
+        self.reveal_pending()
+
+    def reveal_pending(self):
+        row = self._gp_reveal
+        if row is None or not self._alive:
+            return False
+        if row.get_parent() is not self.gp_list or not row.get_child_visible():  # odstranjena ali skrita z iskanjem
+            self._gp_reveal = None
+            return False
+        al = row.get_allocation()
+        if row.get_mapped() and al.height > 1:
+            self._gp_reveal = None
+            self.gp_scroll.get_vadjustment().clamp_page(al.y, al.y + al.height)
+        return False
 
     def refresh_group_panel(self):
         self._gp_busy = True
@@ -658,7 +686,7 @@ class GroupPanelMixin:
             return False
         self.save_project(self.item_path)
         png = self.item_path[: -len(".shotnote")] + ".png"
-        self.to_pixbuf().savev(png, "png", [], [])
+        write_atomic(png, image_bytes(self.to_pixbuf()))
         self.saved_sig = sig
         self.saved_path = self.item_path
         for row in self.gp_list.get_children():
@@ -680,11 +708,35 @@ class GroupPanelMixin:
         return True
 
     def on_delete_event(self, w, e):
+        """Zapiranje okna: posnetek skupine se shrani sam, drugje vprašamo. True = okno ostane odprto."""
         try:
             self.save_group_item()
         except Exception as ex:  # noqa: BLE001
             print(ex, file=sys.stderr)
-        return False
+            return not confirm(self, _("Error while saving: %s") % ex, _("Close anyway? The last changes will be lost."))
+        if not self.unsaved():
+            return False
+        resp = self.ask_unsaved()
+        if resp == Gtk.ResponseType.ACCEPT:
+            self.do_quick_save()
+            return self.unsaved()  # shranjevanje ni uspelo: napaka je v statusni vrstici
+        return resp != Gtk.ResponseType.REJECT
+
+    def unsaved(self):
+        """Slika zunaj skupine, ki v tem stanju ni ne shranjena ne kopirana v odložišče."""
+        return self.base is not None and not self.item_path and self.content_sig() != self.kept_sig
+
+    def ask_unsaved(self):
+        d = Gtk.MessageDialog(transient_for=self, modal=True, message_type=Gtk.MessageType.QUESTION,
+                              buttons=Gtk.ButtonsType.NONE, text=_("Save the screenshot before closing?"))
+        d.format_secondary_text(_("If you don't save it, the changes will be lost."))
+        d.add_button(_("Cancel"), Gtk.ResponseType.CANCEL)
+        d.add_button(_("Discard"), Gtk.ResponseType.REJECT)
+        d.add_button(_("Save"), Gtk.ResponseType.ACCEPT)
+        d.set_default_response(Gtk.ResponseType.ACCEPT)
+        resp = d.run()
+        d.destroy()
+        return resp
 
     def current_index(self, items):
         cur = os.path.realpath(self.item_path) if self.item_path else None
@@ -698,7 +750,7 @@ class GroupPanelMixin:
 
         Vrne False, če uporabnik prekliče.
         """
-        if self.item_path or self.base is None or not (self.is_fresh or self.shapes):
+        if self.item_path or self.base is None or not (self.is_fresh or self.unsaved()):
             return True
         target = self.group or active_group()
         d = Gtk.MessageDialog(transient_for=self, modal=True, message_type=Gtk.MessageType.QUESTION,
@@ -808,7 +860,7 @@ class GroupPanelMixin:
         self.say(_("Added to group “%s” as screenshot %d.") % (group, num))
 
     def capture_into_group(self):
-        if not self.group:
+        if not self.group or not self.keep_unsaved():
             return
         group = self.group
         self.save_group_item()
@@ -916,6 +968,7 @@ class GroupPanelMixin:
             rest = [it for it in items if rp(it["path"]) not in gone]
             new_paths = apply_order(self.group, rest) if rest else []
         except OSError as ex:
+            self.refresh_group_panel()
             self.say(_("Error: %s") % ex)
             return
         msg = _("The screenshot is in the trash.") if len(dele) == 1 else _("Screenshots moved to trash: %d") % len(dele)
@@ -1010,10 +1063,9 @@ class GroupPanelMixin:
         dlg.set_current_name(self.group + ".pdf")
         path = dlg.get_filename() if dlg.run() == Gtk.ResponseType.OK else None
         dlg.destroy()
+        path = with_ext(self, path, (".pdf",))
         if not path:
             return
-        if not path.lower().endswith(".pdf"):
-            path += ".pdf"
         try:
             n = export_group_pdf(self.group, path)
             self.say(_("Exported %d pages: %s") % (n, path))

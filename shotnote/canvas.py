@@ -11,6 +11,7 @@ from .render import (
     bubble_tail,
     constrain,
     draw_shape,
+    hidden_shapes,
     hit_shape,
     move_shape,
     norm_rect,
@@ -207,10 +208,11 @@ class CanvasMixin:
         pat.set_filter(cairo.FILTER_NEAREST if self.zoom >= 2 else cairo.FILTER_GOOD)
         cr.set_source(pat)
         cr.paint()
+        hidden = hidden_shapes(self.shapes)
         for s in self.shapes:
-            draw_shape(cr, s, self.base)
+            draw_shape(cr, s, self.base, hidden)
         if self.cur:
-            draw_shape(cr, self.cur, self.base)
+            draw_shape(cr, self.cur, self.base, hidden)
         if len(self.sels) == 1 and self.sels[0] < len(self.shapes):
             self.draw_selection(cr, self.shapes[self.sels[0]])
         elif self.sels:
@@ -258,8 +260,9 @@ class CanvasMixin:
         cr.translate(-dx, -dy)
         cr.set_source_surface(self.base, 0, 0)
         cr.paint()
+        hidden = hidden_shapes(self.shapes)
         for s in self.shapes:
-            draw_shape(cr, s, self.base)
+            draw_shape(cr, s, self.base, hidden)
         return out
 
     # ----- miška

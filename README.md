@@ -128,7 +128,8 @@ python3 -m shotnote --home
 Checks (the same run on GitHub for every push):
 
 ```sh
-python3 -m unittest discover -s tests -v
+python3 -m unittest discover -s tests -v                                       # no windows
+SHOTNOTE_GUI_TESTS=1 xvfb-run -a python3 -m unittest discover -s tests -v    # with the editor window
 python3 tools/update_po.py --check
 ```
 

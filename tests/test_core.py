@@ -2,6 +2,7 @@
 
 Run from the project folder:  python3 -m unittest discover -s tests -v
 """
+import atexit
 import os
 import re
 import shutil
@@ -17,14 +18,15 @@ _HOME = tempfile.mkdtemp(prefix="shotnote-test-")
 os.environ["HOME"] = _HOME
 os.environ.pop("XDG_CONFIG_HOME", None)
 
-from shotnote import config, groups, i18n, render  # noqa: E402  (sets the GTK versions first)
+import cairo  # noqa: E402
+
+from shotnote import config, files, groups, i18n, render  # noqa: E402  (sets the GTK versions first)
 from gi.repository import GdkPixbuf, GLib  # noqa: E402
 from shotnote.dnd import items_payload, parse_payload  # noqa: E402
 from shotnote import keep  # noqa: E402
 
 
-def tearDownModule():
-    shutil.rmtree(_HOME, ignore_errors=True)
+atexit.register(shutil.rmtree, _HOME, ignore_errors=True)  # at exit: test_editor.py uses it too
 
 
 def make_png(path, w=40, h=30, rgba=0x3584E4FF):
@@ -207,6 +209,59 @@ class Bubble(unittest.TestCase):
             if not inside:
                 self.assertTrue(any(abs(px - tip[0]) < 1e-6 and abs(py - tip[1]) < 1e-6 for px, py in pts),
                                 (x0, y0, x1, y1, tip))
+
+
+class Hiding(unittest.TestCase):
+    """Blurred and pixelated areas must not show the original."""
+
+    def setUp(self):
+        self.base = cairo.ImageSurface(cairo.FORMAT_ARGB32, 200, 200)
+        c = cairo.Context(self.base)
+        c.set_source_rgb(1, 1, 1)
+        c.paint()
+        c.set_source_rgb(0, 0, 0)
+        for x in range(0, 200, 2):
+            c.rectangle(x, 0, 1, 200)
+        c.fill()
+
+    def sharp_edges(self, shapes, x0, x1):
+        out = cairo.ImageSurface(cairo.FORMAT_ARGB32, 200, 200)
+        c = cairo.Context(out)
+        c.set_source_surface(self.base, 0, 0)
+        c.paint()
+        for s in shapes:
+            render.draw_shape(c, s, self.base, render.hidden_shapes(shapes))
+        out.flush()
+        row = [out.get_data()[100 * out.get_stride() + x * 4] for x in range(x0, x1)]
+        return sum(abs(a - b) > 20 for a, b in zip(row, row[1:]))
+
+    def shape(self, kind, a, b):
+        return {"k": kind, "pts": [(a, a), (b, b)], "c": (0, 0, 0, 1), "w": 8}
+
+    def test_edges_and_magnifier(self):
+        self.assertEqual(self.sharp_edges([], 40, 160), 119)
+        for kind in ("blur", "pixelate"):
+            hide = self.shape(kind, 40, 160)
+            self.assertLess(self.sharp_edges([hide], 40, 160), 8, kind)  # only between the blocks
+            self.assertLess(self.sharp_edges([hide, self.shape("lupa", 60, 140)], 85, 115), 3, kind)
+
+
+class Files(unittest.TestCase):
+    def test_failed_write_keeps_the_old_file(self):
+        p = os.path.join(tempfile.mkdtemp(dir=_HOME), "a.shotnote")
+        files.write_atomic(p, b"old")
+        with self.assertRaises(TypeError):
+            files.write_atomic(p, "not bytes")
+        with open(p, "rb") as f:
+            self.assertEqual(f.read(), b"old")
+        self.assertEqual(os.listdir(os.path.dirname(p)), ["a.shotnote"])
+
+    def test_jpeg_gets_a_white_background(self):
+        pb = GdkPixbuf.Pixbuf.new(GdkPixbuf.Colorspace.RGB, True, 8, 16, 16)
+        pb.fill(0)
+        p = os.path.join(tempfile.mkdtemp(dir=_HOME), "a.jpg")
+        files.write_atomic(p, files.image_bytes(pb, "jpeg"))
+        self.assertGreater(GdkPixbuf.Pixbuf.new_from_file(p).get_pixels()[0], 250)
 
 
 class DragPayload(unittest.TestCase):

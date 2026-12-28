@@ -304,11 +304,20 @@ def draw_pixelate(cr, base, x, y, w, h, block=10, smooth=False):
     cr.scale(w / sw, h / sh)
     cr.set_source_surface(small, 0, 0)
     cr.get_source().set_filter(cairo.FILTER_BILINEAR if smooth else cairo.FILTER_NEAREST)
+    cr.get_source().set_extend(cairo.EXTEND_PAD)  # sicer je rob zameglitve prosojen in se izvirnik vidi
     cr.paint()
     cr.restore()
 
 
-def draw_core(cr, s, base):
+HIDING = ("pixelate", "blur")
+
+
+def hidden_shapes(shapes):
+    """Zakriti deli slike: upoštevati jih mora tudi lupa, ki sicer povečuje izvirnik."""
+    return [s for s in shapes if s["k"] in HIDING]
+
+
+def draw_core(cr, s, base, hidden=()):
     k = s["k"]
     pts = s["pts"]
     r, g, b, a = s["c"]
@@ -462,6 +471,8 @@ def draw_core(cr, s, base):
             cr.translate(-cx, -cy)
             cr.set_source_surface(base, 0, 0)
             cr.paint()
+            for q in hidden:
+                draw_core(cr, q, base)
             cr.restore()
             ellipse_path(cr, x, y, ww, hh)
             cr.set_source_rgba(r, g, b, a)
@@ -493,12 +504,12 @@ def draw_core(cr, s, base):
     cr.restore()
 
 
-def draw_shape(cr, s, base):
+def draw_shape(cr, s, base, hidden=()):
     op = s.get("op", 100) / 100.0
     shadow = s.get("shadow") and s["k"] in APPLIES["shadow"]
     if shadow or op < 0.999:
         cr.push_group()
-        draw_core(cr, s, base)
+        draw_core(cr, s, base, hidden)
         pat = cr.pop_group()
         if shadow:
             cr.save()
@@ -509,7 +520,7 @@ def draw_shape(cr, s, base):
         cr.set_source(pat)
         cr.paint_with_alpha(op)
     else:
-        draw_core(cr, s, base)
+        draw_core(cr, s, base, hidden)
 
 
 def shape_bbox(s):
